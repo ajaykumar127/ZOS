@@ -1,2 +1,80 @@
-# ZOS
-ZOS
+# ZOS · Agentic Operating System
+
+A Zvoove-inspired interactive prototype for governing agents, models, economics and distributed ERP workflows. The project includes editable source, a standalone preview, architecture documents, an EU AI Act control map and automated interaction checks.
+
+**Open `preview.html` directly** to explore without installing dependencies. All operating data is synthetic; no provider, ERP or production runtime is connected.
+
+## Explore
+
+Use the **operations dropdown at the top of the sidebar** to switch between European and Latin American operations. A compact selector appears above the content on smaller screens. Each region retains its own fleet, budget, releases, model qualifications, evidence and runtime state. Mexico and Colombia follow [Zvoove’s published footprint](https://zvoove.com/countries); the example deployments are illustrative.
+
+The **V1 / V2 switch at the bottom of the sidebar** preserves the selected region:
+
+- **V1:** central command center, agent passports, governance, approval queues, model onboarding, routing, tokenomics, efficiency and release control.
+- **V2:** the same controls plus independent on-prem runtime blueprints, local budget allowances, observed versus desired state, offline leases, tenant-scoped Agent Memory and workflow decision replay.
+
+### EU AI Act controls
+
+Open **EU AI Act** in either version. Select the platform envelope or an individual agent, record the intended purpose and EU nexus, then attach explicitly simulated review evidence. All profiles begin unresolved. A model's technical qualification is separate from the deployed system's legal assessment.
+
+The prototype checks intake, onboarding, evaluation, release, deployment, routing, agent actions, memory capture/validation/activation/retrieval, and monitoring. Missing evidence holds the transition. Prohibited test purposes remain blocked even if evidence is attached. Scope changes invalidate prior evidence. Incident reporting suspends new work and withdraws monitoring evidence while preserving offline acknowledgment semantics.
+
+Online runtimes evaluate the current assessment. Offline execution requires a previously acknowledged assessment snapshot and an unexpired lease. Reconciliation can succeed while lease renewal remains held. Pausing, rejecting, revoking and rolling back remain available during a hold.
+
+Rules were checked on **12 December 2026** against the consolidated Act and enacted 2026 amendment. The interface distinguishes applicable prohibitions, literacy support and transparency requirements from internal readiness gates for future high-risk duties. See [EU-AI-ACT-CONTROL-MAP.md](EU-AI-ACT-CONTROL-MAP.md) for the official sources, dates, role distinctions and limitations. This is a control-design simulation, not a legal compliance certification.
+
+### Model platform and Agent Memory
+
+The registry covers Amazon Bedrock Claude, Fireworks inference, and private open-weight model candidates. Qualification is specific to the model configuration, workload and destination. Routing respects evaluation, policy, residency and budget constraints; regional switching does not transfer a qualification.
+
+Agent Memory connects scoped source references, workflow evidence and reviewed guidance. Signals progress through capture, validation, review and activation. Stale, contradictory, revoked, unreviewed or legally held guidance cannot enter retrieval. Learning updates guidance rather than automatically training model weights.
+
+## Run and develop
+
+Use Node **24.15 or later in the 24.x LTS line**, Node 22.22.2 or later in 22.x, or Node 26+. The test dependencies declare these supported versions. Opening `preview.html` requires only a browser.
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run build
+npm test
+npm start
+```
+
+`npm start` serves the editable version on `http://127.0.0.1:4187` using Node's built-in HTTP server. Set `PORT` to use a different port. `npm run build` regenerates the self-contained `preview.html` from `dist/`; keep that generated preview in sync with the source.
+
+| Files | Purpose |
+| --- | --- |
+| `dist/index.html`, `dist/styles.css` | Application shell and visual system |
+| `dist/app.js` | V1 fleet, economics, approvals and releases |
+| `dist/model-platform.js` | Provider registry, model onboarding, routing and scaling |
+| `dist/v2-runtime.js` | Distributed runtime and deployment blueprint simulation |
+| `dist/agent-memory.js`, `dist/agent-memory.css` | Tenant context graph and reviewed learning |
+| `dist/operations.js`, `dist/operations.css` | Isolated regional workspaces and selectors |
+| `dist/compliance-engine.js` | Scope assessment, evidence requirements and gate evaluation |
+| `dist/compliance.js`, `dist/compliance.css` | Legal control map, lifecycle integration, receipts and incident handling |
+| `tests/` | Portable DOM interaction suites and explicit reviewed fixtures |
+| `.github/workflows/validate.yml` | Syntax, build, interaction and generated-preview checks |
+
+State is stored locally under `zvoove-aos-v1` when browser storage is available. Reset clears the selected regional workspace and preserves the other workspace. Exports contain synthetic scenario data and local interactions. No API keys or production credentials are required.
+
+## Architecture and implementation boundaries
+
+- [CONTROL-PLANE.md](CONTROL-PLANE.md): governance and economic accounting.
+- [MODEL-PLATFORM.md](MODEL-PLATFORM.md): providers, qualification, scaling and implementation roadmap.
+- [V2-ARCHITECTURE.md](V2-ARCHITECTURE.md): on-prem runtime, ERP contracts, offline behavior and Agent Memory.
+- [EU-AI-ACT-CONTROL-MAP.md](EU-AI-ACT-CONTROL-MAP.md): legal source mapping and stage controls.
+
+The runtime export is a **design blueprint, not an executable deployment package**. Production still needs server-side identity and authorization, signed artifacts and policies, verified evidence, encrypted persistent stores, connectors, model credentials, reliable metering, incident operations and an independently reviewed legal implementation. Browser-side controls demonstrate behavior; they are not a security boundary.
+
+This rule catalog demonstrates staffing-relevant cases and does not implement the whole AI Act. It does not establish local-law compliance in Latin America, a GDPR lawful basis, conformity assessment or registration. Transition rules, provider roles and actual use cases require further assessment.
+
+## Validation
+
+The project passes **81 named interaction checks plus the regional isolation suite**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension and persistent region switching. Tests include the self-contained bundle and run without calling model providers or ERP systems.
+
+Rendered layout has not been visually verified in this environment because local browser inspection was unavailable. Sites hosting is not enabled for this workspace; the local prototype is not deployed to a public site.
+
+## Design
+
+Ink navy, electric blue, pale lavender and geometric forms are informed by [Zvoove](https://zvoove.com/) and [SANMIGUEL’s Zvoove case study](https://www.sanmiguel.io/en/projects/zvoove/). This is an independent design exploration, not an official product or certified brand asset. The font stack prefers locally installed Overpass and DM Sans, with Arial fallback.

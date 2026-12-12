@@ -1,0 +1,31 @@
+import {JSDOM} from 'jsdom';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import { seedReviewedCompliance, complianceFixtureSource } from './fixtures.mjs';
+const root=new URL('../dist/',import.meta.url);
+const source=['app.js','model-platform.js','v2-runtime.js','agent-memory.js','operations.js','compliance-engine.js','compliance.js'].map(f=>readFileSync(new URL(f,root),'utf8')).join('\n');
+const html=readFileSync(new URL('index.html',root),'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
+const errors=[];
+function setup(persisted){const dom=new JSDOM(html,{url:'https://prototype.invalid/',runScripts:'outside-only'});const w=dom.window;w.structuredClone=structuredClone;w.scrollTo=()=>{};w.CSS={escape:s=>s};w.addEventListener('error',e=>errors.push(e.error?.stack||e.message));if(persisted)w.localStorage.setItem('zvoove-aos-v1',persisted);w.eval(source+complianceFixtureSource);seedReviewedCompliance(w);return dom}
+let dom=setup(),w=dom.window,d=w.document;
+const snap=()=>JSON.parse(w.localStorage.getItem('zvoove-aos-v1'));
+const click=s=>{const e=d.querySelector(s);assert(e,'Missing '+s);e.click()};
+const change=(s,v)=>{const e=d.querySelector(s);assert(e,'Missing '+s);e.value=v;e.dispatchEvent(new w.Event('change',{bubbles:true}))};
+const nav=page=>{w.location.hash=page;w.dispatchEvent(new w.HashChangeEvent('hashchange'))};
+assert.equal(snap().operations.active,'europe');
+click('[data-experience=v1]');nav('fleet');click('[data-agent=talent]');click('[data-toggle-agent=talent]');
+assert.equal(snap().agents[0].status,'paused');
+change('#operations-scope','latam');seedReviewedCompliance(w);
+assert.equal(snap().experience,'v1');assert.equal(snap().operations.active,'latam');assert(snap().agents.every(a=>a.id.startsWith('latam-')));assert.equal(snap().agents[0].status,'active');assert.equal(snap().agents.reduce((n,a)=>n+a.outcomes,0),8600);assert.equal(snap().agents.reduce((n,a)=>n+a.cost,0),650);assert(snap().modelPlatform.models.every(m=>m.id.startsWith('latam-')&&!m.governed));
+assert.equal(d.querySelector('#region-filter').options.length,3);assert.equal(d.querySelector('#region-filter').options[1].text,'Mexico');
+click('[data-agent=latam-shift]');click('[data-toggle-agent=latam-shift]');
+click('[data-experience=v2]');nav('memory');
+assert.deepEqual([...d.querySelector('#memory-tenant').options].map(o=>o.value),['mx','co']);assert(d.querySelector('main').textContent.includes('MX services'));assert(d.querySelector('main').textContent.includes('Mexico City')===false);
+click('[data-memory-node=shift]');assert(d.querySelector('.modal').textContent.includes('MX-S-204'));assert(d.querySelector('.modal').textContent.includes('Mexico City runtime'));click('[data-action=close]');
+change('#memory-tenant','co');assert(d.querySelector('main').textContent.includes('Source offline'));nav('runtimes');click('[data-runtime-action=new]');assert.deepEqual([...d.querySelector('#runtime-tenant').options].map(o=>o.value),['mx','co']);change('#runtime-tenant','co');click('[data-runtime-action=prepare]');assert.equal(snap().v2.sites.at(-1).location,'Colombia');assert.equal(snap().v2.sites.at(-1).tenant,'co');assert.equal(snap().v2.sites.at(-1).policy,'latam-2.0');click('[data-action=close]');
+change('#operations-scope','europe');assert.equal(snap().experience,'v2');assert.equal(snap().agents[0].status,'paused');assert.equal(snap().v2.sites.length,3);nav('memory');assert.deepEqual([...d.querySelector('#memory-tenant').options].map(o=>o.value),['de','nl']);
+change('#operations-scope','latam');assert.equal(snap().agents.find(a=>a.roleId==='shift').status,'paused');assert.equal(snap().v2.sites.length,4);assert.equal(snap().v2.memory.tenant,'co');
+for(const workspace of Object.values(snap().operations.workspaces)){assert(!workspace.operations);assert(!workspace.experience)}
+const persisted=w.localStorage.getItem('zvoove-aos-v1');dom.window.close();dom=setup(persisted);w=dom.window;d=w.document;assert.equal(snap().operations.active,'latam');assert.equal(d.querySelector('#operations-scope').value,'latam');assert.equal(snap().v2.sites.length,4);
+nav('audit');click('[data-action=reset-demo]');click('[data-action=confirm-reset]');assert.equal(snap().operations.active,'latam');assert.equal(snap().v2.sites.length,3);assert.equal(snap().experience,'v2');change('#operations-scope','europe');assert.equal(snap().agents[0].status,'paused');
+assert.deepEqual(errors,[]);dom.window.close();console.log('PASS regional switching, independent mutations, memory isolation, runtime blueprint location, persistence, reset isolation, no recursive snapshots');

@@ -1,0 +1,25 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+const root = dirname(fileURLToPath(import.meta.url));
+const html = readFileSync(join(root, 'dist/index.html'), 'utf8');
+const css = readFileSync(join(root, 'dist/styles.css'), 'utf8');
+const js = readFileSync(join(root, 'dist/app.js'), 'utf8');
+const modelJs = readFileSync(join(root, 'dist/model-platform.js'), 'utf8');
+const v2Js = readFileSync(join(root, 'dist/v2-runtime.js'), 'utf8');
+const memoryJs = readFileSync(join(root, 'dist/agent-memory.js'), 'utf8');
+const memoryCss = readFileSync(join(root, 'dist/agent-memory.css'), 'utf8');
+const extensionJs = ['operations.js','compliance-engine.js','compliance.js'].map(f=>readFileSync(join(root,'dist',f),'utf8')).join('\n');
+const extensionCss = ['operations.css','compliance.css'].map(f=>readFileSync(join(root,'dist',f),'utf8')).join('\n');
+const preview = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\n${css}\n</style>`)
+  .replace('<link rel="stylesheet" href="agent-memory.css">', () => `<style>\n${memoryCss}\n</style>`)
+  .replace('  <script defer src="app.js"></script>\n', '')
+  .replace('  <script defer src="model-platform.js"></script>\n', '')
+  .replace('  <script defer src="v2-runtime.js"></script>\n', '')
+  .replace('  <script defer src="agent-memory.js"></script>\n', '')
+  .replace(/  <script defer src="(?:operations|compliance-engine|compliance)\.js"><\/script>\n/g, '')
+  .replace(/  <link rel="stylesheet" href="(?:operations|compliance)\.css">\n/g, '')
+  .replace('</head>', () => `<style>\n${extensionCss}\n</style>\n</head>`)
+  .replace('</body>', () => `<script>\n${js}\n${modelJs}\n${v2Js}\n${memoryJs}\n${extensionJs}\n</script>\n</body>`);
+writeFileSync(join(root, 'preview.html'), preview);
+console.log('Built preview.html — self-contained, no network dependencies.');
