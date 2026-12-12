@@ -5,7 +5,7 @@ import { seedReviewedCompliance, complianceFixtureSource } from './fixtures.mjs'
 
 const root=new URL('../',import.meta.url);
 const html=readFileSync(new URL('dist/index.html',root),'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
-const source=['app.js','model-platform.js','v2-runtime.js','agent-memory.js','operations.js','compliance-engine.js','compliance.js'].map(f=>readFileSync(new URL('dist/'+f,root),'utf8')).join('\n');
+const source=['app.js','model-platform.js','v2-runtime.js','agent-memory.js','operations.js','compliance-engine.js','compliance.js','architecture.js'].map(f=>readFileSync(new URL('dist/'+f,root),'utf8')).join('\n');
 const inspect='\nwindow.__snapshot=()=>structuredClone(state); window.__capacity=capacityMath;';
 const failures=[];let passed=0,dom,w,d;
 function setup(saved,bundle=false){

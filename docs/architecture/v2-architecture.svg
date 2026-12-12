@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1330" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">V2 — Independent customer runtime, shared control plane</title><desc id="diagram-desc">The customer site starts an outbound mutually authenticated control link. Its independent runtime enforces acknowledged policy and local escrow without synchronous central calls. ERP records and default model serving remain in the customer boundary; approved remote inference is an optional separate egress path.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#355bdf"/></marker><marker id="arrow-muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#69718a"/></marker></defs>
+<rect width="1460" height="1330" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#303650}.node-title{font-size:17px;font-weight:600}.node-sub{font-size:13px;fill:#69718a}.boundary-label{font-size:14px;font-weight:700;letter-spacing:1px;fill:#355bdf}.edge-label{font-size:14px;fill:#69718a}.node-box{fill:#ffffff;stroke:#cbd2e5;stroke-width:1.3}.node[data-node]:focus .node-box,.node[data-node].selected .node-box{stroke:#355bdf;stroke-width:3}.node[data-node]:hover .node-box{fill:#f4f6ff}.node[data-node]{outline:none}</style>
+<text x="36" y="45" font-size="24">V2  /  INDEPENDENT RUNTIME · SHARED GOVERNANCE</text>
+<text x="36" y="75" font-size="14">Repeat a complete runtime per supported customer/site boundary. Replicate locally for the contracted availability tier.</text>
+<rect x="32" y="108" width="1396" height="227" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="55" y="138" class="boundary-label">LOGICAL CENTRAL CONTROL PLANE</text>
+<text x="55" y="161" font-size="12">Common management and contracts. Sensitive execution payloads stay inside their approved boundary.</text>
+<g class="node" data-node="console" id="node-console"><rect class="node-box" x="58" y="179" width="201" height="119" rx="11"/>
+<text x="74" y="207" class="node-title">Command center</text>
+<text x="74" y="229" class="node-title">&amp; enterprise SSO</text>
+<text x="74" y="277" class="node-sub">Operator access</text>
+</g>
+<g class="node" data-node="registry" id="node-registry"><rect class="node-box" x="287" y="179" width="201" height="119" rx="11"/>
+<text x="303" y="207" class="node-title">Tenant, agent</text>
+<text x="303" y="229" class="node-title">&amp; workflow registry</text>
+<text x="303" y="277" class="node-sub">Identity + purpose</text>
+</g>
+<g class="node" data-node="governance" id="node-governance"><rect class="node-box" x="516" y="179" width="201" height="119" rx="11"/>
+<text x="532" y="207" class="node-title">Governance</text>
+<text x="532" y="229" class="node-title">&amp; legal policy</text>
+<text x="532" y="277" class="node-sub">Evidence + signed rules</text>
+</g>
+<g class="node" data-node="models" id="node-models"><rect class="node-box" x="745" y="179" width="201" height="119" rx="11"/>
+<text x="761" y="207" class="node-title">Model onboarding</text>
+<text x="761" y="229" class="node-title">&amp; qualification</text>
+<text x="761" y="277" class="node-sub">Workload + destination</text>
+</g>
+<g class="node" data-node="treasury" id="node-treasury"><rect class="node-box" x="974" y="179" width="201" height="119" rx="11"/>
+<text x="990" y="207" class="node-title">Treasury</text>
+<text x="990" y="229" class="node-title">&amp; allocations</text>
+<text x="990" y="277" class="node-sub">Disjoint budget grants</text>
+</g>
+<g class="node" data-node="releases" id="node-releases"><rect class="node-box" x="1203" y="179" width="201" height="119" rx="11"/>
+<text x="1219" y="207" class="node-title">Release &amp; fleet</text>
+<text x="1219" y="229" class="node-title">controller</text>
+<text x="1219" y="277" class="node-sub">Versions + acknowledgments</text>
+</g>
+<g class="node" data-node="link" id="node-link"><rect class="node-box" x="58" y="370" width="1008" height="105" rx="11"/>
+<text x="74" y="398" class="node-title">Outbound mTLS control link · site initiates synchronization</text>
+<text x="74" y="454" class="node-sub">Down: signed contracts and grants     Up: receipts, acknowledgment and permitted evidence metadata</text>
+</g>
+<path d="M480 370 V341" fill="none" stroke="#355bdf" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<path d="M654 335 V364" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#arrow-muted)"/>
+<path d="M560 475 V512" fill="none" stroke="#355bdf" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="1110" y="394" font-size="18">No central API call</text>
+<text x="1110" y="416" font-size="18">for each local action.</text>
+<text x="1110" y="449" font-size="13">Desired state ≠ observed state</text>
+<rect x="32" y="519" width="1056" height="722" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="55" y="549" class="boundary-label">CUSTOMER / SITE SECURITY BOUNDARY</text>
+<text x="55" y="572" font-size="12">Raw ERP content stays local by default. Local identity, storage, policy and recovery are independent.</text>
+<rect x="52" y="595" width="1016" height="435" rx="17" fill="#eeebfa" stroke="#cbd2e5"/>
+<text x="75" y="625" class="boundary-label">INDEPENDENT AGENT RUNTIME</text>
+<text x="75" y="648" font-size="12">A signed and supported deployment package, not an unrestricted remote shell.</text>
+<g class="node" data-node="workflow" id="node-workflow"><rect class="node-box" x="74" y="670" width="283" height="99" rx="11"/>
+<text x="90" y="698" class="node-title">Durable workflows</text>
+<text x="90" y="720" class="node-title">&amp; bounded agents</text>
+<text x="90" y="748" class="node-sub">Local tasks and human waits</text>
+</g>
+<g class="node" data-node="localadmission" id="node-localadmission"><rect class="node-box" x="391" y="670" width="325" height="99" rx="11"/>
+<text x="407" y="698" class="node-title">Local policy, approvals</text>
+<text x="407" y="720" class="node-title">&amp; action admission</text>
+<text x="407" y="748" class="node-sub">Acknowledged rules + valid lease</text>
+</g>
+<g class="node" data-node="gateway" id="node-gateway"><rect class="node-box" x="750" y="670" width="296" height="99" rx="11"/>
+<text x="766" y="698" class="node-title">Local model gateway</text>
+<text x="766" y="748" class="node-sub">Private-first qualified routing</text>
+</g>
+<g class="node" data-node="broker" id="node-broker"><rect class="node-box" x="74" y="799" width="283" height="99" rx="11"/>
+<text x="90" y="827" class="node-title">Tool broker</text>
+<text x="90" y="849" class="node-title">&amp; ERP connector</text>
+<text x="90" y="877" class="node-sub">Versioned, idempotent commands</text>
+</g>
+<g class="node" data-node="context" id="node-context"><rect class="node-box" x="391" y="799" width="325" height="99" rx="11"/>
+<text x="407" y="827" class="node-title">Agent Memory shard</text>
+<text x="407" y="877" class="node-sub">Source ACLs · graph · lineage</text>
+</g>
+<g class="node" data-node="escrow" id="node-escrow"><rect class="node-box" x="750" y="799" width="296" height="99" rx="11"/>
+<text x="766" y="827" class="node-title">Local escrow ledger</text>
+<text x="766" y="877" class="node-sub">Disjoint allowance · no offline refill</text>
+</g>
+<g class="node" data-node="localidentity" id="node-localidentity"><rect class="node-box" x="74" y="928" width="283" height="79" rx="11"/>
+<text x="90" y="956" class="node-title">Local identity &amp; secrets</text>
+<text x="90" y="986" class="node-sub">Certificates · keys · scoped access</text>
+</g>
+<g class="node" data-node="localstores" id="node-localstores"><rect class="node-box" x="391" y="928" width="655" height="79" rx="11"/>
+<text x="407" y="956" class="node-title">Encrypted state, receipts &amp; outbound queue</text>
+<text x="407" y="986" class="node-sub">Durable workflows · approvals · budgets · memory · backups · tombstones</text>
+</g>
+<g class="node" data-node="erp" id="node-erp"><rect class="node-box" x="74" y="1073" width="450" height="120" rx="11"/>
+<text x="90" y="1101" class="node-title">Local ERP systems of record</text>
+<text x="90" y="1172" class="node-sub">Scoped native APIs · source versions · reconciliation</text>
+</g>
+<g class="node" data-node="private" id="node-private"><rect class="node-box" x="558" y="1073" width="488" height="120" rx="11"/>
+<text x="574" y="1101" class="node-title">Local approved model serving</text>
+<text x="574" y="1172" class="node-sub">Versioned weights + serving runtime + measured GPU capacity</text>
+</g>
+<rect x="1114" y="567" width="314" height="399" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="1137" y="597" class="boundary-label">OPTIONAL REMOTE EGRESS</text>
+<text x="1137" y="620" font-size="12">Connected mode only; explicitly approved.</text>
+<g class="node" data-node="egress" id="node-egress"><rect class="node-box" x="1136" y="653" width="270" height="256" rx="11"/>
+<text x="1152" y="681" class="node-title">Bedrock / Fireworks</text>
+<text x="1152" y="703" class="node-title">qualified deployment</text>
+<text x="1152" y="888" class="node-sub">Never an air-gap dependency</text>
+</g>
+<path d="M357 718 H385" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<path d="M716 718 H744" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<path d="M1046 704 H1130" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<path d="M554 769 V793" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<text x="440" y="789" class="edge-label">Permitted context</text>
+<path d="M899 769 V793" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#arrow-muted)"/>
+<text x="910" y="789" class="edge-label">Reserve locally</text>
+<path d="M391 849 H363" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<path d="M215 898 V918 H61 V1134 H68" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<text x="75" y="1056" class="edge-label">Scoped ERP action</text>
+<path d="M1046 742 H1056 V1050 H804 V1067" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<text x="888" y="1052" class="edge-label">Local inference</text>
+<path d="M554 898 V922" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#arrow-muted)"/>
+<path d="M899 898 V922" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#arrow-muted)"/>
+<text x="1118" y="1010" font-size="15">OFFLINE RULE</text>
+<text x="1118" y="1040" font-size="14">Previously authorized work only.</text>
+<text x="1118" y="1062" font-size="14">Lease, identity and budget limits</text>
+<text x="1118" y="1084" font-size="14">continue to apply locally.</text>
+<text x="1118" y="1120" font-size="15">AIR-GAP VARIANT</text>
+<text x="1118" y="1150" font-size="14">Signed import/export replaces</text>
+<text x="1118" y="1172" font-size="14">the live link. Remote inference</text>
+<text x="1118" y="1194" font-size="14">is unavailable.</text>
+<text x="49" y="1275" font-size="13">Solid arrows: selected execution paths     Dashed arrows: synchronization, authority or durable state relationships</text>
+<text x="49" y="1303" font-size="13">Expiration stops new admission. A central stop becomes observed only after acknowledgment; already submitted ERP writes require reconciliation.</text>
+</svg>

@@ -4,6 +4,12 @@ A Zvoove-inspired interactive prototype for governing agents, models, economics 
 
 **Open `preview.html` directly** to explore without installing dependencies. All operating data is synthetic; no provider, ERP or production runtime is connected.
 
+## Architecture and system map
+
+Open **System architecture** in the sidebar in either V1 or V2. The map derives its nodes from the selected regional workspace: agents, legal holds, budgets, model configurations, releases, runtime leases/observed state, tenant memory and evidence. Drag to pan, use the zoom and fit controls, or select a component from the list. Inspectors link directly to agent passports, runtime installations and the correct memory tenant. This is current sandbox state, not live infrastructure telemetry.
+
+Open the [production architecture explorer](docs/architecture/architecture.html) for independent V1/V2 reference diagrams and 36 component inspectors. Read [ENTERPRISE-ARCHITECTURE.md](ENTERPRISE-ARCHITECTURE.md) for building blocks, concrete technologies, dependencies, data boundaries, model onboarding, Agent Memory, economics, sizing, failure behavior and build order. [IMPLEMENTATION-CONTRACTS.md](IMPLEMENTATION-CONTRACTS.md) defines the action envelope, command state machine, offline ledger and synchronization contract. Both diagrams are included as editable Mermaid and exportable SVG files.
+
 ## Explore
 
 Use the **operations dropdown at the top of the sidebar** to switch between European and Latin American operations. A compact selector appears above the content on smaller screens. Each region retains its own fleet, budget, releases, model qualifications, evidence and runtime state. Mexico and Colombia follow [Zvoove’s published footprint](https://zvoove.com/countries); the example deployments are illustrative.
@@ -53,6 +59,8 @@ npm start
 | `dist/operations.js`, `dist/operations.css` | Isolated regional workspaces and selectors |
 | `dist/compliance-engine.js` | Scope assessment, evidence requirements and gate evaluation |
 | `dist/compliance.js`, `dist/compliance.css` | Legal control map, lifecycle integration, receipts and incident handling |
+| `dist/architecture.js`, `dist/architecture.css` | Navigable map of current regional sandbox state |
+| `docs/architecture/` | Production V1/V2 diagram explorer and SVG/Mermaid sources |
 | `tests/` | Portable DOM interaction suites and explicit reviewed fixtures |
 | `.github/workflows/validate.yml` | Syntax, build, interaction and generated-preview checks |
 
@@ -71,7 +79,7 @@ This rule catalog demonstrates staffing-relevant cases and does not implement th
 
 ## Validation
 
-The project passes **81 named interaction checks plus the regional isolation suite**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension and persistent region switching. Tests include the self-contained bundle and run without calling model providers or ERP systems.
+The project passes **94 named interaction checks plus the regional isolation suite**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching and the navigable architecture map. Tests include the self-contained bundle and run without calling model providers or ERP systems.
 
 Rendered layout has not been visually verified in this environment because local browser inspection was unavailable. Sites hosting is not enabled for this workspace; the local prototype is not deployed to a public site.
 

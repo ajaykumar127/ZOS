@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19143e"><title>ZOS · Enterprise architecture</title>
+<style>
+:root{--ink:#19143e;--blue:#355bdf;--lavender:#eeebfa;--text:#303650;--muted:#69718a;--line:#d6dbea;--paper:#f7f8fc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font-family:Arial,sans-serif}header{background:var(--ink);color:white;padding:26px 32px}.brand{font-size:25px;font-weight:700;letter-spacing:-1.4px}.brand small{font-size:11px;letter-spacing:.1em;font-weight:400;color:#c9c2ee;margin-left:21px}.header-row{display:flex;align-items:center;justify-content:space-between;gap:20px}header a{color:#ddd6ff;text-decoration:none;font-size:12px}h1{font-weight:500;font-size:31px;margin:24px 0 9px;letter-spacing:-.7px}header p{font-size:13px;line-height:1.7;color:#c9c5df;max-width:880px;margin:0}.toolbar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding:21px 32px;background:white;border-bottom:1px solid var(--line)}.versions{display:flex;gap:5px;background:var(--lavender);padding:5px;border-radius:10px}.versions button{border:0;padding:11px 17px;border-radius:7px;background:transparent;color:#6b6284;font-size:12px;cursor:pointer}.versions button[aria-pressed=true]{background:var(--ink);color:white}.downloads{display:flex;gap:17px;flex-wrap:wrap;font-size:12px}.downloads a{color:var(--blue);text-decoration:none}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:22px 24px;align-items:start}.diagram-shell{background:white;border:1px solid var(--line);border-radius:13px;min-width:0;overflow:hidden}.diagram-meta{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;justify-content:space-between}.diagram-meta strong{font-size:13px;font-weight:500}.diagram-meta span{font-size:11px;color:var(--muted)}.diagram-scroll{overflow:auto;padding:3px}.diagram-scroll svg{display:block;width:100%;min-width:1280px;height:auto}.diagram-scroll .node{cursor:pointer}.diagram-scroll .node:focus{outline:none}.inspector{background:white;border:1px solid var(--line);border-radius:13px;padding:24px}.eyebrow{font-size:10px;letter-spacing:.12em;color:var(--blue);font-weight:700}.inspector h2{font-size:22px;line-height:1.25;font-weight:500;margin:12px 0 22px;color:var(--ink)}.inspector h3{font-size:10px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;margin:22px 0 7px}.inspector p{font-size:12px;line-height:1.75;margin:0}.inspector .failure{padding:15px;background:#f6f4fb;border-radius:9px;margin-top:22px}.inspector .failure h3{margin-top:0;color:#72589b}.inspector-footer{margin-top:23px;border-top:1px solid var(--line);padding-top:16px;font-size:11px;color:var(--muted);line-height:1.7}.footnotes{padding:0 32px 28px;color:var(--muted);font-size:12px;line-height:1.8}.footnotes a{color:var(--blue)}[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #8fa6ff;outline-offset:4px}@media(max-width:1100px){.layout{grid-template-columns:1fr}.inspector{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.inspector>.eyebrow,.inspector>h2,.inspector-footer{grid-column:1/-1}.inspector .failure{margin-top:0}.inspector h3{margin-top:10px}.inspector p{margin-bottom:16px}}@media(max-width:640px){header{padding:22px}.brand small{display:block;margin:9px 0 0;line-height:1.5}.header-row{align-items:flex-start}.header-row>a{max-width:100px;text-align:right;line-height:1.7}h1{font-size:27px}.toolbar{padding:17px 20px}.versions{width:100%}.versions button{flex:1;padding:12px 8px}.layout{padding:15px;gap:15px}.inspector{display:block;padding:20px}.diagram-meta{align-items:flex-start;flex-direction:column;gap:7px}.footnotes{padding:0 22px 22px}}
+</style></head><body>
+<header><div class="header-row"><div class="brand">zvoove<small>AGENTIC OPERATING SYSTEM / ARCHITECTURE</small></div><a href="../../preview.html">Open command center ↗</a></div><h1>One operating contract.<br>Two ways to run the enterprise.</h1><p>V1 manages agents in regional cloud execution cells. V2 deploys the same governed runtime independently beside each ERP. Select a building block to inspect its role, dependencies, scaling and failure behavior.</p></header>
+<div class="toolbar"><div class="versions" role="group" aria-label="Architecture version"><button id="v1-button" data-version="v1" aria-pressed="true">V1 · Central & regional</button><button id="v2-button" data-version="v2" aria-pressed="false">V2 · Independent runtime</button></div><div class="downloads"><a id="svg-link" href="v1-architecture.svg" download>Download SVG</a><a id="mermaid-link" href="v1-architecture.mmd" download>Mermaid source</a><a href="../../ENTERPRISE-ARCHITECTURE.md">Detailed architecture ↗</a></div></div>
+<main class="layout"><section class="diagram-shell" aria-label="Architecture diagram"><div class="diagram-meta"><strong id="diagram-label">V1 · Managed regional execution cells</strong><span>Click a block · scroll horizontally for full detail</span></div><div class="diagram-scroll" id="v1-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1135" role="img" aria-labelledby="v1-title v1-desc">
+<title id="v1-title">V1 — Central management, regional execution</title><desc id="v1-desc">One logical control plane distributes signed contracts to managed regional execution cells. Each cell owns durable workflows, policy admission, budgets, memory, evidence, model routing and ERP tools. Managed model APIs and ERP remain outside the cell trust boundary; optional private model serving stays within the cell.</desc>
+<defs><marker id="v1-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#355bdf"/></marker><marker id="v1-arrow-muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#69718a"/></marker></defs>
+<rect width="1460" height="1135" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#303650}.node-title{font-size:17px;font-weight:600}.node-sub{font-size:13px;fill:#69718a}.boundary-label{font-size:14px;font-weight:700;letter-spacing:1px;fill:#355bdf}.edge-label{font-size:14px;fill:#69718a}.node-box{fill:#ffffff;stroke:#cbd2e5;stroke-width:1.3}.node[data-node]:focus .node-box,.node[data-node].selected .node-box{stroke:#355bdf;stroke-width:3}.node[data-node]:hover .node-box{fill:#f4f6ff}.node[data-node]{outline:none}</style>
+<text x="36" y="45" font-size="24">V1  /  CENTRAL MANAGEMENT · REGIONAL EXECUTION</text>
+<text x="36" y="75" font-size="14">Repeat this cell by approved residency boundary and tenant cohort. A dedicated tenant can receive its own cell.</text>
+<rect x="32" y="108" width="1396" height="227" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="55" y="138" class="boundary-label">LOGICAL CENTRAL CONTROL PLANE</text>
+<text x="55" y="161" font-size="12">Common management and contracts. Sensitive execution payloads stay inside their approved boundary.</text>
+<g class="node" data-node="console" id="v1-node-console"><rect class="node-box" x="58" y="179" width="201" height="119" rx="11"/>
+<text x="74" y="207" class="node-title">Command center</text>
+<text x="74" y="229" class="node-title">&amp; enterprise SSO</text>
+<text x="74" y="277" class="node-sub">Operator access</text>
+</g>
+<g class="node" data-node="registry" id="v1-node-registry"><rect class="node-box" x="287" y="179" width="201" height="119" rx="11"/>
+<text x="303" y="207" class="node-title">Tenant, agent</text>
+<text x="303" y="229" class="node-title">&amp; workflow registry</text>
+<text x="303" y="277" class="node-sub">Identity + purpose</text>
+</g>
+<g class="node" data-node="governance" id="v1-node-governance"><rect class="node-box" x="516" y="179" width="201" height="119" rx="11"/>
+<text x="532" y="207" class="node-title">Governance</text>
+<text x="532" y="229" class="node-title">&amp; legal policy</text>
+<text x="532" y="277" class="node-sub">Evidence + signed rules</text>
+</g>
+<g class="node" data-node="models" id="v1-node-models"><rect class="node-box" x="745" y="179" width="201" height="119" rx="11"/>
+<text x="761" y="207" class="node-title">Model onboarding</text>
+<text x="761" y="229" class="node-title">&amp; qualification</text>
+<text x="761" y="277" class="node-sub">Workload + destination</text>
+</g>
+<g class="node" data-node="treasury" id="v1-node-treasury"><rect class="node-box" x="974" y="179" width="201" height="119" rx="11"/>
+<text x="990" y="207" class="node-title">Treasury</text>
+<text x="990" y="229" class="node-title">&amp; allocations</text>
+<text x="990" y="277" class="node-sub">Disjoint budget grants</text>
+</g>
+<g class="node" data-node="releases" id="v1-node-releases"><rect class="node-box" x="1203" y="179" width="201" height="119" rx="11"/>
+<text x="1219" y="207" class="node-title">Release &amp; fleet</text>
+<text x="1219" y="229" class="node-title">controller</text>
+<text x="1219" y="277" class="node-sub">Versions + acknowledgments</text>
+</g>
+<path d="M600 335 V396" fill="none" stroke="#355bdf" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v1-arrow)"/>
+<text x="50" y="370" class="edge-label">↓ Signed policy, releases, qualifications and cell allowances</text>
+<path d="M820 409 V348" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v1-arrow-muted)"/>
+<text x="850" y="370" class="edge-label">↑ Acknowledgments, permitted metadata and reconciled aggregates</text>
+<rect x="32" y="410" width="1056" height="599" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="55" y="440" class="boundary-label">REGIONAL EXECUTION CELL  /  MANAGED CLOUD</text>
+<text x="55" y="463" font-size="12">Tenant-scoped identity, data, workflow and spending authority; pooled or dedicated tenancy.</text>
+<rect x="1114" y="410" width="314" height="330" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="1137" y="440" class="boundary-label">EXTERNAL MODEL APIs</text>
+<text x="1137" y="463" font-size="12">Only qualified destinations and workloads.</text>
+<g class="node" data-node="providers" id="v1-node-providers"><rect class="node-box" x="1136" y="491" width="270" height="210" rx="11"/>
+<text x="1152" y="519" class="node-title">Managed model APIs</text>
+<text x="1152" y="541" class="node-title">Amazon Bedrock Claude</text>
+<text x="1152" y="563" class="node-title">Fireworks inference</text>
+<text x="1152" y="680" class="node-sub">Scope before optimization</text>
+</g>
+<rect x="1114" y="787" width="314" height="222" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="1137" y="817" class="boundary-label">ERP TRUST BOUNDARY</text>
+<text x="1137" y="840" font-size="12">Connected by approved private/API routes.</text>
+<g class="node" data-node="erp" id="v1-node-erp"><rect class="node-box" x="1136" y="865" width="270" height="112" rx="11"/>
+<text x="1152" y="893" class="node-title">ERP systems</text>
+<text x="1152" y="915" class="node-title">of record</text>
+<text x="1152" y="956" class="node-sub">Native API + source versions</text>
+</g>
+<g class="node" data-node="ingress" id="v1-node-ingress"><rect class="node-box" x="58" y="496" width="221" height="111" rx="11"/>
+<text x="74" y="524" class="node-title">Authenticated ingress</text>
+<text x="74" y="546" class="node-title">&amp; source events</text>
+<text x="74" y="586" class="node-sub">Outbox / CDC / replay</text>
+</g>
+<g class="node" data-node="workflow" id="v1-node-workflow"><rect class="node-box" x="321" y="496" width="262" height="111" rx="11"/>
+<text x="337" y="524" class="node-title">Durable workflows</text>
+<text x="337" y="546" class="node-title">&amp; agent workers</text>
+<text x="337" y="586" class="node-sub">Timers · retries · human waits</text>
+</g>
+<g class="node" data-node="admission" id="v1-node-admission"><rect class="node-box" x="625" y="496" width="436" height="111" rx="11"/>
+<text x="641" y="524" class="node-title">Action admission &amp; approvals</text>
+<text x="641" y="586" class="node-sub">Identity + legal + policy + source + budget</text>
+</g>
+<g class="node" data-node="ledger" id="v1-node-ledger"><rect class="node-box" x="58" y="665" width="221" height="111" rx="11"/>
+<text x="74" y="693" class="node-title">Regional reservation</text>
+<text x="74" y="715" class="node-title">ledger</text>
+<text x="74" y="755" class="node-sub">Reserve → meter → settle</text>
+</g>
+<g class="node" data-node="context" id="v1-node-context"><rect class="node-box" x="321" y="665" width="262" height="111" rx="11"/>
+<text x="337" y="693" class="node-title">Agent Memory</text>
+<text x="337" y="715" class="node-title">context gateway</text>
+<text x="337" y="755" class="node-sub">ACL · freshness · lineage</text>
+</g>
+<g class="node" data-node="gateway" id="v1-node-gateway"><rect class="node-box" x="625" y="665" width="210" height="111" rx="11"/>
+<text x="641" y="693" class="node-title">Governed model</text>
+<text x="641" y="715" class="node-title">gateway</text>
+<text x="641" y="755" class="node-sub">Qualified alias + quota</text>
+</g>
+<g class="node" data-node="broker" id="v1-node-broker"><rect class="node-box" x="877" y="665" width="184" height="111" rx="11"/>
+<text x="893" y="693" class="node-title">Tool broker</text>
+<text x="893" y="715" class="node-title">&amp; ERP connector</text>
+<text x="893" y="755" class="node-sub">Scoped commands</text>
+</g>
+<g class="node" data-node="stores" id="v1-node-stores"><rect class="node-box" x="58" y="833" width="375" height="132" rx="11"/>
+<text x="74" y="861" class="node-title">Regional durable stores</text>
+<text x="74" y="944" class="node-sub">Workflow / ledger DB · graph / vector · objects</text>
+</g>
+<g class="node" data-node="evidence" id="v1-node-evidence"><rect class="node-box" x="467" y="833" width="355" height="132" rx="11"/>
+<text x="483" y="861" class="node-title">Evidence &amp; verified outcomes</text>
+<text x="483" y="944" class="node-sub">Receipts · traces · permitted aggregates</text>
+</g>
+<g class="node" data-node="private" id="v1-node-private"><rect class="node-box" x="856" y="833" width="205" height="132" rx="11"/>
+<text x="872" y="861" class="node-title">Private model</text>
+<text x="872" y="883" class="node-title">serving</text>
+<text x="872" y="944" class="node-sub">Optional cell-local pool</text>
+</g>
+<path d="M279 551 H315" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v1-arrow)"/>
+<path d="M583 551 H619" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v1-arrow)"/>
+<path d="M730 607 V659" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v1-arrow)"/>
+<path d="M969 607 V659" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v1-arrow)"/>
+<path d="M835 708 H850 V635 H1100 V595 H1130" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v1-arrow)"/>
+<text x="900" y="623" class="edge-label">Approved inference</text>
+<path d="M1061 737 H1099 V921 H1130" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v1-arrow)"/>
+<text x="1111" y="767" class="edge-label">Conditional ERP command</text>
+<path d="M452 607 V659" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v1-arrow)"/>
+<text x="461" y="642" class="edge-label">Context</text>
+<path d="M625 570 H605 V630 H169 V659" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v1-arrow-muted)"/>
+<text x="76" y="651" class="edge-label">Reserve each step</text>
+<path d="M170 776 V827" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v1-arrow-muted)"/>
+<path d="M452 776 V804 H245 V827" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v1-arrow-muted)"/>
+<path d="M730 776 V827" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v1-arrow-muted)"/>
+<path d="M969 776 V804 H790 V827" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v1-arrow-muted)"/>
+<path d="M835 753 H845 V899 H850" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v1-arrow)"/>
+<text x="49" y="1044" font-size="13">Solid arrows: selected execution paths     Dashed arrows: management, state or evidence relationships</text>
+<text x="49" y="1076" font-size="13">Every model/context/tool boundary checks its applicable contract. Diagram groups logical responsibilities; boxes need not be separate microservices.</text>
+<text x="49" y="1100" font-size="13">ERP and model timeouts are not proof that no side effect or charge occurred. Reconcile uncertain outcomes before retry.</text>
+</svg></div><div class="diagram-scroll" id="v2-diagram" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1330" role="img" aria-labelledby="v2-title v2-desc">
+<title id="v2-title">V2 — Independent customer runtime, shared control plane</title><desc id="v2-desc">The customer site starts an outbound mutually authenticated control link. Its independent runtime enforces acknowledged policy and local escrow without synchronous central calls. ERP records and default model serving remain in the customer boundary; approved remote inference is an optional separate egress path.</desc>
+<defs><marker id="v2-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#355bdf"/></marker><marker id="v2-arrow-muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#69718a"/></marker></defs>
+<rect width="1460" height="1330" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#303650}.node-title{font-size:17px;font-weight:600}.node-sub{font-size:13px;fill:#69718a}.boundary-label{font-size:14px;font-weight:700;letter-spacing:1px;fill:#355bdf}.edge-label{font-size:14px;fill:#69718a}.node-box{fill:#ffffff;stroke:#cbd2e5;stroke-width:1.3}.node[data-node]:focus .node-box,.node[data-node].selected .node-box{stroke:#355bdf;stroke-width:3}.node[data-node]:hover .node-box{fill:#f4f6ff}.node[data-node]{outline:none}</style>
+<text x="36" y="45" font-size="24">V2  /  INDEPENDENT RUNTIME · SHARED GOVERNANCE</text>
+<text x="36" y="75" font-size="14">Repeat a complete runtime per supported customer/site boundary. Replicate locally for the contracted availability tier.</text>
+<rect x="32" y="108" width="1396" height="227" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="55" y="138" class="boundary-label">LOGICAL CENTRAL CONTROL PLANE</text>
+<text x="55" y="161" font-size="12">Common management and contracts. Sensitive execution payloads stay inside their approved boundary.</text>
+<g class="node" data-node="console" id="v2-node-console"><rect class="node-box" x="58" y="179" width="201" height="119" rx="11"/>
+<text x="74" y="207" class="node-title">Command center</text>
+<text x="74" y="229" class="node-title">&amp; enterprise SSO</text>
+<text x="74" y="277" class="node-sub">Operator access</text>
+</g>
+<g class="node" data-node="registry" id="v2-node-registry"><rect class="node-box" x="287" y="179" width="201" height="119" rx="11"/>
+<text x="303" y="207" class="node-title">Tenant, agent</text>
+<text x="303" y="229" class="node-title">&amp; workflow registry</text>
+<text x="303" y="277" class="node-sub">Identity + purpose</text>
+</g>
+<g class="node" data-node="governance" id="v2-node-governance"><rect class="node-box" x="516" y="179" width="201" height="119" rx="11"/>
+<text x="532" y="207" class="node-title">Governance</text>
+<text x="532" y="229" class="node-title">&amp; legal policy</text>
+<text x="532" y="277" class="node-sub">Evidence + signed rules</text>
+</g>
+<g class="node" data-node="models" id="v2-node-models"><rect class="node-box" x="745" y="179" width="201" height="119" rx="11"/>
+<text x="761" y="207" class="node-title">Model onboarding</text>
+<text x="761" y="229" class="node-title">&amp; qualification</text>
+<text x="761" y="277" class="node-sub">Workload + destination</text>
+</g>
+<g class="node" data-node="treasury" id="v2-node-treasury"><rect class="node-box" x="974" y="179" width="201" height="119" rx="11"/>
+<text x="990" y="207" class="node-title">Treasury</text>
+<text x="990" y="229" class="node-title">&amp; allocations</text>
+<text x="990" y="277" class="node-sub">Disjoint budget grants</text>
+</g>
+<g class="node" data-node="releases" id="v2-node-releases"><rect class="node-box" x="1203" y="179" width="201" height="119" rx="11"/>
+<text x="1219" y="207" class="node-title">Release &amp; fleet</text>
+<text x="1219" y="229" class="node-title">controller</text>
+<text x="1219" y="277" class="node-sub">Versions + acknowledgments</text>
+</g>
+<g class="node" data-node="link" id="v2-node-link"><rect class="node-box" x="58" y="370" width="1008" height="105" rx="11"/>
+<text x="74" y="398" class="node-title">Outbound mTLS control link · site initiates synchronization</text>
+<text x="74" y="454" class="node-sub">Down: signed contracts and grants     Up: receipts, acknowledgment and permitted evidence metadata</text>
+</g>
+<path d="M480 370 V341" fill="none" stroke="#355bdf" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v2-arrow)"/>
+<path d="M654 335 V364" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v2-arrow-muted)"/>
+<path d="M560 475 V512" fill="none" stroke="#355bdf" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v2-arrow)"/>
+<text x="1110" y="394" font-size="18">No central API call</text>
+<text x="1110" y="416" font-size="18">for each local action.</text>
+<text x="1110" y="449" font-size="13">Desired state ≠ observed state</text>
+<rect x="32" y="519" width="1056" height="722" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="55" y="549" class="boundary-label">CUSTOMER / SITE SECURITY BOUNDARY</text>
+<text x="55" y="572" font-size="12">Raw ERP content stays local by default. Local identity, storage, policy and recovery are independent.</text>
+<rect x="52" y="595" width="1016" height="435" rx="17" fill="#eeebfa" stroke="#cbd2e5"/>
+<text x="75" y="625" class="boundary-label">INDEPENDENT AGENT RUNTIME</text>
+<text x="75" y="648" font-size="12">A signed and supported deployment package, not an unrestricted remote shell.</text>
+<g class="node" data-node="workflow" id="v2-node-workflow"><rect class="node-box" x="74" y="670" width="283" height="99" rx="11"/>
+<text x="90" y="698" class="node-title">Durable workflows</text>
+<text x="90" y="720" class="node-title">&amp; bounded agents</text>
+<text x="90" y="748" class="node-sub">Local tasks and human waits</text>
+</g>
+<g class="node" data-node="localadmission" id="v2-node-localadmission"><rect class="node-box" x="391" y="670" width="325" height="99" rx="11"/>
+<text x="407" y="698" class="node-title">Local policy, approvals</text>
+<text x="407" y="720" class="node-title">&amp; action admission</text>
+<text x="407" y="748" class="node-sub">Acknowledged rules + valid lease</text>
+</g>
+<g class="node" data-node="gateway" id="v2-node-gateway"><rect class="node-box" x="750" y="670" width="296" height="99" rx="11"/>
+<text x="766" y="698" class="node-title">Local model gateway</text>
+<text x="766" y="748" class="node-sub">Private-first qualified routing</text>
+</g>
+<g class="node" data-node="broker" id="v2-node-broker"><rect class="node-box" x="74" y="799" width="283" height="99" rx="11"/>
+<text x="90" y="827" class="node-title">Tool broker</text>
+<text x="90" y="849" class="node-title">&amp; ERP connector</text>
+<text x="90" y="877" class="node-sub">Versioned, idempotent commands</text>
+</g>
+<g class="node" data-node="context" id="v2-node-context"><rect class="node-box" x="391" y="799" width="325" height="99" rx="11"/>
+<text x="407" y="827" class="node-title">Agent Memory shard</text>
+<text x="407" y="877" class="node-sub">Source ACLs · graph · lineage</text>
+</g>
+<g class="node" data-node="escrow" id="v2-node-escrow"><rect class="node-box" x="750" y="799" width="296" height="99" rx="11"/>
+<text x="766" y="827" class="node-title">Local escrow ledger</text>
+<text x="766" y="877" class="node-sub">Disjoint allowance · no offline refill</text>
+</g>
+<g class="node" data-node="localidentity" id="v2-node-localidentity"><rect class="node-box" x="74" y="928" width="283" height="79" rx="11"/>
+<text x="90" y="956" class="node-title">Local identity &amp; secrets</text>
+<text x="90" y="986" class="node-sub">Certificates · keys · scoped access</text>
+</g>
+<g class="node" data-node="localstores" id="v2-node-localstores"><rect class="node-box" x="391" y="928" width="655" height="79" rx="11"/>
+<text x="407" y="956" class="node-title">Encrypted state, receipts &amp; outbound queue</text>
+<text x="407" y="986" class="node-sub">Durable workflows · approvals · budgets · memory · backups · tombstones</text>
+</g>
+<g class="node" data-node="erp" id="v2-node-erp"><rect class="node-box" x="74" y="1073" width="450" height="120" rx="11"/>
+<text x="90" y="1101" class="node-title">Local ERP systems of record</text>
+<text x="90" y="1172" class="node-sub">Scoped native APIs · source versions · reconciliation</text>
+</g>
+<g class="node" data-node="private" id="v2-node-private"><rect class="node-box" x="558" y="1073" width="488" height="120" rx="11"/>
+<text x="574" y="1101" class="node-title">Local approved model serving</text>
+<text x="574" y="1172" class="node-sub">Versioned weights + serving runtime + measured GPU capacity</text>
+</g>
+<rect x="1114" y="567" width="314" height="399" rx="17" fill="#f7f8fc" stroke="#cbd2e5"/>
+<text x="1137" y="597" class="boundary-label">OPTIONAL REMOTE EGRESS</text>
+<text x="1137" y="620" font-size="12">Connected mode only; explicitly approved.</text>
+<g class="node" data-node="egress" id="v2-node-egress"><rect class="node-box" x="1136" y="653" width="270" height="256" rx="11"/>
+<text x="1152" y="681" class="node-title">Bedrock / Fireworks</text>
+<text x="1152" y="703" class="node-title">qualified deployment</text>
+<text x="1152" y="888" class="node-sub">Never an air-gap dependency</text>
+</g>
+<path d="M357 718 H385" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v2-arrow)"/>
+<path d="M716 718 H744" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v2-arrow)"/>
+<path d="M1046 704 H1130" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v2-arrow)"/>
+<path d="M554 769 V793" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v2-arrow)"/>
+<text x="440" y="789" class="edge-label">Permitted context</text>
+<path d="M899 769 V793" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v2-arrow-muted)"/>
+<text x="910" y="789" class="edge-label">Reserve locally</text>
+<path d="M391 849 H363" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v2-arrow)"/>
+<path d="M215 898 V918 H61 V1134 H68" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v2-arrow)"/>
+<text x="75" y="1056" class="edge-label">Scoped ERP action</text>
+<path d="M1046 742 H1056 V1050 H804 V1067" fill="none" stroke="#355bdf" stroke-width="1.7"  marker-end="url(#v2-arrow)"/>
+<text x="888" y="1052" class="edge-label">Local inference</text>
+<path d="M554 898 V922" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v2-arrow-muted)"/>
+<path d="M899 898 V922" fill="none" stroke="#69718a" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#v2-arrow-muted)"/>
+<text x="1118" y="1010" font-size="15">OFFLINE RULE</text>
+<text x="1118" y="1040" font-size="14">Previously authorized work only.</text>
+<text x="1118" y="1062" font-size="14">Lease, identity and budget limits</text>
+<text x="1118" y="1084" font-size="14">continue to apply locally.</text>
+<text x="1118" y="1120" font-size="15">AIR-GAP VARIANT</text>
+<text x="1118" y="1150" font-size="14">Signed import/export replaces</text>
+<text x="1118" y="1172" font-size="14">the live link. Remote inference</text>
+<text x="1118" y="1194" font-size="14">is unavailable.</text>
+<text x="49" y="1275" font-size="13">Solid arrows: selected execution paths     Dashed arrows: synchronization, authority or durable state relationships</text>
+<text x="49" y="1303" font-size="13">Expiration stops new admission. A central stop becomes observed only after acknowledgment; already submitted ERP writes require reconciliation.</text>
+</svg></div></section><aside class="inspector" aria-label="Selected building block" aria-live="polite"><div class="eyebrow">BUILDING BLOCK</div><h2 id="detail-title"></h2><section><h3>Responsibility</h3><p id="detail-responsibility"></p></section><section><h3>Dependencies</h3><p id="detail-dependencies"></p></section><section><h3>How it scales</h3><p id="detail-scaling"></p></section><section class="failure"><h3>Failure behavior</h3><p id="detail-failure"></p></section><div class="inspector-footer">Architecture proposal · logical boundaries.<br>A box may contain several modules; it is not a mandate to create one microservice per responsibility.</div></aside></main>
+<div class="footnotes"><strong>Design boundaries:</strong> geography, legal applicability and data residency are separate decisions. Raw personal records do not belong in a global control-plane database by default. Provider fallback cannot weaken an approved processing boundary. This explorer is documentation; it deploys no infrastructure.<br><a href="../../ENTERPRISE-ARCHITECTURE.md">Read implementation choices, dependency order and recovery design</a> · <a href="../../EU-AI-ACT-CONTROL-MAP.md">Legal control mapping and sources</a></div>
+<script>
+'use strict';
+const details={"console": {"title": "Command center & enterprise identity", "responsibility": "One operator experience for inventory, approvals, incidents, economics and desired versus observed state. Human access uses enterprise SSO; authorization is enforced server-side.", "dependencies": "Enterprise IdP; tenant membership; role/attribute authorization; control API. No ERP or provider secrets in the browser.", "scaling": "Stateless frontend and API replicas. Cache permitted read models; isolate expensive reporting from operational controls.", "failure": "A console outage does not itself stop regional or site execution. Privilege changes and new approvals wait for the authoritative service."}, "registry": {"title": "Tenant, agent & workflow registry", "responsibility": "Defines ownership, intended purpose, home cell/site, immutable versions, allowed workflows and compatibility. A tenant mapping is an authorization boundary, not a display filter.", "dependencies": "Control database; artifact digests; tenant onboarding; legal and residency assessment; runtime inventory.", "scaling": "Partition operational ownership by tenant/cell. Maintain one authoritative home for each mutable object and fence migrations.", "failure": "Unknown identity, version or tenant assignment holds admission. A stale UI view cannot grant execution rights."}, "governance": {"title": "Governance & legal policy", "responsibility": "Converts reviewed obligations and internal safeguards into versioned controls. Resolves jurisdiction, legal role, purpose, effective date and evidence before issuing an execution envelope.", "dependencies": "Legal evidence and review owners; policy tests; signing keys; model/tool scope; retention and source-ACL rules.", "scaling": "Compile reusable policy bundles. Keep enforcement close to execution while centrally managing signed versions and exceptions.", "failure": "No valid policy or required evidence means no new consequential action. Offline sites retain only their last acknowledged, unexpired authority."}, "models": {"title": "Model qualification platform", "responsibility": "Qualifies the exact model, serving deployment, workload and data boundary. Runs connectivity, license, capability, quality, safety, load and cost checks before shadow/canary activation.", "dependencies": "Provider entitlement; model digest/revision; tokenizer and serving configuration; evaluation datasets; approved destinations and quota.", "scaling": "Separate evaluation compute from production inference. Reuse immutable evidence where its dependencies remain unchanged.", "failure": "A failed or expired qualification removes new-traffic eligibility. Fallback requires its own qualification and the same permitted scope."}, "treasury": {"title": "Treasury & allocation authority", "responsibility": "Allocates disjoint envelopes to execution cells or customer runtimes. Aggregates reconciled spend without making a global API call mandatory for every local action.", "dependencies": "Authoritative allocation ledger; regional/site reservation receipts; price revisions; currency and chargeback definitions.", "scaling": "Partition budgets by accountable owner. Reserve allocation at grant issuance; reconcile asynchronously with idempotent batch IDs.", "failure": "Unreported allocation remains committed. A disconnected runtime cannot replenish itself or borrow another site’s allowance."}, "releases": {"title": "Release & fleet controller", "responsibility": "Publishes signed runtime, workflow, adapter, policy and memory releases. Coordinates shadow/canary rollout, compatibility, rollback, quarantine and command acknowledgment.", "dependencies": "OCI registry; SBOM and signatures; CI evidence; compatibility matrix; deployment inventory; recovery plans.", "scaling": "Roll out by cell/site cohorts with concurrency and health limits. Isolate artifact distribution from the control API.", "failure": "A requested stop is not an acknowledged stop. Rollback does not reverse ERP transactions already committed."}, "ingress": {"title": "Regional ingress & ERP event adapter", "responsibility": "Authenticates events or requests, maps the tenant to its home cell, deduplicates source events and initiates the correct durable workflow.", "dependencies": "Tenant directory; supported ERP event/CDC/polling interface; source record versions; outbox and replay watermarks.", "scaling": "Per-tenant admission limits and queues; scale consumers with backlog while preserving per-record ordering.", "failure": "Duplicates are harmless through durable keys. Missing or reordered events trigger reconciliation, not invented state."}, "workflow": {"title": "Durable workflow & agent workers", "responsibility": "Persists business process state, timers, retries and human waits. Bounded agent activities generate proposals; durable orchestration coordinates recovery.", "dependencies": "Regional/site workflow history and task queues; versioned workflow code; brokered model/context/tool activities.", "scaling": "Scale activity workers separately from orchestration, using queue age and effective concurrency. Separate interactive, batch and evaluation pools.", "failure": "After worker failure, resume durable state. Retried activities need idempotency; uncertain ERP side effects are reconciled before retry."}, "admission": {"title": "Action admission & human approvals", "responsibility": "Checks identity, tenant, legal evidence, policy, release, source version, approval and budget immediately before a consequential operation. Approvals bind the exact operation and payload hash.", "dependencies": "Local policy evaluator; identity; assessment snapshot; reservation ledger; approval record; current ERP version.", "scaling": "Evaluate signed policy locally. Partition admission by tenant and keep required transactional checks in the home cell/site.", "failure": "Unknown or expired authority holds the action. A changed payload or source version invalidates approval. No bypass on dependency timeout."}, "ledger": {"title": "Regional reservation ledger", "responsibility": "Atomically reserves bounded cost before the next action, then settles metered usage and releases confirmed unused funds. It is financial truth for its allocated envelope.", "dependencies": "Transactional database; task/action idempotency key; allocation grant; provider usage; price revision.", "scaling": "Partition ownership rather than use a globally contended counter. Keep reservations transactional; caches are not the ledger.", "failure": "Ledger uncertainty stops new reservations. Recovery must reconcile outstanding spend before balances can be reused."}, "context": {"title": "Agent Memory context gateway", "responsibility": "Retrieves current, permitted evidence and reviewed guidance from graph, text and vector indexes. Every traversal and cache result respects tenant, purpose, provenance and source access.", "dependencies": "Source ACLs and revisions; graph lineage; content/index stores; freshness/conflict status; approved memory releases.", "scaling": "Partition by tenant and residency boundary. Start with relational/pgvector where sufficient; add a graph engine for demonstrated traversal needs.", "failure": "Missing, stale, conflicting or revoked evidence is explicit. Guidance is excluded; the workflow holds or follows its approved human-review path."}, "gateway": {"title": "Governed model gateway", "responsibility": "Routes a workload alias to a qualified endpoint only after filtering data boundary, capabilities, model revision, legal scope, quota and budget. Normalizes provider usage and errors.", "dependencies": "Model qualifications; provider adapter and secret reference; destination allowlist; quota; deadline; circuit breaker; task reservation.", "scaling": "Separate provider pools and tenant quotas. Admit by tokens, requests, active streams and deadlines; benchmark private GPU queues.", "failure": "Use bounded retries or a separately qualified fallback within scope. Never broaden geography or tool permissions to hide an outage."}, "broker": {"title": "Tool broker & ERP connector", "responsibility": "Owns scoped credentials and validates each requested business command. Uses native ERP APIs, idempotency where supported, expected record versions and explicit recovery.", "dependencies": "Action approval; policy verdict; ERP identity; adapter version; command ledger; source/version checks.", "scaling": "Partition per ERP/tenant and respect source-system limits. Circuit-break slow connectors without blocking unrelated workflows.", "failure": "Timeout after dispatch is an uncertain outcome. Query/reconcile before retry. Runtime rollback cannot undo an external transaction."}, "stores": {"title": "Regional durable stores", "responsibility": "Separates transactional workflow/ledger state, object evidence, graph/vector projections and operational telemetry by retention and access purpose.", "dependencies": "Encrypted PostgreSQL/Aurora; protected object storage; approved graph/index store; KMS; tested backup and recovery.", "scaling": "Scale stores independently by workload. Isolate noisy tenants and keep cross-region replication inside approved geography.", "failure": "Fenced recovery prevents two authoritative writers. Lost or unreconciled budget/write state must not silently re-enable admission."}, "evidence": {"title": "Evidence, telemetry & outcomes", "responsibility": "Reconstructs the action, policy, version, approver, cost and independent outcome. Produces permitted aggregate operational views for the central console.", "dependencies": "Durable action receipts; OpenTelemetry; outcome acceptance rules; redaction/retention; immutable evidence manifests.", "scaling": "Keep payload-heavy traces regional. Stream aggregates asynchronously and separate operational telemetry from audit/financial truth.", "failure": "Telemetry delay is visible. Loss of a required durable action receipt blocks completion or reconciliation; a trace backend is not the sole ledger."}, "providers": {"title": "Qualified model providers", "responsibility": "Bedrock Claude, Fireworks inference and separately qualified private open-weight serving are interchangeable only through a workload contract.", "dependencies": "Account entitlement; exact processing destinations; data terms; capability/behavior evaluation; deployment quotas and lifecycle.", "scaling": "Managed APIs use quota admission and provider bulkheads. Private pools need measured GPU/KV-cache sizing and serving-engine qualification.", "failure": "Bedrock source region is not the full routing boundary. Fireworks EUROPE is not automatically EU-only. A provider label never proves eligibility."}, "erp": {"title": "ERP systems of record", "responsibility": "Authoritative records for payroll, shifts, employee status, invoices and posted transactions. The agent runtime proposes or executes only approved bounded commands.", "dependencies": "Supported business API; scoped identity; source record revision; native transaction semantics; reconciliation queries.", "scaling": "Honor ERP rate/concurrency limits. Buffer work in durable queues; scale consumers only when the ERP can sustain them.", "failure": "The ERP’s committed state wins. An agent-generated summary or learned pattern cannot override it."}, "link": {"title": "Outbound control link", "responsibility": "The site initiates mutually authenticated synchronization. Downstream carries signed policy/releases/allocations; upstream carries acknowledgments, receipts and explicitly permitted metadata.", "dependencies": "Site identity; trust roots; signed manifests; monotonic sequence/epoch; idempotent batches; durable local outbox and reconciliation.", "scaling": "Schedule fleet sync with jitter, bounded batches and backpressure. Update catalog/status independently of local execution throughput.", "failure": "Offline does not imply stopped. Continue only preauthorized actions inside valid local authority; expiry holds new work. Air-gapped sites use a separately approved signed transfer process."}, "localadmission": {"title": "Local policy, approvals & admission", "responsibility": "Enforces the same policy contract beside the ERP. Checks the acknowledged assessment, tool scope, local identity, approval, source version and local budget before each action.", "dependencies": "Signed policy/assessment snapshot; local trust and secure clock; approval inbox; escrow ledger; workflow version.", "scaling": "Local evaluation removes synchronous central dependency. Replicate the service within a supported HA site footprint.", "failure": "Expired policy or lease holds new work. Consequential actions requiring fresh central approval stay blocked while disconnected."}, "escrow": {"title": "Local escrow & token ledger", "responsibility": "Spends only the site’s disjoint prepaid allowance. Reserves each bounded step, settles usage durably and queues signed receipts for reconciliation.", "dependencies": "Signed grant with site/tenant/epoch; durable reservation log; usage metering; replay-safe settlement and credit release.", "scaling": "Site-local transactions and bounded batches. Central treasury grants are partitioned and cannot be double-spent across sites.", "failure": "No offline refill. Database loss or uncertain reconciliation freezes the remaining grant until resolved; never infer unused balance from silence."}, "localidentity": {"title": "Local identity & secrets", "responsibility": "Establishes runtime workload identity, protects ERP/provider secrets and validates signed artifacts and policy. Human operators use approved local/federated identity.", "dependencies": "Site enrollment; workload certificates/trust roots; secret store; key rotation; network/egress policy; supported secure-time source.", "scaling": "Separate identities by runtime component and tenant. Automate rotation within the supported connected/offline operating contract.", "failure": "Expired identity or untrusted artifact blocks admission. A disconnected site needs explicitly provisioned offline validity, not indefinite cached credentials."}, "localstores": {"title": "Local receipts & encrypted state", "responsibility": "Durably stores workflows, reservations, approvals, source references, memory partitions and the outbound queue. Raw ERP content remains local by default.", "dependencies": "Site database; encrypted disks/object store; keys; backup/restore; retention; deletion tombstones; signed receipt batches.", "scaling": "Choose an HA storage footprint for enterprise sites. A single-node package is a bounded edge tier with a different availability commitment.", "failure": "Restore is tested with grant/command fencing. Tombstones and source epochs prevent deleted facts from returning after delayed sync."}, "private": {"title": "Local model serving", "responsibility": "Runs approved open-weight models inside the customer boundary. Model weights are a separately versioned, licensed payload; runtime installation does not imply GPU capacity.", "dependencies": "GPU/accelerator sizing; immutable weight digest; tokenizer/template; quantization; serving runtime; workload qualification; local quota.", "scaling": "Scale using measured token throughput, memory/KV-cache pressure and latency distributions; keep warm capacity where required.", "failure": "If local inference is unavailable, queue or hold. Remote fallback is permitted only where an explicit egress policy and matching qualification exist."}, "egress": {"title": "Optional approved remote inference", "responsibility": "A connected site may send approved workload inputs to a qualified remote provider. This is an explicit data-egress path, not part of air-gapped execution.", "dependencies": "Data classification and transfer approval; network route; provider credentials; qualified destination; usage reservation; retention terms.", "scaling": "Independent provider quotas, circuit breakers and tenant admission. Do not route private-only workloads through this path.", "failure": "On disconnect or denied egress, use qualified local inference or hold. Never silently relax the customer’s local-data requirement."}};
+let version='v1',selected='admission';
+function inspect(key){if(!details[key])return;selected=key;const data=details[key];for(const field of ['title','responsibility','dependencies','scaling','failure'])document.getElementById('detail-'+field).textContent=data[field];document.querySelectorAll('[data-node]').forEach(el=>{const current=el.dataset.node===key&&el.closest('#'+version+'-diagram');el.classList.toggle('selected',!!current);el.setAttribute('aria-pressed',String(!!current))})}
+function switchVersion(next){version=next;for(const v of ['v1','v2']){document.getElementById(v+'-diagram').hidden=v!==version;document.getElementById(v+'-button').setAttribute('aria-pressed',String(v===version))}document.getElementById('diagram-label').textContent=version==='v1'?'V1 · Managed regional execution cells':'V2 · Customer-managed runtime boundary';document.getElementById('svg-link').href=version+'-architecture.svg';document.getElementById('mermaid-link').href=version+'-architecture.mmd';inspect(version==='v1'?'admission':'localadmission')}
+document.querySelectorAll('[data-node]').forEach(el=>{el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','Inspect '+details[el.dataset.node].title);el.addEventListener('click',()=>inspect(el.dataset.node));el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();inspect(el.dataset.node)}})});
+document.querySelectorAll('[data-version]').forEach(button=>button.addEventListener('click',()=>switchVersion(button.dataset.version)));
+inspect(selected);
+</script></body></html>

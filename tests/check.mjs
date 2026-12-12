@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { seedReviewedCompliance, complianceFixtureSource } from './fixtures.mjs';
 
 const root = new URL('../dist/', import.meta.url);
-const source = ['app.js','model-platform.js','v2-runtime.js','agent-memory.js','operations.js','compliance-engine.js','compliance.js'].map(f=>readFileSync(new URL(f, root),'utf8')).join('\n');
+const source = ['app.js','model-platform.js','v2-runtime.js','agent-memory.js','operations.js','compliance-engine.js','compliance.js','architecture.js'].map(f=>readFileSync(new URL(f, root),'utf8')).join('\n');
 const html = readFileSync(new URL('index.html', root),'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
 const failures=[];let count=0;
 function setup(persisted){

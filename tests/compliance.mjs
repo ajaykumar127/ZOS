@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 const root = new URL('../', import.meta.url);
 const html = readFileSync(new URL('dist/index.html', root), 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
-const files = ['app.js', 'model-platform.js', 'v2-runtime.js', 'agent-memory.js', 'operations.js', 'compliance-engine.js', 'compliance.js'];
+const files = ['app.js', 'model-platform.js', 'v2-runtime.js', 'agent-memory.js', 'operations.js', 'compliance-engine.js', 'compliance.js','architecture.js'];
 const source = files.map(file => readFileSync(new URL('dist/' + file, root), 'utf8')).join('\n');
 const inspect = `
 window.__aos = {

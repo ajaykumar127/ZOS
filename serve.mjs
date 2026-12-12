@@ -4,8 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { resolve, extname, sep } from 'node:path';
 
 const root = fileURLToPath(new URL('./dist/', import.meta.url));
+const projectRoot = fileURLToPath(new URL('./', import.meta.url));
+const architectureRoot = fileURLToPath(new URL('./docs/architecture/', import.meta.url));
+const documents = new Set(['/preview.html','/ENTERPRISE-ARCHITECTURE.md','/IMPLEMENTATION-CONTRACTS.md','/EU-AI-ACT-CONTROL-MAP.md','/README.md']);
 const port = Number(process.env.PORT || 4187);
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg':'image/svg+xml', '.md':'text/plain; charset=utf-8', '.mmd':'text/plain; charset=utf-8' };
 const server = createServer(async (request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' });
@@ -13,8 +16,11 @@ const server = createServer(async (request, response) => {
   }
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
-    if (!file.startsWith(resolve(root) + sep)) {
+    const isDiagram = pathname.startsWith('/docs/architecture/');
+    const base = documents.has(pathname) ? projectRoot : isDiagram ? architectureRoot : root;
+    const relative = isDiagram ? pathname.slice('/docs/architecture'.length) : pathname === '/' ? '/index.html' : pathname;
+    const file = resolve(base, '.' + relative);
+    if (!file.startsWith(resolve(base) + sep)) {
       response.writeHead(403);
       return response.end('Forbidden');
     }
