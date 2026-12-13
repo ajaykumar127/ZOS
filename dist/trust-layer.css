@@ -16,3 +16,22 @@
 .trust-coverage-detail p{font-size:13px;margin-top:10px}.trust-check-detail{margin-top:6px}.trust-check-detail p{margin:8px 0 0}
 .trust-check{padding:15px 0}.trust-local-stores p,.trust-provider-boundary p{font-size:13px}
 @media(max-width:650px){.trust-section-head{padding:18px}.trust-coverage-row{padding:16px 18px}.trust-stage{min-height:56px}}
+
+/* Give section labels and descriptive copy distinct lines and consistent spacing. */
+.trust-page .eyebrow{display:block;line-height:1.5;margin:0 0 10px}
+.trust-page h2{line-height:1.35}
+.trust-page :is(p,dd){line-height:1.65}
+.trust-section-head p{margin-top:10px}
+.trust-stage-grid{gap:12px}
+.trust-stage{gap:12px;padding:14px;min-height:64px}
+.trust-local-stores{gap:24px}
+.trust-local-stores strong{display:block;line-height:1.5}
+.trust-local-stores p,.trust-provider-boundary p{margin-top:10px}
+.trust-provider-boundary{gap:24px}
+.trust-inspector-question{margin:18px 0 22px}
+.trust-inspector dl>div{padding:16px 0}
+.trust-inspector dt{line-height:1.5;margin-bottom:8px}
+.trust-principle-card p{margin:14px 0 20px}
+.trust-check-detail{margin-top:10px}
+.trust-check-detail p{margin-top:10px}
+@media(max-width:650px){.trust-stage{min-height:56px}.trust-local-stores{gap:22px}}

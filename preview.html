@@ -1297,6 +1297,25 @@ html body .login-story-copy>.eyebrow{
 .trust-check{padding:15px 0}.trust-local-stores p,.trust-provider-boundary p{font-size:13px}
 @media(max-width:650px){.trust-section-head{padding:18px}.trust-coverage-row{padding:16px 18px}.trust-stage{min-height:56px}}
 
+/* Give section labels and descriptive copy distinct lines and consistent spacing. */
+.trust-page .eyebrow{display:block;line-height:1.5;margin:0 0 10px}
+.trust-page h2{line-height:1.35}
+.trust-page :is(p,dd){line-height:1.65}
+.trust-section-head p{margin-top:10px}
+.trust-stage-grid{gap:12px}
+.trust-stage{gap:12px;padding:14px;min-height:64px}
+.trust-local-stores{gap:24px}
+.trust-local-stores strong{display:block;line-height:1.5}
+.trust-local-stores p,.trust-provider-boundary p{margin-top:10px}
+.trust-provider-boundary{gap:24px}
+.trust-inspector-question{margin:18px 0 22px}
+.trust-inspector dl>div{padding:16px 0}
+.trust-inspector dt{line-height:1.5;margin-bottom:8px}
+.trust-principle-card p{margin:14px 0 20px}
+.trust-check-detail{margin-top:10px}
+.trust-check-detail p{margin-top:10px}
+@media(max-width:650px){.trust-stage{min-height:56px}.trust-local-stores{gap:22px}}
+
 /* Reported inventory is visually distinct from simulated telemetry and controls. */
 .reported-agent-card{display:flex;align-items:center;gap:12px;margin:0 20px 16px;padding:13px 15px;border:1px solid var(--line-strong);border-left:3px solid var(--accent-ink);border-radius:8px;background:var(--surface-soft);color:var(--text)}.reported-agent-mark{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink);border-radius:7px;font-size:14px;font-weight:600}.reported-agent-copy{min-width:0;flex:1}.reported-agent-copy>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.reported-agent-copy strong{font-size:15px}.reported-agent-copy p{font-size:12px;margin:5px 0 0;color:var(--muted);line-height:1.5}.reported-agent-copy p>span{margin:0 5px}.reported-agent-status{display:inline-flex;align-items:center;padding:4px 7px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--text);font-size:11px;line-height:1.35;font-weight:500;white-space:nowrap}.reported-agent-card .button{font-size:12px!important;padding:8px 11px;min-height:38px;flex-shrink:0}.reported-agent-card .button svg{width:15px;height:15px}.reported-agent-row{background:var(--surface-soft)}.reported-agent-row td{vertical-align:middle}.reported-agent-row .agent-name strong{font-size:14px!important}.reported-agent-row .agent-name small{font-size:12px!important}.reported-telemetry{display:block;font-size:11px!important;line-height:1.45;color:var(--muted);margin-top:5px}.reported-agent-passport{font-size:14px;line-height:1.5}.reported-passport-status{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.reported-passport-status>span:last-child{font-size:12px;color:var(--muted)}.reported-passport-intro{font-size:14px!important;color:var(--muted);line-height:1.6;margin:0 0 20px}.reported-agent-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:0 0 20px}.reported-agent-facts dt{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}.reported-agent-facts dd{font-size:13px;line-height:1.5;color:var(--text);margin:0}.reported-agent-unknowns,.reported-agent-evidence{padding:13px 15px;background:var(--surface-soft);border:1px solid var(--line);border-radius:7px;margin:0 0 22px}.reported-agent-unknowns summary,.reported-agent-evidence summary{font-size:13px;cursor:pointer;color:var(--text)}.reported-agent-unknowns p,.reported-agent-evidence p{font-size:13px!important;line-height:1.6;color:var(--muted);margin:10px 0 0}.reported-agent-passport h3{font-size:16px;margin:0 0 15px}.reported-agent-adoption{list-style:none;counter-reset:adoption;padding:0;margin:0;display:grid;gap:13px}.reported-agent-adoption li{counter-increment:adoption;display:grid;grid-template-columns:24px 1fr;column-gap:10px}.reported-agent-adoption li:before{content:counter(adoption);grid-row:span 2;display:grid;place-items:center;width:23px;height:23px;font-size:11px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;color:var(--accent-ink)}.reported-agent-adoption strong{font-size:13px;line-height:1.4;font-weight:600}.reported-agent-adoption span{font-size:12px;line-height:1.5;color:var(--muted);margin-top:3px}.reported-agent-docs{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:17px;margin-top:21px}.reported-passport-boundary{font-size:12px!important;line-height:1.6;color:var(--muted);margin:15px 0 0}.reported-agent-row:focus-visible{outline:2px solid var(--accent-ink);outline-offset:-3px}
 @media(max-width:700px){.reported-agent-card{margin:0 16px 14px;padding:12px;flex-wrap:wrap}.reported-agent-copy{min-width:170px}.reported-agent-card .button{margin-left:44px;min-height:42px}.reported-agent-facts{grid-template-columns:1fr}.reported-agent-copy strong{font-size:14px}}
