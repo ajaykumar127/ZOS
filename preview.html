@@ -2456,11 +2456,12 @@ document.dispatchEvent(new CustomEvent('zos:client-ready'));
 
 'use strict';
 // File preview uses demo access. Served mode validates an HttpOnly server session.
+const LOGIN_DEFAULT_USERNAME='ajaykumar';
 const LOGIN_SESSION_KEY='zos-demo-session-v2';
 const LOGIN_SESSION_META_KEY='zos-demo-session-meta-v2';
 const LOGIN_SERVER_LOGOUT_PENDING_KEY='zos-server-logout-pending';
 const LOGIN_DEMO_IDENTITY=Object.freeze({id:'demo-ajay-kumar',name:'Ajay Kumar',type:'demo-user'});
-let loginError='',loginUsername='',loginRevoked=false,loginSessionMetadata=null;
+let loginError='',loginUsername=LOGIN_DEFAULT_USERNAME,loginRevoked=false,loginSessionMetadata=null;
 let loginServerChecked=false,loginServerIdentity=null,loginServerMetadata=null,loginServerBusy=false,loginServerSerial=0,loginServerTimer=null,loginServerLogoutPending=false;
 let loginRequestedCommand=new URLSearchParams(location.search).get('entry')==='command';
 function loginServerMode(){return window.ZOS_SERVER?.enabled===true}
@@ -2491,7 +2492,7 @@ function loginSubmit(username,password){
 function loginLogout(){
  if(loginServerMode())return loginServerLogout();
  const wasAuthenticated=loginAuthenticated(),actor=loginActor(),sessionId=loginAuditSessionId();
- loginRevoked=true;loginRequestedCommand=false;loginError='';loginUsername='';loginSessionMetadata=null;let cleared=true;
+ loginRevoked=true;loginRequestedCommand=false;loginError='';loginUsername=LOGIN_DEFAULT_USERNAME;loginSessionMetadata=null;let cleared=true;
  try{sessionStorage.removeItem(LOGIN_SESSION_KEY);if(sessionStorage.getItem(LOGIN_SESSION_KEY)==='1')throw new Error('Session remains')}catch{try{sessionStorage.setItem(LOGIN_SESSION_KEY,'0');if(sessionStorage.getItem(LOGIN_SESSION_KEY)==='1')throw new Error('Session remains')}catch{cleared=false;loginError='This tab is logged off, but its local session could not be cleared. Close the tab to end demo access.'}}
  try{sessionStorage.removeItem(LOGIN_SESSION_META_KEY)}catch{cleared=false;loginError='This tab is logged off, but local session cleanup is incomplete. Close the tab to end demo access.'}
  if(wasAuthenticated)loginAudit('access.logoff',cleared?'applied':'pending',cleared?'Demo session ended':'Tab access revoked; stored session cleanup pending',cleared?'The signed-in user logged off.':'The tab is closed to workspace access; browser storage cleanup could not be confirmed.',actor,sessionId,[{path:'session.active',before:true,after:false}]);
@@ -2506,7 +2507,7 @@ function loginServerAccept(response){
  clearTimeout(loginServerTimer);loginServerTimer=setTimeout(()=>loginServerExpire(),Math.min(2147483647,Math.max(1,Date.parse(session.expiresAt)-Date.now()+10)));
 }
 function loginServerClear(){clearTimeout(loginServerTimer);loginServerIdentity=null;loginServerMetadata=null;loginSessionMetadata=null;loginServerChecked=true;loginRevoked=true}
-function loginServerExpire(){if(!loginServerMode())return;loginServerSerial++;loginServerBusy=false;loginServerLogoutPending=false;try{sessionStorage.removeItem(LOGIN_SERVER_LOGOUT_PENDING_KEY)}catch{}loginServerClear();loginError='Your local server session has ended. Sign in again to continue.';closeModal();loginRender();loginAuthChanged()}
+function loginServerExpire(){if(!loginServerMode())return;loginServerSerial++;loginServerBusy=false;loginServerLogoutPending=false;try{sessionStorage.removeItem(LOGIN_SERVER_LOGOUT_PENDING_KEY)}catch{}loginServerClear();loginUsername=LOGIN_DEFAULT_USERNAME;loginError='Your local server session has ended. Sign in again to continue.';closeModal();loginRender();loginAuthChanged()}
 async function loginCheckServer(){
  if(!loginServerMode())return false;
  const request=++loginServerSerial;loginServerBusy=true;loginRender();
@@ -2536,7 +2537,7 @@ async function loginServerLogout(){
  if(!loginServerMode())return false;
  const request=++loginServerSerial;loginServerBusy=true;loginServerLogoutPending=true;
  try{sessionStorage.setItem(LOGIN_SERVER_LOGOUT_PENDING_KEY,'1')}catch{}
- loginServerClear();loginRequestedCommand=false;loginError='';loginUsername='';closeModal();loginUnderlyingOnboardingShow('landing');loginRender();loginAuthChanged();
+ loginServerClear();loginRequestedCommand=false;loginError='';loginUsername=LOGIN_DEFAULT_USERNAME;closeModal();loginUnderlyingOnboardingShow('landing');loginRender();loginAuthChanged();
  try{if(!window.zosAuditClient?.logout)throw new Error('Service unavailable');await window.zosAuditClient.logout();if(request!==loginServerSerial)return false;loginServerLogoutPending=false;try{sessionStorage.removeItem(LOGIN_SERVER_LOGOUT_PENDING_KEY)}catch{}return true}
  catch{if(request===loginServerSerial)loginError='This tab is locked, but server logoff could not be confirmed. Retry logoff when the local server is available.';return false}
  finally{if(request===loginServerSerial){loginServerBusy=false;loginRender();document.getElementById('login-username')?.focus()}}

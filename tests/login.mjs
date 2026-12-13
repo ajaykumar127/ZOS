@@ -65,6 +65,7 @@ function storedValues(){return [...Object.keys(w.localStorage).map(k=>w.localSto
 
 check('Fresh visits show login before onboarding and hide every protected surface',()=>{
   setup();signedOut();
+  assert.equal(select('#login-username').value,'ajaykumar');assert.equal(select('#login-username').readOnly,false);assert.equal(select('#login-password').value,'');
   assert.equal(select('#login-password').type,'password');
   assert(select('#login-username').labels.length>0);assert(select('#login-password').labels.length>0);
   assert.equal(select('#login-error').getAttribute('role'),'alert');
@@ -118,7 +119,7 @@ check('Hash and onboarding callbacks cannot reveal command screens without a ses
 check('Signing out from welcome clears the session and retains business state',()=>{
   setup();submit();const before=snapshot();logout();signedOut();
   assert.equal(sessionRef.getItem(key),null);assert.deepEqual(snapshot(),before);
-  assert.equal(select('#login-username').value,'');assert.equal(select('#login-password').value,'');
+  assert.equal(select('#login-username').value,'ajaykumar');assert.equal(select('#login-password').value,'');
 });
 
 check('Signing out from the wizard preserves its scoped draft and restores welcome after login',()=>{
