@@ -1,0 +1,33 @@
+'use strict';
+// Demonstration access only. This browser-side check is not production authentication.
+const LOGIN_SESSION_KEY='zos-demo-session-v1';
+let loginError='',loginUsername='',loginRevoked=false;
+let loginRequestedCommand=new URLSearchParams(location.search).get('entry')==='command';
+function loginAuthenticated(){if(loginRevoked)return false;try{return sessionStorage.getItem(LOGIN_SESSION_KEY)==='1'}catch{return false}}
+function loginSubmit(username,password){
+ loginUsername=typeof username==='string'?username:'';
+ if(username!=='Admin'||password!=='Admin'){loginError='The username or password is incorrect. Please try again.';loginRender();document.getElementById('login-password')?.focus();return false}
+ try{sessionStorage.setItem(LOGIN_SESSION_KEY,'1');if(sessionStorage.getItem(LOGIN_SESSION_KEY)!=='1')throw new Error('Session unavailable')}catch{loginError='Local session storage is unavailable. Enable session storage for this prototype, then try again.';loginRevoked=true;loginRender();return false}
+ loginRevoked=false;loginError='';loginUsername='';for(const input of document.querySelectorAll('#login-form input'))input.value='';const target=loginRequestedCommand?'command':'landing';loginRequestedCommand=false;onboardingShow(target);loginRender();return true;
+}
+function loginLogout(){
+ loginRevoked=true;loginRequestedCommand=false;loginError='';loginUsername='';
+ try{sessionStorage.removeItem(LOGIN_SESSION_KEY)}catch{try{sessionStorage.setItem(LOGIN_SESSION_KEY,'0')}catch{loginError='This tab is signed out, but its local session could not be cleared. Close the tab to end demo access.'}}
+ closeModal();loginUnderlyingOnboardingShow('landing');loginRender();document.getElementById('login-username')?.focus();
+}
+function loginMarkup(){return `<main class="login-layout" aria-labelledby="login-title"><section class="login-story"><div class="login-brand">zvoove<sup>®</sup></div><div class="login-story-copy"><span class="eyebrow">AGENTIC OPERATING SYSTEM</span><h2>Intelligent work.<br>Human direction.</h2><p>One place to connect your systems,<br>govern your agents and shape what comes next.</p><div class="login-orbit" aria-hidden="true"><div class="login-orbit-ring ring-one"></div><div class="login-orbit-ring ring-two"></div><span class="login-orbit-core">z</span><span class="login-orbit-node node-a">${icon('shield')}</span><span class="login-orbit-node node-b">${icon('agents')}</span><span class="login-orbit-node node-c">${icon('branch')}</span></div><div class="login-story-principles"><span>Connected systems</span><span>Governed agents</span><span>Shared intelligence</span></div></div><span class="login-story-footer">Built around people. Governed by design.</span></section><section class="login-form-side"><div class="login-form-wrap"><span class="login-demo-label"><span class="status-dot blue"></span> DEMO WORKSPACE</span><h1 id="login-title">Welcome to your<br>Agentic Operating System.</h1><p class="login-intro">Sign in to get started or manage your deployed agents.</p><form id="login-form" novalidate><label for="login-username">Username</label><input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your username" value="${esc(loginUsername)}" required><label for="login-password">Password</label><div class="login-password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" data-login-action="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></div><div id="login-error" role="alert">${loginError?`<p>${esc(loginError)}</p>`:''}</div><button id="login-submit" class="button primary" type="submit">Sign in ${icon('arrow')}</button></form><p class="login-credential-hint">Use your demo workspace credentials.</p><div class="login-boundary">${icon('info')}<p><strong>Demo access · local prototype</strong><span>This sign-in demonstrates the experience. Production identity and access controls are not connected.</span></p></div></div><div class="login-form-footer">ERP intelligence. Deliberately governed.</div></section></main>`}
+function loginRender(){
+ let root=document.getElementById('login-root');if(!root){root=document.createElement('div');root.id='login-root';document.body.append(root)}
+ const signedIn=loginAuthenticated();document.body.dataset.auth=signedIn?'signed-in':'signed-out';root.hidden=signedIn;root.inert=signedIn;
+ if(!signedIn){root.innerHTML=loginMarkup();for(const el of document.querySelectorAll('.sidebar,.app-shell,#onboarding-root')){el.hidden=true;el.inert=true}return}
+ // Restore accessibility after the signed-out gate; the entry controller owns the mode.
+ const command=document.body.dataset.entry==='command';for(const el of document.querySelectorAll('.sidebar,.app-shell')){el.hidden=!command;el.inert=!command}const onboarding=document.getElementById('onboarding-root');if(onboarding){onboarding.hidden=command;onboarding.inert=command}
+ for(const [selector,id] of [['.ob-welcome-header','welcome'],['.ob-wizard-top','wizard'],['.topbar-right','command']]){const holder=document.querySelector(selector);if(holder&&!holder.querySelector('[data-login-action="logout"]')){const button=document.createElement('button');button.id='login-logout-'+id;button.type='button';button.className='button small login-logout';button.dataset.loginAction='logout';button.textContent='Sign out';holder.append(button)}}
+}
+const loginUnderlyingOnboardingRender=onboardingRender;
+onboardingRender=function(...args){const result=loginUnderlyingOnboardingRender(...args);loginRender();return result};
+const loginUnderlyingOnboardingShow=onboardingShow;
+onboardingShow=function(mode){if(!loginAuthenticated()){loginRender();return false}return loginUnderlyingOnboardingShow(mode)};
+document.addEventListener('submit',event=>{if(event.target.id!=='login-form')return;event.preventDefault();const username=document.getElementById('login-username').value,password=document.getElementById('login-password').value;loginSubmit(username,password)});
+document.addEventListener('click',event=>{const action=event.target.closest('[data-login-action]')?.dataset.loginAction;if(action==='logout'){loginLogout();return}if(action==='toggle-password'){const input=document.getElementById('login-password');if(!input)return;const shown=input.type==='password';input.type=shown?'text':'password';const button=event.target.closest('button');button.textContent=shown?'Hide':'Show';button.setAttribute('aria-label',shown?'Hide password':'Show password');button.setAttribute('aria-pressed',String(shown));input.focus()}});
+loginRender();

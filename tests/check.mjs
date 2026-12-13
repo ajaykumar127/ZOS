@@ -12,7 +12,7 @@ function setup(persisted){
  const w=dom.window;w.structuredClone=structuredClone;w.scrollTo=()=>{};w.URL.createObjectURL=()=> 'blob:test';w.URL.revokeObjectURL=()=>{};
  w.addEventListener('error',e=>failures.push(e.error?.stack||e.message));
  if(persisted)w.localStorage.setItem('zvoove-aos-v1',persisted);
- w.eval(source+complianceFixtureSource);seedReviewedCompliance(w);w.document.querySelector('button[data-experience=v1]')?.click();return dom;
+ w.sessionStorage.setItem('zos-demo-session-v1','1');w.eval(source+complianceFixtureSource);seedReviewedCompliance(w);w.document.querySelector('button[data-experience=v1]')?.click();return dom;
 }
 let dom=setup(),w=dom.window,d=w.document;
 const click=(s)=>{const el=d.querySelector(s);assert(el,'Missing '+s);el.click();};

@@ -6,6 +6,8 @@ A Zvoove-inspired interactive prototype for governing agents, models, economics 
 
 ## Architecture and system map
 
+Sign in with the prototype credentials **Admin / Admin**, then start at the welcome screen: **Getting Started, Click Here** opens a seven-stage ERP-to-agent onboarding journey; **Agents Already Deployed Click here** opens the existing V1/V2 command center. Setup supports REST, SOAP, read-only database views, SFTP/file snapshots and manual fixtures without requiring MCP. See [ERP-ONBOARDING.md](ERP-ONBOARDING.md). Use `?entry=command` only for intentional direct links into the command center; login still applies. Demo access uses a tab session marker and stores no password. It is a navigation gate in a static prototype, not production authentication.
+
 Open **System architecture** in the sidebar in either V1 or V2. The map derives its nodes from the selected regional workspace: agents, legal holds, budgets, model configurations, releases, runtime leases/observed state, tenant memory and evidence. Drag to pan, use the zoom and fit controls, or select a component from the list. Inspectors link directly to agent passports, runtime installations and the correct memory tenant. This is current sandbox state, not live infrastructure telemetry.
 
 Open the [production architecture explorer](docs/architecture/architecture.html) for independent V1/V2 reference diagrams and 36 component inspectors. Read [ENTERPRISE-ARCHITECTURE.md](ENTERPRISE-ARCHITECTURE.md) for building blocks, concrete technologies, dependencies, data boundaries, model onboarding, Agent Memory, economics, sizing, failure behavior and build order. [IMPLEMENTATION-CONTRACTS.md](IMPLEMENTATION-CONTRACTS.md) defines the action envelope, command state machine, offline ledger and synchronization contract. Both diagrams are included as editable Mermaid and exportable SVG files.
@@ -59,6 +61,8 @@ npm start
 | `dist/v2-runtime.js` | Distributed runtime and deployment blueprint simulation |
 | `dist/agent-memory.js`, `dist/agent-memory.css` | Tenant context graph and reviewed learning |
 | `dist/memory-storage.js`, `dist/memory-storage.css` | Storage adapter plans, scoped manifests and qualification requirements |
+| `dist/onboarding.js`, `dist/onboarding.css` | Welcome screen, ERP setup, intake review, rehearsal and sandbox handoff |
+| `dist/login.js`, `dist/login.css` | Demo sign-in and sign-out before onboarding or command-center access |
 | `contracts/agent-memory/` | Backend-neutral contracts and non-durable reference adapter |
 | `dist/operations.js`, `dist/operations.css` | Isolated regional workspaces and selectors |
 | `dist/compliance-engine.js` | Scope assessment, evidence requirements and gate evaluation |
@@ -83,7 +87,7 @@ This rule catalog demonstrates staffing-relevant cases and does not implement th
 
 ## Validation
 
-The project passes **107 named interaction checks plus the regional isolation suite**, alongside **15 storage-contract conformance checks**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching, the navigable architecture map, storage-plan isolation and portable memory contracts. Tests include the self-contained bundle and run without calling model providers or ERP systems.
+The project passes **140 named interaction checks plus the regional isolation suite**, alongside **15 storage-contract conformance checks**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching, the navigable architecture map, storage-plan isolation, portable memory contracts, staged ERP onboarding and demo login/sign-out. Tests include the self-contained bundle and run without calling model providers or ERP systems.
 
 Rendered layout has not been visually verified in this environment because local browser inspection was unavailable. Sites hosting is not enabled for this workspace; the local prototype is not deployed to a public site.
 

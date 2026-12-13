@@ -31,7 +31,7 @@ function setup(saved = null, bundle = false, url = 'https://prototype.invalid/pr
   w.addEventListener('error', event => failures.push(event.error?.stack || event.message));
   if (saved) w.localStorage.setItem('zvoove-aos-v1', JSON.stringify(saved));
   const js = bundle ? [...d.querySelectorAll('script')].map(script => script.textContent).join('\n') : source;
-  w.eval(js + hooks);
+  w.sessionStorage.setItem('zos-demo-session-v1','1');w.eval(js + hooks);
 }
 const snapshot = () => w.__storageTest.snapshot();
 const plan = () => w.__storageTest.plan();

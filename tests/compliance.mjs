@@ -41,7 +41,7 @@ function setup(saved, bundled = false) {
   w.addEventListener('error', event => failures.push(event.error?.stack || event.message));
   if (saved) w.localStorage.setItem('zvoove-aos-v1', JSON.stringify(saved));
   const js = bundled ? [...d.querySelectorAll('script')].map(script => script.textContent).join('\n') : source;
-  w.eval(js + inspect);
+  w.sessionStorage.setItem('zos-demo-session-v1','1');w.eval(js + inspect);
 }
 const snap = () => w.__aos.snapshot();
 const select = selector => { const element = d.querySelector(selector); assert(element, 'Missing ' + selector); return element; };

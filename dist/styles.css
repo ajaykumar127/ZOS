@@ -29,3 +29,5 @@
 
 @media(max-height:820px) and (min-width:761px){.sidebar{padding-top:22px}.sidebar .brand{font-size:39px}.product-label{padding-top:12px;padding-bottom:17px}.workspace{margin-bottom:18px;padding:10px}.sidebar-bottom .sandbox-card{display:none}.experience-switch p{display:none}.experience-switch{padding:9px 7px;margin-bottom:5px}.experience-switch>span{margin-bottom:8px}.profile{padding-top:9px}.sidebar nav .nav-item{padding-top:10px;padding-bottom:10px}}
 @media(max-height:600px){.sidebar .workspace,.sidebar .product-label,.sidebar .nav-caption,.sidebar-bottom .profile,.sidebar-bottom .sandbox-card{display:none}.sidebar{padding-top:14px;padding-bottom:10px}.sidebar .brand{font-size:32px;min-height:35px;margin-bottom:14px}.sidebar nav{min-height:65px;margin-top:0}.sidebar-bottom{margin-top:10px}.experience-switch p{display:none}.experience-switch{margin-bottom:0}}
+
+.onboarding-release-details{margin:18px 0;color:var(--ink)}.onboarding-release-details summary{font-size:11px;color:#89749d;cursor:pointer;padding:6px 0}.onboarding-release-details .passport-grid{margin-top:12px}.onboarding-release-details strong{overflow-wrap:anywhere}

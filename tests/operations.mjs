@@ -6,7 +6,7 @@ const root=new URL('../dist/',import.meta.url);
 const source=['app.js','model-platform.js','v2-runtime.js','agent-memory.js','operations.js','compliance-engine.js','compliance.js'].map(f=>readFileSync(new URL(f,root),'utf8')).join('\n');
 const html=readFileSync(new URL('index.html',root),'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
 const errors=[];
-function setup(persisted){const dom=new JSDOM(html,{url:'https://prototype.invalid/',runScripts:'outside-only'});const w=dom.window;w.structuredClone=structuredClone;w.scrollTo=()=>{};w.CSS={escape:s=>s};w.addEventListener('error',e=>errors.push(e.error?.stack||e.message));if(persisted)w.localStorage.setItem('zvoove-aos-v1',persisted);w.eval(source+complianceFixtureSource);seedReviewedCompliance(w);return dom}
+function setup(persisted){const dom=new JSDOM(html,{url:'https://prototype.invalid/',runScripts:'outside-only'});const w=dom.window;w.structuredClone=structuredClone;w.scrollTo=()=>{};w.CSS={escape:s=>s};w.addEventListener('error',e=>errors.push(e.error?.stack||e.message));if(persisted)w.localStorage.setItem('zvoove-aos-v1',persisted);w.sessionStorage.setItem('zos-demo-session-v1','1');w.eval(source+complianceFixtureSource);seedReviewedCompliance(w);return dom}
 let dom=setup(),w=dom.window,d=w.document;
 const snap=()=>JSON.parse(w.localStorage.getItem('zvoove-aos-v1'));
 const click=s=>{const e=d.querySelector(s);assert(e,'Missing '+s);e.click()};
