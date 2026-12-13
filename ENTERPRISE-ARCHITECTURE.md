@@ -320,3 +320,13 @@ flowchart LR
 The most important architecture decisions to record are: one shared runtime contract; regional cells from V1; ERP as system of record; durable orchestration plus an independent tool broker; local enforcement of delegated authority; relational transaction/evidence foundations before specialist databases; memory guidance released separately from source facts; and no automatic authority expansion during fallback, learning or outage.
 
 Before declaring production readiness, demonstrate a complete correction-to-decision trace across one ERP workflow, a model/provider failure, a revoked memory, a disconnected site, an uncertain ERP commit and a restored ledger. The system must explain what it did, what remains unknown, which authority it used and who owns recovery. That evidence is the foundation for enterprise rollout.
+
+## Alfred integration evidence
+
+The supplied CTO/CPO material is captured in [ALFRED-ARCHITECTURE.md](ALFRED-ARCHITECTURE.md). Alfred is a full front-to-back ERP in development/co-creation testing with no active customers reported; it is not an observed ZOS-managed production agent. Its reported AWS architecture and OpenAI code defaults must be distinguished from the planned Kong gateway with Bedrock and Fireworks. The gateway targets inference admission and metering, while ERP writes remain subject to SoR permissions and approvals. Agent Memory remains a scoped derived context layer rather than a replacement for ERP transaction authority.
+
+The wider estate requires installation-specific adapters for REST, SOAP, Headless Delphi and approved read-only/file routes. Neither shared databases nor unified tenancy should be assumed. V1 can adopt Alfred’s existing boundaries incrementally; V2 qualifies local enforcement and gateway compatibility separately. The blueprint describes both paths, dependency order and the unresolved evidence.
+
+## Alfred V3 product direction
+
+[ALFRED-V3.md](ALFRED-V3.md) proposes an ERP-native outcome runtime above the V1/V2 deployment foundations. Its operational twin is a rebuildable projection of source facts and commitments; it is separate from reviewed Agent Memory and cannot supersede SoR authority. The case runtime binds planning, rehearsal, approval, exact ERP commands and accepted-outcome evidence to one versioned outcome contract. This provides a staffing-specific product experience while reusing ZOS identity, policy, inference, budget and memory services.

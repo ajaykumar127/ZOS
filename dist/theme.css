@@ -1144,3 +1144,11 @@ html body .experience-switch button small{font-size:10px!important}
 @media(max-height:900px){.sidebar .profile{display:none}}
 @media(max-width:900px){.sidebar-bottom{margin-top:10px}.experience-switch{padding:0}html body .experience-switch button{min-height:40px}}
 @media(max-width:600px){.operations-context{align-items:center}.operations-compact{flex-wrap:wrap}html body #operations-scope-compact{max-width:100%;width:190px}.operations-scope-detail{max-width:calc(100vw - 100px)}}
+
+/* Alfred V3 is a product workbench, alongside the V1/V2 execution foundations. */
+.experience-switch .alfred-v3-launch{display:flex;align-items:center;gap:9px;width:100%;margin-top:6px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);text-decoration:none;min-height:40px}
+.experience-switch .alfred-v3-launch>strong{font-size:12px;font-weight:650;color:var(--accent-ink)}
+.experience-switch .alfred-v3-launch>span{font-size:12px;line-height:1.25;font-weight:600}
+.experience-switch .alfred-v3-launch small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:2px}
+.experience-switch .alfred-v3-launch[aria-current=page]{background:var(--accent-soft);border-color:var(--accent-line)}
+@media(max-width:900px){.experience-switch .alfred-v3-launch{justify-content:center;padding:9px 3px}.experience-switch .alfred-v3-launch>span{display:none}}

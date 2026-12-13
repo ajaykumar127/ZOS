@@ -17,15 +17,34 @@ The onboarding goal is one named owner, one tenant, one bounded workflow and a r
 
 | Stage | What the operator supplies | Completion result |
 | --- | --- | --- |
-| **1. Your organization** | Organization, accountable owner, operating region, tenant and intended users | A scoped onboarding draft. Geography does not establish approved processing destinations or legal applicability. |
-| **2. Connect your ERP** | ERP name/version, interface route, data owner, approved source objects and intended freshness | A connection design and schema mapping. The prototype runs synthetic checks; live credentials and connectivity remain unverified. |
-| **3. Choose your first agent** | A workflow template, intended outcome, data needed and human handoff | A bounded agent mandate. Begin with reading and drafting; select an example such as an invoice exception summary or onboarding checklist draft. |
-| **4. Set the boundaries** | Allowed reads/tools, reviewer, retention, legal-scope facts, prohibited-use screening and oversight evidence | A reviewable operating envelope and an explicit purpose/territorial intake assessment. Unknown applicability holds sandbox creation; missing later evidence holds release promotion. |
-| **5. Configure its runtime** | V1 regional execution or V2 local execution; model route; Agent Memory storage plan; task budget and limits | A versioned runtime design. Choices are candidates, not qualified production connections. |
-| **6. Rehearse the workflow** | A synthetic or approved test fixture, expected result, failure scenarios and reviewer acceptance | A scoped validation receipt bound to the exact configuration revision. A failed test holds progression. |
-| **7. Review and launch** | Final configuration review, explicit sandbox acknowledgment and owner confirmation | One sandbox candidate, after the intake gate passes, and a route into the command center. Workload evaluation remains pending. No real ERP action or production installation occurs. |
+| **1. Your organization** | Organization, accountable owner, operating region, tenant and product path: existing ERP workflow or Alfred/Elevate full ERP | A scoped simulation draft. Alfred defaults to a bounded onboarding read/draft workflow. Geography and product selection establish no deployment or approval. |
+| **2. Connect your ERP** | ERP/installation name, access route to qualify, optional installation profile, future secret-reference label and intended freshness | A bounded connection design; a Delphi route also requires its operation contract. Unknown hosting/database/isolation details are allowed as discovery gaps. The prototype runs synthetic checks; live credentials and connectivity remain unverified. |
+| **3. Choose your first agent** | A named first workflow and required accepted-outcome definition | A bounded agent mandate with an explicit result to verify. Begin with reading and drafting; use a workflow appropriate to the chosen product path. |
+| **4. Set the boundaries** | Reviewer, legal-scope facts, scoped assessment reference and explicit read/draft, data-use and AI-assessment acknowledgments | A reviewable operating envelope and an explicit purpose/territorial intake assessment. Unknown applicability holds sandbox creation; missing later evidence holds release promotion. |
+| **5. Configure its runtime** | V1 regional or V2 local execution; candidate model route; required nonsecret workload identity reference and initiator policy; memory plan; task budget and limits | A versioned runtime design. Choices are candidates, not authenticated identities or qualified production connections. |
+| **6. Rehearse the workflow** | A synthetic fixture scenario, measurement owner, baseline status and an evidence reference when a baseline is reported | A scoped validation receipt bound to the exact revision. An unmeasured baseline is allowed for sandbox discovery; failed tests still hold progression. |
+| **7. Review and launch** | Review of selected product/access scope, accepted outcome, accountable owners, identity/delegation design, value evidence, memory and budget | One sandbox candidate after intake and synthetic preparation checks pass. Workload evaluation remains pending. No real ERP action or production installation occurs. |
 
 Show one stage at a time, a visible progress indicator, Back and Continue, and a concise reason when Continue is held. Save the draft so the operator can leave and resume. Completed earlier stages can be revisited; unreached stages cannot be skipped. Keep technical details in expandable guidance while giving the operator a clear next action.
+
+## Compact discovery extension
+
+The seven-stage flow adds eight discovery fields without creating additional screens. The implementation uses zero-based stage indexes; these correspond to visible stages 1–7 above.
+
+| Field | Stage index | Discovery rule |
+| --- | --- | --- |
+| `productPath` | 0 | Existing ERP workflow or Alfred/Elevate full ERP. Selecting Alfred starts a bounded onboarding/read-draft template, not an invoice default. This is a simulation choice only. |
+| `installationProfile` | 1 | A short hosting/database/tenant-isolation note. Unknown details are valid discovery gaps; a supplied architecture diagram never certifies this installation. |
+| `acceptedOutcome` | 2 | Required alongside the existing first-workflow selection and name; describe the result and evidence that would count as accepted. |
+| `workloadIdentityRef` | 4 | Required nonsecret label/reference for the future executing workload. Do not enter credentials; a label does not authenticate it. |
+| `initiatorPolicy` | 4 | User, system or mixed initiation. Record the intended delegation context without inventing a human initiator for background work. |
+| `measurementOwner` | 5 | Required person/team responsible for the baseline and outcome evidence. |
+| `baselineStatus` | 5 | Unmeasured, collecting or reported. An unmeasured baseline may enter the sandbox to collect shadow-baseline evidence. |
+| `baselineRef` | 5 | Required only when the baseline is reported; reference evidence rather than fabricate a result or ROI score. |
+
+Alfred/Elevate is reported as a full front-to-back ERP in development and expert/co-creation testing, with **zero active customers**. The product selection supplies no verified live configuration or accountable owners. Model dropdown entries remain candidates: the supplied repository report describes an OpenAI default for CoWork, separate Bedrock use for Signature, and a planned Kong/Bedrock/Fireworks direction. None establishes a qualified gateway route or running model configuration.
+
+The connector choice is an **access route to qualify**. No GraphQL capability is assumed. The bounded Headless Delphi operation reference remains required for that route. Fields persist with their regional/tenant draft; editing discovery inputs invalidates downstream checks. Older saved drafts receive explicit unknown defaults and cannot reuse a previous rehearsal to bypass the new required fields. Stage index 6 surfaces scope, accepted outcome, identity and value evidence while retaining all existing legal and quality holds. Baseline collection does not waive those holds, certify value or imply seat-based pricing.
 
 ## An older ERP is a supported starting point
 
@@ -78,3 +97,9 @@ In production, persist the release record and its publication event atomically w
 The operator then enters the command center with the new staged deployment selected, its configuration and evidence visible, and remaining live-deployment requirements clearly identified.
 
 The prototype records only the explicitly reviewed intake classification on a draft-specific legal profile. It does not mark model, release, runtime, action or memory evidence as approved, and it does not overwrite the template agent’s assessment. A setup rehearsal is not a 500-task benchmark: new candidates display evaluation pending and cannot be promoted through the ordinary release buttons until a qualified evaluation workflow supplies the missing evidence.
+
+## Heterogeneous ERP estate and Headless Delphi
+
+The CTO reports varied REST/SOAP maturity, no known GraphQL, mixed databases and tenant isolation, and no shared hosting standard. Record these per installation instead of inferring capabilities from a product family. L1 has a first Headless Delphi use case with reported feature coverage below 1%; its DLL startup latency has not been measured here.
+
+The setup flow includes a Headless Delphi option that requires a bounded, versioned read-operation reference. Changing that reference invalidates connection checks and downstream rehearsal. A synthetic adapter-startup timeout holds preparation. Production qualification still needs operation-level permissions, schema/source-version contracts, tenant binding, measured cold/warm latency, bounded retries, queue limits and deadline handling. Side-effecting operations additionally require SoR authorization, approval, idempotency and reconciliation. No DLL is loaded and no ERP is contacted by this prototype.

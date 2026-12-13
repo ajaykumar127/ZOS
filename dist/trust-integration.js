@@ -6,6 +6,18 @@ for(const nav of [BASE_NAV,V2_NAV,NAV]){
     nav.splice(after<0?1:after+1,0,['trust','Trust Layer','lock']);
   }
 }
+for(const nav of [BASE_NAV,V2_NAV,NAV]){
+  if(!nav.some(item=>item[0]==='alfred')){
+    const after=nav.findIndex(item=>item[0]==='architecture');
+    nav.splice(after<0?1:after+1,0,['alfred','Alfred blueprint','agents']);
+  }
+}
+for(const nav of [BASE_NAV,V2_NAV,NAV]){
+  if(!nav.some(item=>item[0]==='alfred-v3')){
+    const after=nav.findIndex(item=>item[0]==='overview');
+    nav.splice(after+1,0,['alfred-v3','Alfred V3','bolt']);
+  }
+}
 const architectureBeforeTrust=architectureGraph;
 architectureGraph=function(){
   const graph=architectureBeforeTrust(),y=graph.height;
@@ -28,12 +40,17 @@ architectureGraph=function(){
   const reported=typeof deployedAgentRecords==='function'?deployedAgentRecords():[];
   if(reported.some(agent=>agent.id==='alfred-dach')){
     const core=graph.nodes.find(node=>node.id==='core');
-    if(core){core.facts=core.facts.map(pair=>pair[0]==='Agents'?['Simulated agents',pair[1]]:pair);core.facts.push(['Reported deployments',String(reported.length)])}
+    if(core){core.facts=core.facts.map(pair=>pair[0]==='Agents'?['Simulated agents',pair[1]]:pair);core.facts.push(['Reported ERP platforms',String(reported.length)])}
     const row=graph.height;
-    graph.nodes.push({id:'reported:alfred-dach',label:'Alfred · DACH',metric:'Deployed · user reported',status:'Not enrolled',x:455,y:row+54,w:630,h:112,dependencies:['trust-policy','trust-gateway'],page:'fleet',detail:'An existing DACH deployment reported by the workspace owner. This inventory entry has no connected runtime, verified owner, provider, spend or outcome telemetry. Adoption into ZOS requires identity, read-only telemetry, contract qualification and acknowledged managed control.',facts:[['Source','Workspace owner report'],['Market','DACH · not proof of hosting or residency'],['ZOS connectivity','Not connected'],['Operating telemetry','Not provided'],['Control authority','Not enrolled · no production commands'],['Next step','Confirm owner, purpose, ERP and runtime contract']]});
+    graph.nodes.push({id:'reported:alfred-dach',label:'Alfred · DACH ERP',metric:'Development · co-creation',status:'No active customers',x:455,y:row+54,w:630,h:112,dependencies:['trust-policy','trust-gateway'],page:'alfred',detail:'A full front-to-back ERP in development and expert/co-creation testing, according to the CPO. The CTO supplied an AWS C1/C2 architecture and a pinned repository report. OpenAI-backed code defaults are separate from the planned Kong gateway with Bedrock and Fireworks. ZOS has no live connection or verified runtime configuration.',facts:[['Source','CPO / CTO reports and supplied C1/C2'],['Product scope','Recruiting and CRM through gross payroll'],['Active customers','0 · CPO report'],['Repository default','OpenAI · gpt-6-luna · not live-verified'],['Gateway target','Kong → Bedrock / Fireworks · planned'],['Control authority','Not enrolled · no production commands'],['Next step','Confirm owner, live settings, gateway contract and workflow baselines']]});
     graph.edges.push({source:'trust-policy',target:'reported:alfred-dach'},{source:'trust-gateway',target:'reported:alfred-dach'});
-    graph.groups.push({label:'EXISTING DEPLOYMENTS · REPORTED INVENTORY / ADOPTION REQUIREMENTS',x:12,y:row,w:1516,h:200});
+    graph.groups.push({label:'ALFRED · REPORTED PRODUCT / ZOS INTEGRATION DESIGN',x:12,y:row,w:1516,h:200});
     graph.height=row+230;
+    const conceptRow=graph.height;
+    graph.nodes.push({id:'design:alfred-v3',label:'Alfred V3 · outcome runtime',metric:'Operational commitments · supervised responses',status:'Product proposal',x:455,y:conceptRow+54,w:630,h:112,dependencies:['reported:alfred-dach','trust-policy','trust-gateway'],page:'alfred-v3',detail:'An Alfred-specific product layer connects a staffing event to a bounded case, derived commitment graph, consequence rehearsal, scoped supervisor decision, deterministic ERP command and accepted outcome. It reuses ZOS governance on a qualified V1 or V2 foundation. Interactive cases are synthetic and have no business authority.',facts:[['Product unit','An accepted business outcome'],['Context','Rebuildable operational twin + reviewed Agent Memory'],['Action authority','SoR permissions, source versions and scoped approval'],['Learning','Evidence → reviewed proposal → evaluated version'],['Experience','Synthetic outcome workbench · no ERP connection']]});
+    for(const source of ['reported:alfred-dach','trust-policy','trust-gateway'])graph.edges.push({source,target:'design:alfred-v3'});
+    graph.groups.push({label:'ALFRED V3 · PROPOSED PRODUCT LAYER / SHARED ZOS FOUNDATION',x:12,y:conceptRow,w:1516,h:200});
+    graph.height=conceptRow+230;
   }
   return graph;
 };

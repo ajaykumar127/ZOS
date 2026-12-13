@@ -2,11 +2,11 @@
 
 A Zvoove-inspired interactive prototype for governing agents, models, economics and distributed ERP workflows. The project includes editable source, a standalone preview, architecture documents, an EU AI Act control map and automated interaction checks.
 
-**Open `preview.html` directly** to explore without installing dependencies. All operating data is synthetic; no provider, ERP or production runtime is connected.
+**Open `preview.html` directly** to explore without installing dependencies. Operating metrics are synthetic. Alfred’s separate product profile records supplied CTO/CPO evidence; no provider, ERP or production runtime is connected.
 
 ## Architecture and system map
 
-Sign in with the prototype credentials **Ajay Kumar / Admin01!**, then start at the welcome screen: **Getting Started, Click Here** opens a seven-stage ERP-to-agent onboarding journey; **Agents Already Deployed Click here** opens the existing V1/V2 command center. Setup supports REST, SOAP, read-only database views, SFTP/file snapshots and manual fixtures without requiring MCP. See [ERP-ONBOARDING.md](ERP-ONBOARDING.md). Use `?entry=command` only for intentional direct links into the command center; login still applies. Demo access uses a tab session marker and stores no password. It is a navigation gate in a static prototype, not production authentication.
+Sign in with the prototype credentials **Ajay Kumar / Admin01!**, then start at the welcome screen: **Getting Started, Click Here** opens a seven-stage ERP-to-agent onboarding journey; **Agents Already Deployed Click here** opens the existing V1/V2 command center. Setup supports REST, SOAP, bounded Headless Delphi operations, read-only database views, SFTP/file snapshots and manual fixtures without requiring MCP. Discovery records the product path, installation constraints, one accepted outcome, workload/initiator identity design and a measurement owner/baseline plan. Choosing Alfred starts a bounded onboarding workflow with development status; it grants no product-wide release authority. See [ERP-ONBOARDING.md](ERP-ONBOARDING.md). Use `?entry=command` only for intentional direct links into the command center; login still applies. Demo access uses a tab session marker and stores no password. It is a navigation gate in a static prototype, not production authentication.
 
 Open **System architecture** in the sidebar in either V1 or V2. The map derives its nodes from the selected regional workspace: agents, legal holds, budgets, model configurations, releases, runtime leases/observed state, tenant memory and evidence. Drag to pan, use the zoom and fit controls, or select a component from the list. Inspectors link directly to agent passports, runtime installations and the correct memory tenant. This is current sandbox state, not live infrastructure telemetry.
 
@@ -21,9 +21,21 @@ The **V1 / V2 switch at the bottom of the sidebar** preserves the selected regio
 - **V1:** central command center, agent passports, governance, approval queues, model onboarding, routing, tokenomics, efficiency and release control.
 - **V2:** the same controls plus independent on-prem runtime blueprints, local budget allowances, observed versus desired state, offline leases, tenant-scoped Agent Memory and workflow decision replay.
 
-### Existing deployment · Alfred
+### Alfred V3 · an outcome workbench
 
-Alfred is featured first in European operations as a **user-reported DACH deployment**. Its passport and [adoption plan](ALFRED-ONBOARDING.md) distinguish inventory registration, read-only telemetry, qualification and acknowledged managed control. No owner, purpose, provider, spend or outcome telemetry has been invented, and no production connection is established. The six sample agents remain a separate simulated cohort.
+Open **Alfred V3** from the dedicated launcher below V1/V2. Contextual links also connect Alfred’s evidence and architecture to the workbench. V3 proposes an ERP experience organized around operational commitments: coverage, starter readiness and time/payroll consistency. A derived operational graph connects the affected records; a supervisor can compare response strategies, rehearse constraints and inspect the evidence needed to accept an outcome.
+
+This is an Alfred-specific product layer that can use a qualified V1 or V2 deployment foundation. Its proposed cycle is **event → bounded case → consequence preview → scoped approval → deterministic ERP command → authoritative outcome → value proof**. ZOS supplies identity, policy, gateway governance, budgets and reviewed memory. V3 does not establish a third hosting stack or automatically activate business authority.
+
+The interactive cases are synthetic, with local rehearsal state. They do not call an ERP, assign a worker, change payroll or generate production audit evidence. Read [ALFRED-V3.md](ALFRED-V3.md) for the original architecture, outcome contracts, operational twin, dependencies and staged implementation path.
+
+### Alfred · evidence and integration foundations
+
+Alfred is featured first in European operations as a **full front-to-back ERP in development and co-creation testing**, with **no active customers** according to the CPO. Its scope runs from recruiting and CRM through contracts, onboarding, scheduling, time tracking and gross payroll. The six sample agents remain a separate simulated cohort. Owner, live runtime settings, usage and outcome metrics remain unverified.
+
+Open **Alfred blueprint** for product scope, an inspectable current/target architecture, the planned Kong/Bedrock/Fireworks gateway and a workflow value-proof framework. The supplied repository report describes OpenAI defaults; the planned gateway does not imply a completed migration. Each proposed call carries both workload identity and initiating user/system identity. Model calls, tool commands and memory access retain separate authorization boundaries.
+
+Read [ALFRED-ARCHITECTURE.md](ALFRED-ARCHITECTURE.md) and [ALFRED-ONBOARDING.md](ALFRED-ONBOARDING.md) for the evidence, integration sequence and open decisions. The original [C1/C2 image](assets/reference/alfred-c1-c2.png) is included. July and Q1 references are reported timing, not independently confirmed launch commitments. Value proof uses accepted workflow outcomes, review/rework effort and full delivery costs. No seat-based pricing assumption or measured customer ROI is asserted.
 
 ### Trust Layer
 
@@ -75,7 +87,10 @@ npm start
 | `dist/memory-storage.js`, `dist/memory-storage.css` | Storage adapter plans, scoped manifests and qualification requirements |
 | `dist/onboarding.js`, `dist/onboarding.css` | Welcome screen, ERP setup, intake review, rehearsal and sandbox handoff |
 | `dist/login.js`, `dist/login.css` | Named demo login, Log off and audit session identity |
-| `dist/deployed-agents.js`, `dist/deployed-agents.css` | Existing deployment inventory, Alfred passport and adoption boundary |
+| `dist/deployed-agents.js`, `dist/deployed-agents.css` | Reported product inventory, Alfred passport and integration boundary |
+| `dist/alfred-blueprint.js`, `dist/alfred-blueprint.css` | Alfred evidence, inspectable architecture, gateway plan and value proof |
+| `dist/alfred-v3.js`, `dist/alfred-v3.css` | Proposed outcome workbench, synthetic cases, consequence rehearsals and V3 architecture |
+| `dist/login-polish.css` | Enlarged landing illustration and aligned principle labels |
 | `dist/trust-engine.js`, `dist/trust-layer.js`, `dist/trust-layer.css`, `dist/trust-integration.js` | Trust architecture, coverage, read-only rehearsals and system-map integration |
 | `dist/theme.js`, `dist/theme.css`, `assets/brand/` | Official website mint and Overpass font, readable typography and persistent light/dark preference |
 | `dist/audit-trail.js`, `dist/audit-ui.js`, `dist/audit-ui.css` | Persistent local change history, enforcement records, filters and exports |

@@ -80,7 +80,7 @@ function connection(connector='soap') {
   assert.equal(draft().step,2);
 }
 function workflow(template='invoice') {
-  field('template',template); field('agentName','First invoice assistant'); action('next');
+  field('template',template); field('agentName','First invoice assistant'); field('acceptedOutcome','Reviewer accepts a sourced exception list for one invoice'); action('next');
   assert.equal(draft().step,3);
 }
 function safeguards() {
@@ -92,9 +92,11 @@ function safeguards() {
 function runtime(mode='v1') {
   field('mode',mode); field('model',mode==='v2'?'private':'bedrock');
   field('memory',mode==='v2'?'private':'core'); field('budget',100);
+  field('workloadIdentityRef','agents/invoice-review'); field('initiatorPolicy','user');
   action('next'); assert.equal(draft().step,5);
 }
 function rehearsal(scenario='pass') {
+  if(!draft().measurementOwner) field('measurementOwner','Customer value owner');
   const input=select('#ob-scenario'); input.value=scenario;
   input.dispatchEvent(new w.Event('change',{bubbles:true}));
   action('rehearse');
@@ -260,7 +262,7 @@ check('Forged steps and unknown connector template or model identifiers fail fun
   w.__onboardingTest.tamper({step:5,completed:[0,1,2,3,4]});
   w.__onboardingTest.next(); w.__onboardingTest.launch();
   assert.equal(snapshot().deployments.length,count); assert(!draft().launchId);
-  for(const [name,index] of [['connector',1],['template',2],['model',4]]) {
+  for(const [name,index] of [['productPath',0],['connector',1],['template',2],['model',4],['initiatorPolicy',4],['baselineStatus',5]]) {
     setup(); review(); const before=snapshot().deployments.length;
     w.__onboardingTest.tamper({[name]:'unregistered-provider',step:6,completed:[0,1,2,3,4,5]});
     assert(w.__onboardingTest.validate(index).length>0,`Unknown ${name} must be rejected`);
@@ -301,6 +303,120 @@ check('A persisted rehearsal resumes behind the welcome screen and remains sandb
   setup({saved:savedAgain,onboarding:onboardingAgain,bundle:true}); action('start');
   const count=snapshot().deployments.length; w.__onboardingTest.launch();
   assert.equal(snapshot().deployments.length,count); assert.equal(draft().launchId,id);
+});
+
+check('Headless Delphi requires a bounded operation and a changed contract invalidates preparation',()=>{
+  setup(); organization(); field('erpName','L1 · test installation'); field('connector','delphi');
+  field('secretRef','l1/read-only'); action('check-connector');
+  assert(!draft().connectorCheck); assert(/operation contract/i.test(text('#onboarding-errors')));
+  field('operationRef','l1/read-starter/v1'); action('check-connector'); assert(draft().connectorCheck);
+  action('next'); workflow(); safeguards(); runtime(); rehearsal(); action('next');
+  assert.equal(draft().step,6); stage(1); field('operationRef','l1/read-starter/v2');
+  assert.equal(draft().connectorCheck,null); assert.equal(draft().rehearsal,null);
+  assert.deepEqual(draft().completed,[0]); assert.equal(draft().classificationReview,false);
+  w.__onboardingTest.launch(); assert(!draft().launchId);
+});
+
+check('Adapter startup timeout holds a Delphi rehearsal and launch preserves its operation boundary',()=>{
+  setup(); organization(); field('erpName','L1 · test installation'); field('connector','delphi');
+  field('secretRef','l1/read-only'); field('operationRef','l1/read-starter/v1');
+  action('check-connector'); action('next'); workflow(); safeguards(); runtime('v2');
+  rehearsal('startup'); assert.equal(draft().rehearsal.passed,false);
+  assert.equal(draft().rehearsal.checks[0][1],false); action('next'); assert.equal(draft().step,5);
+  rehearsal(); action('next'); assert(text('.ob-review-grid').includes('l1/read-starter/v1')); action('launch');
+  const deployment=snapshot().deployments.find(x=>x.id===draft().launchId);
+  assert.equal(deployment.onboarding.operationContract,'l1/read-starter/v1');
+  assert.equal(deployment.onboarding.readDraftOnly,true); assert.equal(deployment.onboarding.productionConnected,false);
+});
+
+check('Alfred discovery starts with a bounded onboarding outcome and cannot grant rollout',()=>{
+  setup(); action('start'); field('productPath','alfred');
+  assert.equal(draft().template,'onboarding'); assert.equal(draft().owner,'');
+  assert.equal(draft().measurementOwner,''); assert.equal(draft().acceptedOutcome,'');
+  assert.equal(draft().installationProfile,''); assert.equal(draft().baselineStatus,'unmeasured');
+  assert(/full front-to-back ERP/.test(text('#onboarding-root')));
+  assert(/development and co-creation/.test(text('#onboarding-root')));
+  assert(/0 active customers/.test(text('#onboarding-root')));
+  field('organization','Alfred co-creation workspace'); field('owner','Product setup owner'); action('next');
+  field('connector','rest'); field('secretRef','alfred/read-only'); action('check-connector'); action('next');
+  assert.equal(draft().template,'onboarding'); assert(/Alfred integration scope unconfirmed/.test(text('#onboarding-root')));
+  field('agentName','Alfred starter review'); field('acceptedOutcome','Reviewer accepts a sourced and complete starter checklist'); action('next');
+  safeguards(); runtime(); rehearsal(); action('next');
+  assert(/full ERP in development/.test(text('.ob-review-grid'))); action('launch');
+  const record=snapshot().deployments.find(x=>x.id===draft().launchId);
+  assert.equal(record.agent,'Onboarding concierge'); assert.equal(record.stage,0);
+  assert.equal(record.onboarding.productPath,'alfred'); assert.equal(record.onboarding.productReadiness,'reported-development');
+  assert.equal(record.onboarding.productionConnected,false); assert.equal(record.evaluationPending,true);
+  assert.equal(record.onboarding.baselineStatus,'unmeasured'); assert.equal(record.onboarding.baselineRef,null);
+  assert.equal(w.__onboardingTest.qualifyCandidateForTest(record.id).allowed,true);
+  action('deployments'); w.__onboardingTest.showPromotion(record.id);
+  assert(!d.querySelector(`[data-confirm-promote="${record.id}"]`));
+});
+
+check('An accepted outcome is required and changing it invalidates review and rehearsal',()=>{
+  setup(); organization(); connection(); field('agentName','Starter draft'); action('next');
+  assert.equal(draft().step,2); assert(/accepted outcome/.test(text('#onboarding-errors')));
+  workflow(); safeguards(); runtime(); rehearsal(); action('next');
+  stage(2); field('acceptedOutcome','A reviewer accepts one corrected and source-linked checklist');
+  assert.equal(draft().rehearsal,null); assert.equal(draft().classificationReview,false);
+  assert.deepEqual(draft().completed,[0,1]); w.__onboardingTest.launch(); assert(!draft().launchId);
+});
+
+check('Installation discovery stays unverified and changes invalidate the connection contract',()=>{
+  setup(); review(); stage(1); select('#ob-installationProfile').closest('details').open=true;
+  field('installationProfile','Hosted SQL Server; tenant database separation; evidence ops/install-v1');
+  assert.equal(draft().connectorCheck,null); assert.equal(draft().rehearsal,null);
+  assert.equal(draft().classificationReview,false); assert(/remain unverified/.test(text('#onboarding-root')));
+  assert.equal(select('#ob-installationProfile').closest('details').open,true);
+  action('check-connector'); assert(draft().connectorCheck);
+  const before=draft().connectorCheck; field('installationProfile','Unknown hosting; tenant isolation still to verify');
+  assert.equal(draft().connectorCheck,null); action('check-connector'); assert.notEqual(draft().connectorCheck,before);
+});
+
+check('Workload identity and actual initiation are required without accepting credential-like values',()=>{
+  setup(); organization(); connection(); workflow(); safeguards(); action('next');
+  assert.equal(draft().step,4); assert(/workload identity/.test(text('#onboarding-errors')));
+  field('workloadIdentityRef','sk-synthetic-credential-example'); field('initiatorPolicy','system'); action('next');
+  assert.equal(draft().step,4); assert(/nonsecret/.test(text('#onboarding-errors')));
+  field('workloadIdentityRef','agents/background-starter'); action('next'); assert.equal(draft().step,5);
+  assert.equal(draft().initiatorPolicy,'system'); assert.equal(draft().rehearsal,null);
+  action('rehearse'); assert.equal(draft().rehearsal,null); assert(/measurement/.test(text('#onboarding-errors')));
+});
+
+check('Value proof allows an unmeasured sandbox baseline but requires an owner and evidence for reported baselines',()=>{
+  setup(); organization(); connection(); workflow(); safeguards(); runtime();
+  action('rehearse'); assert.equal(draft().rehearsal,null);
+  field('measurementOwner','Customer outcome owner'); field('baselineStatus','reported'); action('rehearse');
+  assert.equal(draft().rehearsal,null); assert(/baseline evidence reference/.test(text('#onboarding-errors')));
+  field('baselineRef','value/invoice-baseline-v1'); rehearsal(); assert.equal(draft().rehearsal.passed,true);
+  field('measurementOwner','New outcome owner'); assert.equal(draft().rehearsal,null);
+  rehearsal(); action('next'); assert(text('.ob-review-grid').includes('value/invoice-baseline-v1'));
+  action('launch'); const record=snapshot().deployments.find(x=>x.id===draft().launchId);
+  assert.equal(record.onboarding.measurementOwner,'New outcome owner'); assert.equal(record.onboarding.baselineStatus,'reported');
+  assert.equal(record.onboarding.baselineRef,'value/invoice-baseline-v1');
+  assert(!Object.hasOwn(record.onboarding,'roi')); assert.equal(record.evaluationPending,true);
+});
+
+check('Discovery fields persist in the bundle and remain isolated by tenant',()=>{
+  setup(); action('start'); field('productPath','alfred'); field('organization','Alfred discovery'); field('owner','Product owner'); action('next');
+  field('installationProfile','Unknown region; diagram supplied, installation not verified');
+  const saved=snapshot(),onboarding=savedDrafts(); setup({saved,onboarding,bundle:true}); action('start');
+  assert.equal(draft().productPath,'alfred'); assert.equal(draft().template,'onboarding');
+  assert.equal(select('#ob-installationProfile').value,'Unknown region; diagram supplied, installation not verified');
+  stage(0); field('tenant','nl'); assert.equal(draft().productPath,'existing'); assert.equal(draft().installationProfile,'');
+  field('tenant','de'); assert.equal(draft().productPath,'alfred'); assert(draft().installationProfile.includes('Unknown region'));
+});
+
+check('Older saved drafts gain explicit unknown discovery fields and cannot reuse readiness',()=>{
+  setup(); review(); const saved=snapshot(),store=JSON.parse(savedDrafts());
+  const old=store.drafts[store.active];
+  for(const field of ['productPath','installationProfile','acceptedOutcome','workloadIdentityRef','initiatorPolicy','measurementOwner','baselineStatus','baselineRef'])delete old[field];
+  setup({saved,onboarding:JSON.stringify(store)}); action('start');
+  assert.equal(draft().productPath,'existing'); assert.equal(draft().installationProfile,'');
+  assert.equal(draft().baselineStatus,'unmeasured'); assert.equal(draft().measurementOwner,'');
+  const before=snapshot().deployments.length; w.__onboardingTest.launch();
+  assert.equal(snapshot().deployments.length,before); assert(!draft().launchId);
+  assert(w.__onboardingTest.validate(6).some(error=>error.includes('accepted outcome')));
 });
 
 dom?.window.close();
