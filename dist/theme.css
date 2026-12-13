@@ -1104,3 +1104,43 @@ html body :is(.metric-value,.budget-value,.mini-stat strong,.audit-summary stron
  .topbar{padding:14px 18px}.ob-stage-card{padding:22px 20px}.metric{padding:18px;min-height:140px}
 }
 @media(max-width:480px){.topbar{padding:14px}.ob-stage-card{padding:22px 16px}}
+
+/* Compact operating scope and workspace chrome; keep navigation independently scrollable. */
+html body .workspace.operations-workspace{padding:9px 10px;margin-bottom:12px}
+.operations-workspace-heading{gap:7px;margin-bottom:6px}
+.operations-workspace-heading .workspace-avatar{display:none}
+html body .operations-workspace-heading strong{font-size:12px!important;line-height:1.3}
+html body .operations-workspace :is(.operations-selector-label,small,small span){font-size:11px!important;line-height:1.35}
+.operations-selector-label{letter-spacing:.6px;margin-bottom:4px}
+html body .operations-workspace #operations-scope{font-size:12px!important;min-height:32px;padding:6px 7px}
+.operations-workspace small{margin-top:5px}
+html body .operations-context{font-size:12px!important;gap:10px;margin:0 0 12px;padding-bottom:8px;min-height:34px}
+html body .operations-context summary{font-size:12px!important}
+html body .operations-compact{font-size:11px!important;letter-spacing:.4px;gap:7px}
+html body #operations-scope-compact{font-size:13px!important;width:205px;min-height:34px;padding:6px 9px;margin-top:0}
+html body .breadcrumb{font-size:12px!important}
+.sidebar{overflow:hidden}
+.sidebar nav{min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1;gap:3px}
+.sidebar-bottom{flex-shrink:0;margin-top:10px;padding-top:0}
+.sidebar .sandbox-card{display:none}
+.experience-switch p{display:none}
+html body .experience-switch>span{font-size:10px!important;letter-spacing:.6px}
+.experience-switch{padding:8px}
+html body .experience-switch button{font-size:12px!important;min-height:34px;padding:6px 8px}
+html body .experience-switch button small{font-size:10px!important}
+@media(min-width:901px){
+ .sidebar{width:240px;padding:20px 14px 12px}.app-shell{margin-left:240px}
+ .sidebar .brand{font-size:40px;padding-left:10px}
+ html body .product-label{font-size:10px!important;letter-spacing:.7px;line-height:1.45;padding:12px 10px 15px}
+ .product-symbol{font-size:22px}
+ html body .product-label .version{font-size:10px!important}
+ html body .nav-caption{font-size:10px!important;padding:0 10px 8px}
+ html body .sidebar .nav-item{font-size:13px!important;min-height:34px;padding:8px 10px;gap:9px}
+ .sidebar .nav-item svg{width:17px;height:17px}
+ .sidebar .profile{padding-top:10px}
+ html body .profile strong{font-size:12px!important}
+ html body .profile small{font-size:11px!important}
+}
+@media(max-height:900px){.sidebar .profile{display:none}}
+@media(max-width:900px){.sidebar-bottom{margin-top:10px}.experience-switch{padding:0}html body .experience-switch button{min-height:40px}}
+@media(max-width:600px){.operations-context{align-items:center}.operations-compact{flex-wrap:wrap}html body #operations-scope-compact{max-width:100%;width:190px}.operations-scope-detail{max-width:calc(100vw - 100px)}}

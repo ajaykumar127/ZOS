@@ -21,6 +21,18 @@ The **V1 / V2 switch at the bottom of the sidebar** preserves the selected regio
 - **V1:** central command center, agent passports, governance, approval queues, model onboarding, routing, tokenomics, efficiency and release control.
 - **V2:** the same controls plus independent on-prem runtime blueprints, local budget allowances, observed versus desired state, offline leases, tenant-scoped Agent Memory and workflow decision replay.
 
+### Existing deployment · Alfred
+
+Alfred is featured first in European operations as a **user-reported DACH deployment**. Its passport and [adoption plan](ALFRED-ONBOARDING.md) distinguish inventory registration, read-only telemetry, qualification and acknowledged managed control. No owner, purpose, provider, spend or outcome telemetry has been invented, and no production connection is established. The six sample agents remain a separate simulated cohort.
+
+### Trust Layer
+
+Open **Trust Layer** in either V1 or V2 for the enforcement architecture, control coverage and staged rehearsals. The design adapts Salesforce Agentforce/Einstein Trust Layer principles to ZOS’s ERP boundaries, provider choices and portable Agent Memory. Central policy authority is separate from the regional V1 or on-prem V2 enforcement gateway. The live-state architecture map links to both components.
+
+Rehearsals distinguish the current workspace’s incomplete evidence from explicitly synthetic reference fixtures. They inspect the admission path without executing an agent, calling a provider, changing business state or activating memory. Missing evidence holds a transition. Detailed audit receipts record the operator and rehearsal decision; receipt persistence remains browser-local. No provider zero-retention agreement, prompt-injection detector, data-loss prevention service or production identity system is connected.
+
+Read [TRUST-LAYER.md](TRUST-LAYER.md) for the source-to-design mapping, request and response controls, action broker, provider contracts, memory lifecycle, failure paths and enterprise implementation order. Editable [V1](docs/architecture/trust-v1.mmd) and [V2](docs/architecture/trust-v2.mmd) trust diagrams are included.
+
 ### EU AI Act controls
 
 Open **EU AI Act** in either version. Select the platform envelope or an individual agent, record the intended purpose and EU nexus, then attach explicitly simulated review evidence. All profiles begin unresolved. A model's technical qualification is separate from the deployed system's legal assessment.
@@ -63,6 +75,8 @@ npm start
 | `dist/memory-storage.js`, `dist/memory-storage.css` | Storage adapter plans, scoped manifests and qualification requirements |
 | `dist/onboarding.js`, `dist/onboarding.css` | Welcome screen, ERP setup, intake review, rehearsal and sandbox handoff |
 | `dist/login.js`, `dist/login.css` | Named demo login, Log off and audit session identity |
+| `dist/deployed-agents.js`, `dist/deployed-agents.css` | Existing deployment inventory, Alfred passport and adoption boundary |
+| `dist/trust-engine.js`, `dist/trust-layer.js`, `dist/trust-layer.css`, `dist/trust-integration.js` | Trust architecture, coverage, read-only rehearsals and system-map integration |
 | `dist/theme.js`, `dist/theme.css`, `assets/brand/` | Official website mint and Overpass font, readable typography and persistent light/dark preference |
 | `dist/audit-trail.js`, `dist/audit-ui.js`, `dist/audit-ui.css` | Persistent local change history, enforcement records, filters and exports |
 | `contracts/agent-memory/` | Backend-neutral contracts and non-durable reference adapter |
@@ -95,7 +109,7 @@ The audit ledger is stored separately from workspace state, so a sample-workspac
 
 ## Validation
 
-The project passes **174 named interaction checks plus the regional isolation suite**, alongside **15 storage-contract conformance checks**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching, the navigable architecture map, storage-plan isolation, portable memory contracts, staged ERP onboarding, named demo login/logoff, attributed audit records and light/dark preference behavior. Tests include the self-contained bundle and run without calling model providers or ERP systems.
+The project passes **199 named interaction checks plus the regional isolation suite**, alongside **15 storage-contract conformance checks**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching, the navigable architecture map, storage-plan isolation, portable memory contracts, staged ERP onboarding, named demo login/logoff, attributed audit records light/dark preference behavior, Trust Layer rehearsal isolation and Alfred’s reported inventory boundary. Tests include the self-contained bundle and run without calling model providers or ERP systems.
 
 Rendered layout has not been visually verified in this environment because local browser inspection was unavailable. Sites hosting is not enabled for this workspace; the local prototype is not deployed to a public site.
 

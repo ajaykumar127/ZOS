@@ -1,5 +1,10 @@
 # ZOS enterprise architecture: V1 and V2
 
+## Trust Layer integration
+
+The [Trust Layer design](TRUST-LAYER.md) extends both operating models with a central policy authority and distributed enforcement gateways. It covers identity and secure grounding, task-sensitive minimization, inference boundary contracts, response checks, scoped ERP action admission, evidence and reviewed memory. Use the Trust Layer view in the prototype for the navigable architecture and non-executing rehearsals.
+
+
 **Recommendation:** build one platform with a shared control model and bounded execution cells. V1 runs those cells in approved cloud regions. V2 deploys the same execution contracts inside a customer's infrastructure, beside its ERP. The control plane approves and delegates authority; the execution plane enforces it wherever work happens.
 
 This is a production reference design, researched on **12 December 2026**. The existing application demonstrates interactions; it does not implement these infrastructure services. Technology selections are recommendations. Capacity and reliability figures below are assumptions and engineering targets to validate, not measurements or vendor commitments.

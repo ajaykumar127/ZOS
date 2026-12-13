@@ -1,5 +1,10 @@
 # Agentic Operating System V2 — distributed runtime and Agent Memory
 
+## Trust Layer integration
+
+The proposed local Trust Gateway and credential-owning ERP broker enforce the central trust contract at the site. Signed policy snapshots and bounded leases govern disconnected operation; absent authority, expired evidence and unavailable required controls hold admission. The central plane receives permitted metadata receipts instead of unrestricted prompts or memory. See [Trust Layer V2 design](TRUST-LAYER.md).
+
+
 **Status: proposed architecture and interactive design prototype.** Runtime sites, ERP connections, graph facts, learning signals, budgets and deployments shown in the interface are illustrative. No on-premises runtime, ERP integration, knowledge service or deployment package has been implemented or connected by this prototype. The V1/V2 switch changes the design view; it does not upgrade production systems.
 
 V2 places execution beside the ERP while keeping governance, deployment oversight, economics and the logical context service in one control plane. Each site can run independently within a signed operating envelope. **Agent Memory** connects evidence across permitted workflows so agents can retrieve relevant context, explain the evidence they used and learn from verified outcomes.

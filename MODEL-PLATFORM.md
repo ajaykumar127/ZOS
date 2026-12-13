@@ -1,5 +1,10 @@
 # Agentic Operating System — model onboarding and scale
 
+## Trust Layer integration
+
+Model onboarding must qualify the exact endpoint contract as well as model capability: processing boundary, permitted data classes, provider retention and training terms, logging behavior, fallback destinations and workload-specific protection requirements. Salesforce supplier agreements do not apply automatically to ZOS. See [Trust Layer — endpoint assurance](TRUST-LAYER.md).
+
+
 **Status: proposed architecture and interactive design prototype.** Provider connections, evaluations, budgets, traffic and releases in the interface are illustrative. No endpoint, cloud account, model deployment or production agent is connected. Candidate model names identify possible configurations to assess; they are not claims of current account access, regional availability, suitability or latest-version status.
 
 The model platform gives every agent a governed way to consume intelligence across providers. Its unit of approval is **a specific deployment, for a specific workload, under a specific policy**. A model approved for document summarization does not automatically become eligible for payroll validation or candidate matching.

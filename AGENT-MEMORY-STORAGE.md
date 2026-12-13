@@ -1,5 +1,10 @@
 # Agent Memory: portable storage architecture
 
+## Trust Layer integration
+
+Trust is enforced above the storage adapter boundary: retrieval requires tenant, user and purpose authorization against current authority; masking tokens remain scoped; revoked or expired sources cannot be restored through a stale projection. Feedback becomes a review proposal, never automatic retrieval eligibility or model training. See [Trust Layer and memory lifecycle](TRUST-LAYER.md).
+
+
 Design recommendation · 13 December 2026 · Applies to V1 and V2
 
 Agent Memory should be a governed service with a stable domain contract and replaceable storage adapters. Agents should never depend directly on a database SDK, storage URL, SQL dialect, graph query language or lakehouse catalog. Portability belongs at the service boundary and in the data model; it does not require every backend to provide identical behavior.
