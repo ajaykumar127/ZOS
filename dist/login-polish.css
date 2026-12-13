@@ -28,3 +28,8 @@ html body .login-story-visual .login-story-principles>span{display:flex;align-it
  .login-story-visual{display:none}
  .login-story-copy{padding-top:24px;padding-bottom:0}
 }
+html body .login-story-copy>.eyebrow{
+ font-size:clamp(13px,1.05vw,14px)!important;
+ letter-spacing:.02em;
+ line-height:1.4;
+}
