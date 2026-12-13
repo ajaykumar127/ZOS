@@ -1,6 +1,6 @@
 /* Zvoove brand: official website green, ink and self-hosted Overpass. Load after all feature styles. */
 @font-face{font-family:Overpass;src:url('../assets/brand/overpass.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
-:root,[data-theme="light"]{--brand-green:#7cffb0;--brand-ink:#1a1246;--brand-blue:#8ab5ff;--font-family:Overpass,Arial,sans-serif;--bg:#f2f4f5;--surface:#fff;--surface-soft:#f2f4f5;--surface-muted:#e7ecea;--text:#1a1246;--ink:#1a1246;--muted:#596263;--line:#d4ddda;--line-strong:#9eada6;--accent:#7cffb0;--accent-hover:#5be99a;--accent-ink:#146844;--accent-soft:#e2faec;--accent-line:#84caa1;--feature-bg:#1a1246;--feature-surface:#292343;--inverse:#fff;--inverse-muted:#d4dcdf;--success:#216c49;--success-bg:#e6f5ed;--warning:#875312;--warning-bg:#fff3db;--danger:#a63449;--danger-bg:#fdeaf0;--info:#245b8d;--info-bg:#e9f2ff;--shadow:0 8px 24px #132c2010;--navy:var(--feature-bg);--blue:var(--accent-ink);--blue-dark:var(--accent-hover);--lavender:var(--accent-soft);--lilac:var(--brand-green);--green:var(--success);--green-bg:var(--success-bg);--orange:var(--warning);--orange-bg:var(--warning-bg);--red:var(--danger);--white:var(--surface);font-family:var(--font-family);font-size:16px;color:var(--text);color-scheme:light}
+:root,[data-theme="light"]{--brand-green:#7cffb0;--brand-ink:#1a1246;--brand-blue:#8ab5ff;--font-brand:Overpass,Arial,sans-serif;--font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--bg:#f2f4f5;--surface:#fff;--surface-soft:#f2f4f5;--surface-muted:#e7ecea;--text:#1a1246;--ink:#1a1246;--muted:#596263;--line:#d4ddda;--line-strong:#9eada6;--accent:#7cffb0;--accent-hover:#5be99a;--accent-ink:#146844;--accent-soft:#e2faec;--accent-line:#84caa1;--feature-bg:#1a1246;--feature-surface:#292343;--inverse:#fff;--inverse-muted:#d4dcdf;--success:#216c49;--success-bg:#e6f5ed;--warning:#875312;--warning-bg:#fff3db;--danger:#a63449;--danger-bg:#fdeaf0;--info:#245b8d;--info-bg:#e9f2ff;--shadow:0 8px 24px #132c2010;--navy:var(--feature-bg);--blue:var(--accent-ink);--blue-dark:var(--accent-hover);--lavender:var(--accent-soft);--lilac:var(--brand-green);--green:var(--success);--green-bg:var(--success-bg);--orange:var(--warning);--orange-bg:var(--warning-bg);--red:var(--danger);--white:var(--surface);font-family:var(--font-family);font-size:16px;color:var(--text);color-scheme:light}
 :root[data-theme="dark"]{--bg:#11171a;--surface:#1a2327;--surface-soft:#222e32;--surface-muted:#2b3b3e;--text:#f0f5f2;--ink:#f0f5f2;--muted:#b9c8c3;--line:#3c4e50;--line-strong:#6a827b;--accent-ink:#7cffb0;--accent-soft:#213f33;--accent-line:#4f956b;--feature-bg:#16132b;--feature-surface:#292540;--inverse:#fff;--inverse-muted:#d4dcdf;--success:#99e8ba;--success-bg:#203f31;--warning:#f6cd81;--warning-bg:#3c301e;--danger:#ffb1bf;--danger-bg:#462830;--info:#b0d0ff;--info-bg:#22384e;--shadow:0 8px 24px #0003;color-scheme:dark}
 html{background:var(--bg);scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased}body,body button,body input,body select,body textarea,body h1,body h2,body h3,body p,body strong,body small,body span,body div,body label,body a,body table,body svg text{font-family:var(--font-family)}
 button,input,select,textarea{font-size:16px;line-height:1.5}input,select,textarea{color:var(--text);background:var(--surface);border-color:var(--line-strong);accent-color:var(--accent-ink)}input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}select option{background:var(--surface);color:var(--text)}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
@@ -1031,3 +1031,76 @@ html body :is(code,pre,.audit-change-table code,.audit-policy-detail code){font-
 .plane-principle strong{display:block;font-size:14px!important;font-weight:600;line-height:1.4;color:var(--text)}
 .plane-principle small{display:block;margin-top:4px;font-size:14px!important;line-height:1.5;color:var(--muted)}
 .control-panel .core-inner{text-align:center;padding:14px}
+
+/* Product typography: branded headings, neutral operational UI, and a restrained size scale. */
+html body{font-size:15px;line-height:1.5;letter-spacing:0}
+html body :is(h1,h2,.brand,.login-brand,.ob-brand,.ob-brand-button,.core-mark,.memory-core-glyph,.ob-art-core),
+html body :is(h1,h2) *{font-family:var(--font-brand)!important}
+html body h1{font-size:clamp(28px,2.4vw,34px)!important;line-height:1.2;letter-spacing:-.6px}
+html body :is(.page-heading h1,.ob-stage-heading h1,.ob-complete h1){font-size:clamp(28px,2.4vw,34px)!important}
+html body :is(.panel-header h2,.budget-head h3){font-size:18px!important;line-height:1.35}
+html body :is(.modal-header h2,.architecture-inspector h2){font-size:23px!important;line-height:1.3}
+html body :is(.posture h2,.formula h2,.memory-intro h2,.memory-storage-hero h2){font-size:25px!important}
+html body :is(.login-form-wrap h1,.login-story-copy h2){font-size:clamp(30px,3vw,40px)!important}
+html body .ob-welcome-copy h1{font-size:clamp(34px,4vw,48px)!important}
+html body :is(.subtitle,.queue-item p,.policy-row p,.audit-item p,.scenario-result p,
+.guide-list p,.methodology,.modal-copy,.modal-header p,.formula p,.posture p,
+.memory-intro p,.memory-storage-hero p,.memory-queue-copy p,.memory-decision-step p,
+.memory-storage-role>p,.memory-storage-fit,.memory-storage-bottom ul,.memory-storage-bottom ol,
+.ob-stage-heading>p,.ob-stage-card p,.ob-launch-status p,.ob-complete-next p){font-size:15px!important;line-height:1.55}
+html body :is(.login-intro,.login-story-copy>p,.ob-welcome-copy>p){font-size:16px!important;line-height:1.6}
+html body :is(.queue-item h3,.policy-row h3,.audit-item h3,.deployment-title h3,
+.guide-list strong,.runtime-topology-node h3,.memory-queue-title,.memory-decision-step h3){font-size:16px!important;line-height:1.4}
+html body :is(.metric-value,.audit-summary strong){font-size:30px!important;line-height:1.2;letter-spacing:-.6px}
+html body :is(.budget-value,.mini-stat strong){font-size:28px!important}
+html body :is(.metric-value small,.budget-value small){font-size:14px!important}
+html body :is(.metric-top,.metric-bottom,.audit-summary span,.field,.form-field label,
+.ob-field>span,.login-form-wrap label,.audit-filters label>span,.formula-part span,
+.mini-stat span,.budget-head span,.budget-meta,.memory-stats small){font-size:13px!important;line-height:1.5}
+html body :is(.panel-header p,.panel-header .label,.agent-name small,.model-name-button small,
+.audit-table td small,.audit-table time,.queue-item-top,.source-note,.table-footer,
+.architecture-scope,.architecture-map-footer,.architecture-inspector dt,.architecture-dependencies h3,
+.memory-storage-role>small,.memory-storage-role-top code,.memory-queue-title small,
+.memory-decision-step small,.audit-storage-notice small,.audit-policy-detail,.audit-reason,
+.login-boundary span,.login-credential-hint,.ob-field small,.ob-entry-footer){font-size:13px!important;line-height:1.5}
+html body :is(.fleet-table,.fleet-table td,.audit-table td,.audit-change-table td,
+.agent-name strong,.model-name-button strong,.audit-table td strong){font-size:14px!important;line-height:1.5}
+html body :is(.fleet-table th,.audit-table th,.audit-change-table th){font-size:12px!important;font-weight:600;line-height:1.4;letter-spacing:.035em}
+html body :is(.button,.button.small,.view-link,.model-tab,.theme-toggle,.theme-toggle-label,
+.nav-item,.legal-check,.governance-checks label,.radio-option small,.scope-chips span,
+.architecture-detail,.architecture-inspector dd,.architecture-dependencies p,
+.architecture-inspector-actions .button,.memory-summary-item small){font-size:14px!important;line-height:1.5}
+html body :is(.breadcrumb,.experience-switch button,.operations-workspace select){font-size:13px!important}
+html body :is(.pill,.demo-pill,.queue-count,.eyebrow,.nav-caption){font-size:12px!important}
+html body :is(input[type=text],input[type=number],input[type=date],input[type=password],input[type=search],
+select,textarea,.legal-profile textarea,.login-form-wrap input,.ob-field input,.ob-field select){font-size:14px!important;line-height:1.5;min-height:44px;padding:10px 12px}
+html body .search-wrap input{padding-left:36px}
+html body .login-password-wrap input{padding-right:84px}
+html body #login-submit{font-size:14px!important}
+html body .operations-workspace #operations-scope{font-size:13px!important}
+html body :is(.node-copy strong,.memory-node strong){font-size:14px!important;line-height:1.4}
+html body :is(.node-copy small,.memory-node small,.memory-node em){font-size:12px!important;line-height:1.45}
+html body .architecture-node-title{font-size:17px!important}
+html body :is(.architecture-node-status,.architecture-node-metric){font-size:13px!important}
+html body .architecture-group-label{font-size:13px!important;letter-spacing:.6px}
+html body :is(.metric-value,.budget-value,.mini-stat strong,.audit-summary strong,.fleet-table td){font-variant-numeric:tabular-nums}
+/* Keep separation between components while reducing excess type and padding inside them. */
+.metric{min-height:145px;padding:18px 20px}
+.metric-top{margin-bottom:11px}
+.metric-bottom{margin-top:11px}
+.panel-header{padding:18px 20px;gap:14px}
+.fleet-table th,.fleet-table td{padding:12px 16px}
+.audit-table td,.audit-table th{padding:12px 15px}
+.audit-summary{gap:16px}
+.audit-summary>div{padding:18px}
+.heading-actions,.topbar-right{gap:10px}
+.topbar{min-height:72px;padding:12px 26px}
+.page-heading{margin-bottom:24px;align-items:flex-start}
+.nav-item{padding:11px 13px;min-height:44px}
+.ob-stage-card{padding:26px}
+.architecture-inspector{padding:22px}
+@media(max-width:700px){
+ html body :is(input[type=text],input[type=number],input[type=date],input[type=password],input[type=search],select,textarea,.legal-profile textarea,.login-form-wrap input,.ob-field input,.ob-field select){font-size:16px!important}
+ .topbar{padding:14px 18px}.ob-stage-card{padding:22px 20px}.metric{padding:18px;min-height:140px}
+}
+@media(max-width:480px){.topbar{padding:14px}.ob-stage-card{padding:22px 16px}}

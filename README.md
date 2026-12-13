@@ -103,6 +103,6 @@ Rendered layout has not been visually verified in this environment because local
 
 The visual system uses the current [Zvoove website](https://zvoove.com/) mint **#7CFFB0**, ink **#1A1246**, neutral **#F2F4F5** and **Overpass** variable font. The official font file is bundled under its SIL Open Font License and embedded in the standalone preview; no font service is contacted. See [BRAND-SYSTEM.md](BRAND-SYSTEM.md) for source URLs and attribution.
 
-Use the **Light mode / Dark mode** button on login, welcome, onboarding or the command-center toolbar. The initial theme follows the operating system; an explicit choice persists separately from operational state and synchronizes across tabs when storage is available. Larger body text, controls, table labels and diagrams improve readability; the current-state architecture map starts at 100% zoom, with Fit available for an overview.
+Use the **Light mode / Dark mode** button on login, welcome, onboarding or the command-center toolbar. The initial theme follows the operating system; an explicit choice persists separately from operational state and synchronizes across tabs when storage is available. Overpass remains on the brand and key headings; a neutral system sans-serif with a compact 15px body and 14px controls/tables keeps the operational interface readable. Labels and supporting text use 12–13px; the current-state architecture map starts at 100% zoom, with Fit available for an overview.
 
 This is an independent prototype using public website references, not an official product or certified brand asset.

@@ -29,7 +29,7 @@ The exact publicly served [Zvoove Overpass font](https://zvoove.com/wp-content/t
 
 The font can be declared as a variable font with `font-style:normal`, `font-weight:100 900`, and `font-display:swap`. Main application styles reference the local asset; the standalone architecture page references `../../assets/brand/overpass.woff2`. A self-contained preview may embed the same bytes. No Google Fonts request is required for Overpass.
 
-The application uses this font for normal UI text, with a system monospace fallback only where code or identifiers benefit from it. Larger application text is a deliberate readability adjustment; it does not attempt to copy every marketing-page type size.
+The application retains Overpass for Zvoove brand marks and key headings. Operational text, navigation, controls and tables use the platform’s native system sans-serif stack (San Francisco on Apple platforms, Segoe UI on Windows, with Roboto/Arial fallbacks). Code and identifiers retain a monospace font. The product uses a restrained 15px body, 14px controls and table text, and 12–13px labels and supporting text; inputs remain 16px on narrow screens to avoid mobile focus zoom. These application choices do not attempt to copy every marketing-page type size.
 
 ## Font license and attribution
 
