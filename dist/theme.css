@@ -1022,3 +1022,12 @@ html body,html body *{font-family:var(--font-family)!important}
 html body :is(code,pre,.audit-change-table code,.audit-policy-detail code){font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important}
 .sidebar .workspace.operations-workspace{background:var(--feature-surface);color:var(--inverse)}
 .sidebar .profile{color:var(--inverse)}
+
+/* Control-plane responsibilities stay in a fixed legend, outside the circular hub. */
+.control-panel .plane-footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:18px;margin:0;padding:20px 22px;background:var(--surface-soft);border-top:1px solid var(--line);text-align:left}
+.plane-principle{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.plane-principle>svg{width:20px;height:20px;flex-shrink:0;margin-top:2px;color:var(--accent-ink)}
+.plane-principle>div{min-width:0}
+.plane-principle strong{display:block;font-size:14px!important;font-weight:600;line-height:1.4;color:var(--text)}
+.plane-principle small{display:block;margin-top:4px;font-size:14px!important;line-height:1.5;color:var(--muted)}
+.control-panel .core-inner{text-align:center;padding:14px}
