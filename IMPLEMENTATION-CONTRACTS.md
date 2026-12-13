@@ -154,6 +154,9 @@ A fully air-gapped installation needs local identity issuance, inference, artifa
 
 ## 6. Agent Memory contract and deletion
 
+The storage-neutral adapter architecture, technology fit, migration protocol and qualification requirements are detailed in [AGENT-MEMORY-STORAGE.md](AGENT-MEMORY-STORAGE.md). Agent code depends on the Context API; backend adapters qualify independently for authoritative records, objects, graph/vector/lexical projections and analytical export. The executable contract scaffold is in `contracts/agent-memory/`; it is a non-durable reference for conformance testing, not a production database connector.
+
+
 Use separate namespaces and state machines for source facts, derived assertions, decision/outcome records and reusable guidance. A source correction can update a fact projection automatically after source/schema/version validation. Generalizing that correction into guidance requires qualification; a reviewer need not approve every raw ERP event.
 
 Every fact and edge carries tenant/site, source identity and version, business-valid time, observed/ingested time, source ACL version, permitted purpose, provenance dependencies, authority class, retention and deletion status. A retrieval response includes the evidence references, applied memory release, freshness, conflicts, source completeness and permission watermark.

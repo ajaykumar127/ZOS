@@ -6,7 +6,7 @@ import { resolve, extname, sep } from 'node:path';
 const root = fileURLToPath(new URL('./dist/', import.meta.url));
 const projectRoot = fileURLToPath(new URL('./', import.meta.url));
 const architectureRoot = fileURLToPath(new URL('./docs/architecture/', import.meta.url));
-const documents = new Set(['/preview.html','/ENTERPRISE-ARCHITECTURE.md','/IMPLEMENTATION-CONTRACTS.md','/EU-AI-ACT-CONTROL-MAP.md','/README.md']);
+const documents = new Set(['/preview.html','/ENTERPRISE-ARCHITECTURE.md','/IMPLEMENTATION-CONTRACTS.md','/AGENT-MEMORY-STORAGE.md','/EU-AI-ACT-CONTROL-MAP.md','/README.md']);
 const port = Number(process.env.PORT || 4187);
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg':'image/svg+xml', '.md':'text/plain; charset=utf-8', '.mmd':'text/plain; charset=utf-8' };
 const server = createServer(async (request, response) => {

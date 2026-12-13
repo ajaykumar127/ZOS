@@ -33,6 +33,8 @@ Rules were checked on **12 December 2026** against the consolidated Act and enac
 
 The registry covers Amazon Bedrock Claude, Fireworks inference, and private open-weight model candidates. Qualification is specific to the model configuration, workload and destination. Routing respects evaluation, policy, residency and budget constraints; regional switching does not transfer a qualification.
 
+Open **Agent Memory → Storage architecture** to explore tenant-scoped storage plans, choose adapter candidates and export a design manifest. Read [AGENT-MEMORY-STORAGE.md](AGENT-MEMORY-STORAGE.md) for the production design and technology recommendation. The `contracts/agent-memory/` scaffold demonstrates portable record, authority and projection contracts without connecting a database.
+
 Agent Memory connects scoped source references, workflow evidence and reviewed guidance. Signals progress through capture, validation, review and activation. Stale, contradictory, revoked, unreviewed or legally held guidance cannot enter retrieval. Learning updates guidance rather than automatically training model weights.
 
 ## Run and develop
@@ -56,6 +58,8 @@ npm start
 | `dist/model-platform.js` | Provider registry, model onboarding, routing and scaling |
 | `dist/v2-runtime.js` | Distributed runtime and deployment blueprint simulation |
 | `dist/agent-memory.js`, `dist/agent-memory.css` | Tenant context graph and reviewed learning |
+| `dist/memory-storage.js`, `dist/memory-storage.css` | Storage adapter plans, scoped manifests and qualification requirements |
+| `contracts/agent-memory/` | Backend-neutral contracts and non-durable reference adapter |
 | `dist/operations.js`, `dist/operations.css` | Isolated regional workspaces and selectors |
 | `dist/compliance-engine.js` | Scope assessment, evidence requirements and gate evaluation |
 | `dist/compliance.js`, `dist/compliance.css` | Legal control map, lifecycle integration, receipts and incident handling |
@@ -79,7 +83,7 @@ This rule catalog demonstrates staffing-relevant cases and does not implement th
 
 ## Validation
 
-The project passes **94 named interaction checks plus the regional isolation suite**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching and the navigable architecture map. Tests include the self-contained bundle and run without calling model providers or ERP systems.
+The project passes **107 named interaction checks plus the regional isolation suite**, alongside **15 storage-contract conformance checks**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching, the navigable architecture map, storage-plan isolation and portable memory contracts. Tests include the self-contained bundle and run without calling model providers or ERP systems.
 
 Rendered layout has not been visually verified in this environment because local browser inspection was unavailable. Sites hosting is not enabled for this workspace; the local prototype is not deployed to a public site.
 

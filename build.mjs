@@ -9,16 +9,16 @@ const modelJs = readFileSync(join(root, 'dist/model-platform.js'), 'utf8');
 const v2Js = readFileSync(join(root, 'dist/v2-runtime.js'), 'utf8');
 const memoryJs = readFileSync(join(root, 'dist/agent-memory.js'), 'utf8');
 const memoryCss = readFileSync(join(root, 'dist/agent-memory.css'), 'utf8');
-const extensionJs = ['operations.js','compliance-engine.js','compliance.js','architecture.js'].map(f=>readFileSync(join(root,'dist',f),'utf8')).join('\n');
-const extensionCss = ['operations.css','compliance.css','architecture.css'].map(f=>readFileSync(join(root,'dist',f),'utf8')).join('\n');
+const extensionJs = ['operations.js','compliance-engine.js','compliance.js','architecture.js','memory-storage.js'].map(f=>readFileSync(join(root,'dist',f),'utf8')).join('\n');
+const extensionCss = ['operations.css','compliance.css','architecture.css','memory-storage.css'].map(f=>readFileSync(join(root,'dist',f),'utf8')).join('\n');
 const preview = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\n${css}\n</style>`)
   .replace('<link rel="stylesheet" href="agent-memory.css">', () => `<style>\n${memoryCss}\n</style>`)
   .replace('  <script defer src="app.js"></script>\n', '')
   .replace('  <script defer src="model-platform.js"></script>\n', '')
   .replace('  <script defer src="v2-runtime.js"></script>\n', '')
   .replace('  <script defer src="agent-memory.js"></script>\n', '')
-  .replace(/  <script defer src="(?:operations|compliance-engine|compliance|architecture)\.js"><\/script>\n/g, '')
-  .replace(/  <link rel="stylesheet" href="(?:operations|compliance|architecture)\.css">\n/g, '')
+  .replace(/  <script defer src="(?:operations|compliance-engine|compliance|architecture|memory-storage)\.js"><\/script>\n/g, '')
+  .replace(/  <link rel="stylesheet" href="(?:operations|compliance|architecture|memory-storage)\.css">\n/g, '')
   .replace('</head>', () => `<style>\n${extensionCss}\n</style>\n</head>`)
   .replace('</body>', () => `<script>\n${js}\n${modelJs}\n${v2Js}\n${memoryJs}\n${extensionJs}\n</script>\n</body>`);
 writeFileSync(join(root, 'preview.html'), preview);

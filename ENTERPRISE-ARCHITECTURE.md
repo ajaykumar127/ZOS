@@ -207,6 +207,9 @@ Benchmark private inference with real prompt/output distributions, batching and 
 
 ## 6. Agent Memory: four layers, one governed Context API
 
+The storage-neutral adapter architecture, technology fit, migration protocol and qualification requirements are detailed in [AGENT-MEMORY-STORAGE.md](AGENT-MEMORY-STORAGE.md). Agent code depends on the Context API; backend adapters qualify independently for authoritative records, objects, graph/vector/lexical projections and analytical export. The executable contract scaffold is in `contracts/agent-memory/`; it is a non-durable reference for conformance testing, not a production database connector.
+
+
 Keep four types of knowledge distinct:
 
 | Layer | What it contains | Authority |

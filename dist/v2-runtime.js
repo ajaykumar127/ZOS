@@ -64,5 +64,5 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-action="confirm
 pages.runtimes=runtimePage;
 pages.memory=()=>`${heading('Agent Memory','The evidence graph is loading.','','V2')}`;
 pages.workflows=()=>`${heading('Workflow decisions','The decision context is loading.','','V2')}`;
-if(!['v1','v2'].includes(state.experience)){state.experience='v2';location.hash='overview';save()}
+if(!['v1','v2'].includes(state.experience)){state.experience='v2';if(!location.hash)location.hash='overview';save()}
 ensureV2();navigate();
