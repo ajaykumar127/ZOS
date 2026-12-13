@@ -44,7 +44,13 @@ function themeMount() {
   ];
   placements.forEach(([placement, selector]) => {
     const target = document.querySelector(selector);
-    if (!target || target.querySelector('[data-theme-toggle]')) return;
+    if (!target) return;
+    const session = placement === 'login' ? null : loginHeaderSession(target);
+    const existing = target.querySelector('[data-theme-toggle]');
+    if (existing) {
+      if (session && existing.parentElement !== session) session.prepend(existing);
+      return;
+    }
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'theme-toggle';
@@ -57,8 +63,7 @@ function themeMount() {
       holder.append(button);
       target.prepend(holder);
     } else {
-      const logout = target.querySelector('.login-logout');
-      target.insertBefore(button, logout || null);
+      session.prepend(button);
     }
   });
   themeRefreshButtons();

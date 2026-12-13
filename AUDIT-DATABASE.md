@@ -1,6 +1,6 @@
 # Lightweight audit database
 
-ZOS now supports a real, local SQLite database for account sessions and audit receipts. Sign in with **ajaykumar** and the unchanged password **Admin01!**. The displayed identity is **Ajay Kumar**. Clicking that name in the header, welcome/setup screens or sidebar opens a full activity-history page in the application pane, with Access and Changes & decisions filters, scope selection, pagination and field-level before/after values. Use Back to return to the previous workspace, welcome screen or onboarding stage; browser Back and Forward also work.
+ZOS now supports a real, local SQLite database for account sessions and audit receipts. Sign in with **ajaykumar** and the unchanged password **Admin01!**. The displayed identity is **Ajay Kumar**. Clicking the bottom-left profile in the command center, or the name on the welcome/setup screens, opens a full activity-history page in the application pane, with Access and Changes & decisions filters, scope selection, pagination and field-level before/after values. Use Back to return to the previous workspace, welcome screen or onboarding stage; browser Back and Forward also work.
 
 ## Run the database-backed application
 

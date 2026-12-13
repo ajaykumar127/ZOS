@@ -174,7 +174,7 @@ check('Standalone preview includes a working login gate and both authenticated p
 
 check('The command panel identifies the signed-in actor and exposes Log off',()=>{
   setup();submit();action('command');
-  assert.equal(select('#login-identity').textContent,'Ajay Kumar');assert.equal(select('#login-identity').tagName,'BUTTON');assert.equal(select('#login-identity').dataset.accountHistory,'open');
+  assert.equal(select('#about-button strong').textContent,'Ajay Kumar');assert.equal(select('#about-button').tagName,'BUTTON');assert(select('#about-button').getAttribute('aria-label').includes('activity history'));assert(!d.querySelector('#login-identity'));assert(!d.querySelector('.topbar-right [data-account-history]'));
   assert.equal(select('#login-logout-command').textContent,'Log off');
   assert.equal(w.__loginTest.actor().name,'Ajay Kumar');assert.equal(w.__loginTest.actor().type,'demo-user');
   const sessionId=w.__loginTest.sessionId();assert(sessionId);w.__loginTest.renderOS();assert.equal(w.__loginTest.sessionId(),sessionId);
