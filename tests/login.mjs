@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const root = new URL('../', import.meta.url);
-const key = 'zos-demo-session-v1';
+const key = 'zos-demo-session-v2';
+const metaKey = 'zos-demo-session-meta-v2';
 const files = ['app.js','model-platform.js','v2-runtime.js','agent-memory.js','operations.js','compliance-engine.js','compliance.js','architecture.js','memory-storage.js','onboarding.js','login.js'];
 const source = files.map(file => readFileSync(new URL('dist/' + file, root), 'utf8')).join('\n');
 const html = readFileSync(new URL('dist/index.html', root), 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
@@ -14,11 +15,13 @@ const hooks = `window.__loginTest = {
  directCommand: () => onboardingShow('command'),
  rerenderOnboarding: () => onboardingRender(),
  renderOS: () => render(),
- logout: () => loginLogout()
+ logout: () => loginLogout(),
+ actor: () => structuredClone(loginActor()),
+ sessionId: () => loginAuditSessionId()
 };`;
 let dom, w, d, sessionRef, passed = 0;
 const failures = [];
-function setup({saved=null,onboarding=null,session=null,localSession=null,bundle=false,url='https://prototype.invalid/preview.html',storageFailure=null}={}) {
+function setup({saved=null,onboarding=null,session=null,sessionMetadata=null,legacySession=null,localSession=null,bundle=false,url='https://prototype.invalid/preview.html',storageFailure=null}={}) {
   dom?.window.close();
   const markup=bundle?readFileSync(new URL('preview.html',root),'utf8'):html;
   dom=new JSDOM(markup,{url,runScripts:'outside-only'});w=dom.window;d=w.document;
@@ -29,7 +32,7 @@ function setup({saved=null,onboarding=null,session=null,localSession=null,bundle
   if(saved)w.localStorage.setItem('zvoove-aos-v1',JSON.stringify(saved));
   if(onboarding)w.localStorage.setItem('zos-onboarding-v1',onboarding);
   if(localSession!==null)w.localStorage.setItem(key,localSession);
-  sessionRef=w.sessionStorage;if(session!==null)sessionRef.setItem(key,session);
+  sessionRef=w.sessionStorage;if(session!==null)sessionRef.setItem(key,session);if(sessionMetadata!==null)sessionRef.setItem(metaKey,sessionMetadata);if(legacySession!==null)sessionRef.setItem('zos-demo-session-v1',legacySession);
   if(storageFailure==='read')Object.defineProperty(w,'sessionStorage',{configurable:true,get(){throw new w.DOMException('Session access unavailable','SecurityError')}});
   if(storageFailure==='write') {
     const original=w.Storage.prototype.setItem;
@@ -47,7 +50,7 @@ const click=selector=>select(selector).click();
 const text=selector=>select(selector).textContent;
 const snapshot=()=>w.__loginTest.snapshot();
 function field(name,value){const input=select(name);input.value=value;input.dispatchEvent(new w.Event('input',{bubbles:true}))}
-function submit(username='Admin',password='Admin') {
+function submit(username='Ajay Kumar',password='Admin01!') {
   field('#login-username',username);field('#login-password',password);
   select('#login-form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
 }
@@ -69,7 +72,7 @@ check('Fresh visits show login before onboarding and hide every protected surfac
 });
 
 check('Invalid or differently cased credentials remain signed out with feedback',()=>{
-  for(const [username,password] of [['',''],['admin','Admin'],['Admin','admin'],['Admin','Wrong-password-value'],[' Admin','Admin'],['Admin','Admin ']]) {
+  for(const [username,password] of [['',''],['Admin','Admin'],['ajay kumar','Admin01!'],['Ajay Kumar','admin01!'],['Ajay Kumar','Wrong-password-value'],[' Ajay Kumar','Admin01!'],['Ajay Kumar','Admin01! ']]) {
     setup();submit(username,password);signedOut();
     assert(text('#login-error').trim().length>0);assert.equal(sessionRef.getItem(key),null);
     assert.equal(select('#login-username').value,username);assert.equal(select('#login-password').value,'');
@@ -85,14 +88,14 @@ check('Exact demo credentials open the welcome screen without persisting credent
   assert(select('[data-onboarding-action="start"]'));assert(select('[data-onboarding-action="command"]'));
   assert.equal(sessionRef.getItem(key),'1');assert.equal(w.localStorage.getItem(key),null);
   assert.equal(select('#login-username').value,'');assert.equal(select('#login-password').value,'');
-  assert(!storedValues().includes('Admin'));
+  assert(!storedValues().includes('Admin01!'));
 });
 
 check('Password visibility changes only the input display and preserves typed values',()=>{
-  setup();field('#login-username','Admin');field('#login-password','Test-secret-123');
+  setup();field('#login-username','Ajay Kumar');field('#login-password','Test-secret-123');
   click('[data-login-action="toggle-password"]');assert.equal(select('#login-password').type,'text');
   assert.equal(select('[data-login-action="toggle-password"]').getAttribute('aria-pressed'),'true');
-  assert.equal(select('#login-password').value,'Test-secret-123');assert.equal(select('#login-username').value,'Admin');
+  assert.equal(select('#login-password').value,'Test-secret-123');assert.equal(select('#login-username').value,'Ajay Kumar');
   click('[data-login-action="toggle-password"]');assert.equal(select('#login-password').type,'password');
   assert.equal(select('[data-login-action="toggle-password"]').getAttribute('aria-pressed'),'false');
   assert(!storedValues().includes('Test-secret-123'));signedOut();
@@ -134,14 +137,14 @@ check('Signing out from a command modal closes the overlay and prevents hidden-s
 });
 
 check('An existing per-tab session survives reload while a new tab starts signed out',()=>{
-  setup();submit();const saved=snapshot(),session=sessionRef.getItem(key);
-  setup({saved,session,bundle:true});assert.equal(w.__loginTest.authenticated(),true);
+  setup();submit();const saved=snapshot(),session=sessionRef.getItem(key),sessionMetadata=sessionRef.getItem(metaKey),sessionId=w.__loginTest.sessionId();
+  setup({saved,session,sessionMetadata,bundle:true});assert.equal(w.__loginTest.sessionId(),sessionId);assert.equal(w.__loginTest.authenticated(),true);
   assert.equal(d.body.dataset.entry,'landing');assert.equal(select('#login-root').hidden,true);
   setup({saved,bundle:true});signedOut();
 });
 
 check('Local storage and malformed session markers do not authenticate a visit',()=>{
-  setup({localSession:'1'});signedOut();
+  setup({localSession:'1'});signedOut();setup({legacySession:'1'});signedOut();
   for(const session of ['true','Admin','0','{"authenticated":true}']){setup({session});signedOut()}
 });
 
@@ -166,6 +169,33 @@ check('Standalone preview includes a working login gate and both authenticated p
   action('home');action('command');assert.equal(d.body.dataset.entry,'command');
   assert.equal(w.location.hash,'#memory');assert(select('[data-memory-tab="storage"]'));
   logout();signedOut();
+});
+
+
+check('The command panel identifies the signed-in actor and exposes Log off',()=>{
+  setup();submit();action('command');
+  assert.equal(select('#login-identity').textContent,'Ajay Kumar');
+  assert.equal(select('#login-logout-command').textContent,'Log off');
+  assert.equal(w.__loginTest.actor().name,'Ajay Kumar');assert.equal(w.__loginTest.actor().type,'demo-user');
+  const sessionId=w.__loginTest.sessionId();assert(sessionId);w.__loginTest.renderOS();assert.equal(w.__loginTest.sessionId(),sessionId);
+  click('#login-logout-command');signedOut();assert.equal(w.__loginTest.actor().type,'anonymous');assert.equal(w.__loginTest.sessionId(),null);
+  assert.equal(sessionRef.getItem(metaKey),null);
+});
+
+check('Actor metadata contains only the configured demo identity and renews after logoff',()=>{
+  setup();submit();const first=w.__loginTest.sessionId(),meta=JSON.parse(sessionRef.getItem(metaKey));
+  assert.deepEqual(Object.keys(meta).sort(),['id','name','startedAt','userId']);assert.equal(meta.name,'Ajay Kumar');
+  assert.equal(meta.id,first);assert(Number.isFinite(Date.parse(meta.startedAt)));assert(!JSON.stringify(meta).includes('Admin01!'));
+  logout();submit();assert.notEqual(w.__loginTest.sessionId(),first);
+});
+
+check('Access audit hooks capture verified actors and never capture submitted credentials',()=>{
+  setup();w.eval(`window.__accessEvents=[];window.auditReady=true;window.auditRecord=record=>window.__accessEvents.push(structuredClone(record));`);
+  submit('Unknown-person-label','Wrong-password-value');assert.equal(w.__accessEvents.length,1);
+  assert.equal(w.__accessEvents[0].action,'access.login');assert.equal(w.__accessEvents[0].outcome,'blocked');assert.equal(w.__accessEvents[0].actor.type,'anonymous');
+  submit();const sessionId=w.__loginTest.sessionId();assert.equal(w.__accessEvents[1].actor.name,'Ajay Kumar');assert.equal(w.__accessEvents[1].sessionId,sessionId);
+  logout();const end=w.__accessEvents.at(-1);assert.equal(end.action,'access.logoff');assert.equal(end.actor.name,'Ajay Kumar');assert.equal(end.sessionId,sessionId);assert.equal(end.scope.operations,'global');
+  const payload=JSON.stringify(w.__accessEvents);for(const excluded of ['Unknown-person-label','Wrong-password-value','Admin01!'])assert(!payload.includes(excluded));
 });
 
 dom?.window.close();console.log(JSON.stringify({passed,failures},null,2));process.exitCode=failures.length?1:0;

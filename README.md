@@ -6,7 +6,7 @@ A Zvoove-inspired interactive prototype for governing agents, models, economics 
 
 ## Architecture and system map
 
-Sign in with the prototype credentials **Admin / Admin**, then start at the welcome screen: **Getting Started, Click Here** opens a seven-stage ERP-to-agent onboarding journey; **Agents Already Deployed Click here** opens the existing V1/V2 command center. Setup supports REST, SOAP, read-only database views, SFTP/file snapshots and manual fixtures without requiring MCP. See [ERP-ONBOARDING.md](ERP-ONBOARDING.md). Use `?entry=command` only for intentional direct links into the command center; login still applies. Demo access uses a tab session marker and stores no password. It is a navigation gate in a static prototype, not production authentication.
+Sign in with the prototype credentials **Ajay Kumar / Admin01!**, then start at the welcome screen: **Getting Started, Click Here** opens a seven-stage ERP-to-agent onboarding journey; **Agents Already Deployed Click here** opens the existing V1/V2 command center. Setup supports REST, SOAP, read-only database views, SFTP/file snapshots and manual fixtures without requiring MCP. See [ERP-ONBOARDING.md](ERP-ONBOARDING.md). Use `?entry=command` only for intentional direct links into the command center; login still applies. Demo access uses a tab session marker and stores no password. It is a navigation gate in a static prototype, not production authentication.
 
 Open **System architecture** in the sidebar in either V1 or V2. The map derives its nodes from the selected regional workspace: agents, legal holds, budgets, model configurations, releases, runtime leases/observed state, tenant memory and evidence. Drag to pan, use the zoom and fit controls, or select a component from the list. Inspectors link directly to agent passports, runtime installations and the correct memory tenant. This is current sandbox state, not live infrastructure telemetry.
 
@@ -62,7 +62,9 @@ npm start
 | `dist/agent-memory.js`, `dist/agent-memory.css` | Tenant context graph and reviewed learning |
 | `dist/memory-storage.js`, `dist/memory-storage.css` | Storage adapter plans, scoped manifests and qualification requirements |
 | `dist/onboarding.js`, `dist/onboarding.css` | Welcome screen, ERP setup, intake review, rehearsal and sandbox handoff |
-| `dist/login.js`, `dist/login.css` | Demo sign-in and sign-out before onboarding or command-center access |
+| `dist/login.js`, `dist/login.css` | Named demo login, Log off and audit session identity |
+| `dist/theme.js`, `dist/theme.css`, `assets/brand/` | Official website mint and Overpass font, readable typography and persistent light/dark preference |
+| `dist/audit-trail.js`, `dist/audit-ui.js`, `dist/audit-ui.css` | Persistent local change history, enforcement records, filters and exports |
 | `contracts/agent-memory/` | Backend-neutral contracts and non-durable reference adapter |
 | `dist/operations.js`, `dist/operations.css` | Isolated regional workspaces and selectors |
 | `dist/compliance-engine.js` | Scope assessment, evidence requirements and gate evaluation |
@@ -85,12 +87,22 @@ The runtime export is a **design blueprint, not an executable deployment package
 
 This rule catalog demonstrates staffing-relevant cases and does not implement the whole AI Act. It does not establish local-law compliance in Latin America, a GDPR lawful basis, conformity assessment or registration. Transition rules, provider roles and actual use cases require further assessment.
 
+## Detailed audit trail
+
+Open **Audit trail** in either operating model to inspect who acted, what changed and what was enforced. Records include the demo actor and session, UTC timestamp, regional/tenant scope, before/after fields, policy versions and applied/blocked/pending outcomes. Filter by actor, outcome, date and search; inspect a record or export the current view as JSON. Login attempts and logoff are recorded without submitted credentials.
+
+The audit ledger is stored separately from workspace state, so a sample-workspace reset retains its history. Browser storage remains editable and is not a production audit authority; [AUDIT-TRAIL.md](AUDIT-TRAIL.md) describes coverage, retention and the production implementation boundary. Earlier sample events keep unknown attribution.
+
 ## Validation
 
-The project passes **140 named interaction checks plus the regional isolation suite**, alongside **15 storage-contract conformance checks**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching, the navigable architecture map, storage-plan isolation, portable memory contracts, staged ERP onboarding and demo login/sign-out. Tests include the self-contained bundle and run without calling model providers or ERP systems.
+The project passes **174 named interaction checks plus the regional isolation suite**, alongside **15 storage-contract conformance checks**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching, the navigable architecture map, storage-plan isolation, portable memory contracts, staged ERP onboarding, named demo login/logoff, attributed audit records and light/dark preference behavior. Tests include the self-contained bundle and run without calling model providers or ERP systems.
 
 Rendered layout has not been visually verified in this environment because local browser inspection was unavailable. Sites hosting is not enabled for this workspace; the local prototype is not deployed to a public site.
 
 ## Design
 
-Ink navy, electric blue, pale lavender and geometric forms are informed by [Zvoove](https://zvoove.com/) and [SANMIGUEL’s Zvoove case study](https://www.sanmiguel.io/en/projects/zvoove/). This is an independent design exploration, not an official product or certified brand asset. The font stack prefers locally installed Overpass and DM Sans, with Arial fallback.
+The visual system uses the current [Zvoove website](https://zvoove.com/) mint **#7CFFB0**, ink **#1A1246**, neutral **#F2F4F5** and **Overpass** variable font. The official font file is bundled under its SIL Open Font License and embedded in the standalone preview; no font service is contacted. See [BRAND-SYSTEM.md](BRAND-SYSTEM.md) for source URLs and attribution.
+
+Use the **Light mode / Dark mode** button on login, welcome, onboarding or the command-center toolbar. The initial theme follows the operating system; an explicit choice persists separately from operational state and synchronizes across tabs when storage is available. Larger body text, controls, table labels and diagrams improve readability; the current-state architecture map starts at 100% zoom, with Fit available for an overview.
+
+This is an independent prototype using public website references, not an official product or certified brand asset.

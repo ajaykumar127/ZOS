@@ -15,7 +15,7 @@ function setup(saved,bundle=false){
  w.addEventListener('error',e=>failures.push(e.error?.stack||e.message));
  if(saved)w.localStorage.setItem('zvoove-aos-v1',JSON.stringify(saved));
  const js=bundle?[...d.querySelectorAll('script')].map(s=>s.textContent).join('\n'):source;
- w.sessionStorage.setItem('zos-demo-session-v1','1');w.eval(js+inspect+complianceFixtureSource);seedReviewedCompliance(w);d.querySelector('button[data-experience=v1]')?.click();
+ w.sessionStorage.setItem('zos-demo-session-v2','1');w.eval(js+inspect+complianceFixtureSource);seedReviewedCompliance(w);d.querySelector('button[data-experience=v1]')?.click();
 }
 function reset(saved){dom?.window.close();setup(saved)}
 const snap=()=>w.__snapshot();

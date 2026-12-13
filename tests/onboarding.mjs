@@ -45,7 +45,7 @@ function setup({saved = null, onboarding = null, bundle = false, url = 'https://
   if (saved) w.localStorage.setItem('zvoove-aos-v1', JSON.stringify(saved));
   if (onboarding) w.localStorage.setItem('zos-onboarding-v1', onboarding);
   const js = bundle ? [...d.querySelectorAll('script')].map(script => script.textContent).join('\n') : source;
-  w.sessionStorage.setItem('zos-demo-session-v1','1');w.eval(js + hooks);
+  w.sessionStorage.setItem('zos-demo-session-v2','1');w.eval(js + hooks);
 }
 const snapshot = () => w.__onboardingTest.snapshot();
 const draft = () => w.__onboardingTest.draft();
