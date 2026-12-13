@@ -29,7 +29,7 @@ architectureGraph=function(){
     dependencies.forEach(source=>{if(graph.nodes.some(n=>n.id===source))graph.edges.push({source,target:id})});
   };
   add('trust-policy','Trust policy authority','Versioned contracts · assurance','Production design',90,['governance','models'],
-    'The proposed central authority publishes reviewed policy bundles, model endpoint contracts, workload identities and evaluation requirements. Salesforce trust principles are adapted to ZOS; supplier agreements and platform protections do not transfer automatically.',
+    'The proposed central authority publishes reviewed policy bundles, model endpoint contracts, workload identities and evaluation requirements. Each execution boundary verifies the applicable contract; provider handling and retention claims require evidence for the exact route.',
     [['Authority','Central control plane'],['Contract state','Design only · no signature verification service'],['Evidence','Qualification, retention, residency and change control'],['Trust rehearsals in this tab',String(count)],['Model output','A proposal, never an authorization']]);
   const context=graph.nodes.filter(n=>n.id==='memory'||n.id.startsWith('memory:')).map(n=>n.id);
   add('trust-gateway',distributed?'Local trust gateway':'Regional trust gateway',distributed?'On-prem · bounded offline authority':'Managed regional execution cell','Design + rehearsal',820,['trust-policy','treasury',...context],

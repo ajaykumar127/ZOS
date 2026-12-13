@@ -4,23 +4,22 @@ Architecture proposal and prototype guide · 13 December 2026
 
 The ZOS Trust Layer is a **shared enforcement contract deployed at every execution boundary**. The central control plane defines and distributes reviewed authority; regional V1 cells and independent V2 runtimes enforce it locally. A prompt filter alone cannot establish whether an agent may read a personnel record, spend an allowance, write to an ERP or publish learned guidance.
 
-This design adapts published Salesforce Agentforce and Einstein Trust Layer principles to Zvoove's ERP and multi-provider architecture. It is an original ZOS design, not a copy of Salesforce infrastructure or a claim that ZOS inherits Salesforce services, certifications or commercial agreements. The diagrams below describe the target production system. The application remains a local simulation.
+The diagrams below describe the proposed production architecture for Zvoove's ERP and multi-provider environment. The application demonstrates these controls using synthetic business operations; production assurance depends on verified implementation and operating evidence.
 
-## 1. What the Salesforce design establishes
+## 1. ZOS trust principles
 
-Agentforce combines secure grounding, prompt defense, harmful-output detection, provider retention commitments, and audit/feedback with Salesforce's access controls. Its current documentation also identifies URL controls and agent-specific action permissions. [Trust and Agentforce](https://help.salesforce.com/s/articleView?id=sf.copilot_trust.htm&language=en_US&type=5).
+- **Establish authority before access.** Resolve the human initiator, agent workload, tenant and purpose before retrieving context. Recheck authority at inference and action boundaries.
+- **Ground decisions in permitted evidence.** Apply source permissions, freshness and provenance checks before retrieval and use. Citations support review; they do not prove that a generated conclusion is correct.
+- **Minimize each disclosure.** Select task-required fields and qualify any tokenization for the workload. Keep re-identification mappings inside the approved execution boundary. Masking does not grant permission to read or share a record.
+- **Qualify the exact inference route.** Review account, endpoint, processing region, retention, logging and training-use evidence. A model family or hosting label cannot establish the handling contract.
+- **Authorize business actions independently.** Treat model output as a proposal. A credential-owning ERP broker checks the exact command, current source state, budget and required human approval before dispatch.
+- **Make outcomes inspectable.** Correlate decisions, usage and authoritative acknowledgments. Measure resources per accepted outcome, and admit learning through provenance, evaluation and owner review.
 
-A critical distinction is that **pattern-based and field-based masking are disabled for Agentforce agents**, including prompt templates invoked through agent actions. The same template used directly by an embedded generative-AI feature can have configured masking. ZOS must therefore make an explicit data-minimization design rather than copying a generic diagram and assuming every agent prompt is automatically anonymized. [Data Masking Limitations in Agentforce](https://help.salesforce.com/s/articleView?id=ai.agent_trust_data_masking.htm&language=en_US&type=5).
+These are design requirements. They become operational assurances only when the implementation, evaluations, monitoring and recovery procedures demonstrate that the controls work.
 
-Salesforce describes Trust Layer as inference-time protection. Source access, application behavior after a response, agent delegation and operational monitoring remain architectural responsibilities. Its provider zero-retention commitment does not mean Salesforce records, indexes or application evidence have no retention. [Trust for the Agentic Enterprise](https://architect.salesforce.com/docs/architect/well-architected/guide/agentic-enterprise-trust.html).
+## 2. ZOS architecture boundaries
 
-The response journey adds content checking, relevant source references and operator feedback. For embedded features where masking was applied, it can restore mapped values. A citation helps a reviewer check a source; it is not proof that the generated conclusion is correct. [Response Journey](https://help.salesforce.com/s/articleView?id=ai.generative_ai_trust_arch2.htm&language=en_US&type=5), [Build Trust in AI Responses with Citations](https://help.salesforce.com/s/articleView?id=ai.generative_ai_trust_citations.htm&language=en_US&type=5).
-
-Salesforce's published principles are accuracy, safety, transparency, empowerment and sustainability. For ZOS these become evidence-backed decisions, bounded authority, inspectable receipts, meaningful human intervention, and measured resource use per accepted outcome. They are design objectives, not a numerical safety guarantee. [Agentforce Developer Guide](https://developer.salesforce.com/docs/ai/agentforce/guide/trust.html).
-
-## 2. Translation into the ZOS architecture
-
-The following is the proposed ZOS adaptation. It extends the existing [enterprise architecture](ENTERPRISE-ARCHITECTURE.md), [action contracts](IMPLEMENTATION-CONTRACTS.md), [Agent Memory design](AGENT-MEMORY-STORAGE.md) and [audit architecture](AUDIT-TRAIL.md).
+The proposed control contract extends the existing [enterprise architecture](ENTERPRISE-ARCHITECTURE.md), [action contracts](IMPLEMENTATION-CONTRACTS.md), [Agent Memory design](AGENT-MEMORY-STORAGE.md) and [audit architecture](AUDIT-TRAIL.md).
 
 | Design concern | ZOS implementation boundary | Evidence needed before production |
 | --- | --- | --- |
@@ -164,7 +163,7 @@ For legacy SOAP, file snapshots or ERP APIs lacking idempotency/concurrency, beg
 
 Keep trust evidence in the existing model-onboarding platform. A qualification is specific to the deployment, not just a family name such as Claude or Llama. Bind provider/account, exact endpoint and model revision, execution region, tool/capability configuration, workload, data classes, retention/processing evidence, evaluation results, price/usage schema, owner and expiry. Provider or endpoint changes invalidate affected evidence.
 
-**Direct Bedrock, Fireworks or private-model use does not inherit Salesforce's agreements.** ZOS must obtain and review its own evidence for the precise service and configuration. A “zero retention” choice in this prototype is not proof of provider deletion. Distinguish inference processing, abuse-monitoring exceptions, request logging, gateway logs, support access, backups, prompt caching, embeddings and training use in the actual agreement and configuration review. Do not advertise a blanket guarantee where evidence is unknown.
+**Every Bedrock, Fireworks and private-model route requires reviewed handling evidence.** Bind that evidence to the precise service, account, endpoint and configuration. A “zero retention” choice in this prototype is not proof of provider deletion. Distinguish inference processing, abuse-monitoring exceptions, request logging, gateway logs, support access, backups, prompt caching, embeddings and training use in the actual agreement and configuration review. Do not advertise a blanket guarantee where evidence is unknown.
 
 Private inference keeps that execution path inside a chosen boundary only when its network, telemetry, storage and operators are configured accordingly. Verify model weights and container provenance, licenses, tokenizer/runtime compatibility, tool parsers, safety evaluations, resource isolation and update procedures. Open weights are a deployment option, not a trust certification.
 
