@@ -17,6 +17,10 @@ const hooks = `window.__onboardingTest = {
  setField: (name, value) => onboardingSetField(name, value),
  tamper: fields => Object.assign(onboardingDraft(), fields),
  next: () => onboardingNext(),
+ evaluate: scenario => onboardingRunEvaluation(scenario),
+ evaluationKey: () => onboardingEvaluationKey(),
+ evaluationPlan: () => structuredClone(onboardingEvaluationPlan()),
+ evaluationAudit: () => ({draft:auditDraftFields(),state:auditFields()}),
  showPromotion: id => showPromotion(id),
  qualifyCandidateForTest: id => {
    const deployment = state.deployments.find(item => item.id === id);
@@ -31,8 +35,9 @@ const hooks = `window.__onboardingTest = {
 };`;
 let dom, w, d, passed = 0;
 const failures = [];
-function setup({saved = null, onboarding = null, bundle = false, url = 'https://prototype.invalid/preview.html'} = {}) {
+function setup({saved = null, onboarding = null, bundle = false, audit = false, url = 'https://prototype.invalid/preview.html'} = {}) {
   dom?.window.close();
+  bundle=bundle&&!process.env.ONBOARDING_SOURCE_ONLY;
   const markup = bundle ? readFileSync(new URL('preview.html', root), 'utf8') : html;
   dom = new JSDOM(markup, { url, runScripts:'outside-only' });
   w = dom.window; d = w.document;
@@ -45,7 +50,7 @@ function setup({saved = null, onboarding = null, bundle = false, url = 'https://
   if (saved) w.localStorage.setItem('zvoove-aos-v1', JSON.stringify(saved));
   if (onboarding) w.localStorage.setItem('zos-onboarding-v1', onboarding);
   const js = bundle ? [...d.querySelectorAll('script')].map(script => script.textContent).join('\n') : source;
-  w.sessionStorage.setItem('zos-demo-session-v2','1');w.eval(js + hooks);
+  w.sessionStorage.setItem('zos-demo-session-v2','1');w.eval(js + (audit&&!bundle?'\n'+readFileSync(new URL('dist/audit-trail.js',root),'utf8'):'') + hooks);
 }
 const snapshot = () => w.__onboardingTest.snapshot();
 const draft = () => w.__onboardingTest.draft();
@@ -95,11 +100,18 @@ function runtime(mode='v1') {
   field('workloadIdentityRef','agents/invoice-review'); field('initiatorPolicy','user');
   action('next'); assert.equal(draft().step,5);
 }
+function evaluationPlan(){
+  for(const [key,value]of Object.entries({evaluationOwner:'Workflow evaluation owner',evaluationPackRef:'evals/'+draft().template+'/v1',evaluationMinAcceptance:95,evaluationMaxCost:.5,evaluationMaxLatency:15}))if(draft()[key]==='')field(key,value);
+}
+function evaluation(scenario='reference'){
+  const input=select('#ob-evaluation-scenario');input.value=scenario;input.dispatchEvent(new w.Event('change',{bubbles:true}));action('evaluate');
+}
 function rehearsal(scenario='pass') {
   if(!draft().measurementOwner) field('measurementOwner','Customer value owner');
+  evaluationPlan();
   const input=select('#ob-scenario'); input.value=scenario;
   input.dispatchEvent(new w.Event('change',{bubbles:true}));
-  action('rehearse');
+  action('rehearse'); evaluation();
 }
 function review({scope='europe',tenant='de',connector='soap',mode='v1'}={}) {
   organization(scope,tenant); connection(connector); workflow(); safeguards(); runtime(mode);
@@ -417,6 +429,86 @@ check('Older saved drafts gain explicit unknown discovery fields and cannot reus
   const before=snapshot().deployments.length; w.__onboardingTest.launch();
   assert.equal(snapshot().deployments.length,before); assert(!draft().launchId);
   assert(w.__onboardingTest.validate(6).some(error=>error.includes('accepted outcome')));
+});
+
+
+check('An evaluation plan and workload pass are required separately from connector rehearsal',()=>{
+  setup();organization();connection();workflow();safeguards();runtime();field('measurementOwner','Value owner');
+  action('rehearse');assert.equal(draft().rehearsal.passed,true);assert.equal(draft().evaluation,null);
+  action('evaluate');assert.equal(draft().evaluation,null);assert(/evaluation owner|versioned test-pack/.test(text('#onboarding-errors')));
+  action('next');assert.equal(draft().step,5);const before=snapshot().deployments.length;w.__onboardingTest.launch();assert.equal(snapshot().deployments.length,before);
+  evaluationPlan();action('evaluate');assert.equal(draft().evaluation.passed,true);assert.equal(draft().rehearsal,null);
+  action('next');assert.equal(draft().step,5);action('rehearse');action('next');assert.equal(draft().step,6);
+});
+
+check('Quality safety cost latency and ERP-contract fixtures show reasons and hold sandbox launch',()=>{
+  for(const scenario of ['quality','safety','cost','latency','contract']){
+    setup();organization();connection();workflow();safeguards();runtime();rehearsal();evaluation(scenario);
+    const result=draft().evaluation;assert.equal(result.passed,false);assert.equal(result.simulation,true);assert(result.checks.some(check=>!check.passed&&check.reason));
+    assert(/Synthetic evaluation held/.test(text('#ob-evaluation-result-title')));assert(text('.ob-evaluation-result').includes('Target'));
+    action('next');assert.equal(draft().step,5);const count=snapshot().deployments.length;w.__onboardingTest.launch();assert.equal(snapshot().deployments.length,count);
+    evaluation();action('next');assert.equal(draft().step,6);
+  }
+});
+
+check('Reference fixture values are evaluated against entered targets rather than always passing',()=>{
+  setup();organization();connection();workflow();safeguards();runtime();rehearsal();
+  field('evaluationMaxCost',.05);evaluation();assert.equal(draft().evaluation.passed,false);assert.equal(draft().evaluation.metrics.costPerAcceptedOutcome,.12);assert.equal(draft().evaluation.checks.find(c=>c.id==='cost').passed,false);
+  field('evaluationMaxCost',.5);field('evaluationMaxLatency',5);evaluation();assert.equal(draft().evaluation.passed,false);assert.equal(draft().evaluation.metrics.p95Seconds,6.4);
+  field('evaluationMaxLatency',15);field('evaluationMinAcceptance',85);evaluation('quality');assert.equal(draft().evaluation.passed,false);
+  field('evaluationMinAcceptance',75);evaluation('quality');assert.equal(draft().evaluation.passed,true);assert.equal(draft().evaluation.metrics.acceptancePercent,80);
+  evaluation('safety');assert.equal(draft().evaluation.passed,false);assert.equal(draft().evaluation.checks.find(c=>c.id==='safety').target,'0 violations');
+});
+
+check('Evaluation references and numeric targets reject secrets missing versions and invalid limits',()=>{
+  setup();organization();connection();workflow();safeguards();runtime();rehearsal();
+  for(const [key,value]of [['evaluationPackRef','https://example.com/tests/v1'],['evaluationPackRef','sk-example-secret-v1'],['evaluationPackRef','evals/invoice'],['evaluationMinAcceptance',0],['evaluationMinAcceptance',101],['evaluationMaxCost',0],['evaluationMaxCost',101],['evaluationMaxLatency',0],['evaluationMaxLatency',3601]]){
+    const previous=draft()[key];field(key,value);action('evaluate');assert.equal(draft().evaluation,null, key+' '+value);assert(w.__onboardingTest.validate(5).length>0);field(key,previous);
+  }
+});
+
+check('Evaluation plan model and ERP edits reject replayed prior results',()=>{
+  for(const [key,value]of [['evaluationOwner','Another evaluation owner'],['evaluationPackRef','evals/invoice/v2'],['evaluationMaxCost',.3],['model','fireworks'],['erpName','Updated ERP']]){
+    setup();review();const prior=draft().evaluation,oldKey=w.__onboardingTest.evaluationKey();w.__onboardingTest.setField(key,value);
+    assert.equal(draft().evaluation,null);assert.equal(draft().rehearsal,null);assert.notEqual(w.__onboardingTest.evaluationKey(),oldKey);
+    w.__onboardingTest.tamper({evaluation:prior,completed:[0,1,2,3,4,5],step:6});assert(w.__onboardingTest.validate(5).some(error=>error.includes('workload evaluation')));
+    const count=snapshot().deployments.length;w.__onboardingTest.launch();assert.equal(snapshot().deployments.length,count);
+  }
+});
+
+check('Legacy completed or launched drafts cannot inherit evaluation readiness',()=>{
+  setup();review();action('launch');const saved=snapshot(),store=JSON.parse(savedDrafts()),old=store.drafts[store.active],revision=old.revision;
+  delete old.evaluationSchema;delete old.evaluationOwner;old.evaluation={passed:true};
+  setup({saved,onboarding:JSON.stringify(store)});action('start');assert.equal(draft().step,5);assert.equal(draft().launchId,null);assert.equal(draft().evaluation,null);assert.equal(draft().rehearsal,null);assert(draft().revision>revision);assert(!draft().completed.includes(5));
+  const count=snapshot().deployments.length;w.__onboardingTest.launch();assert.equal(snapshot().deployments.length,count);assert.equal(draft().evaluationOwner,'');
+});
+
+check('Alfred and legacy connector handoffs carry proposed plans and synthetic evidence without production metrics',()=>{
+  setup();action('start');field('productPath','alfred');field('organization','Alfred evaluation');field('owner','Product owner');action('next');connection('soap');workflow('onboarding');safeguards();runtime();rehearsal();
+  assert(text('#onboarding-root').includes('For Alfred'));assert(text('#onboarding-root').includes('SOAP fault'));
+  assert.equal(w.__onboardingTest.evaluationPlan().acceptedOutcome,draft().acceptedOutcome);assert.equal(draft().evaluation.metrics.p95Seconds,6.4);
+  action('next');assert(text('.ob-review-grid').includes('evals/onboarding/v1'));action('launch');const candidate=snapshot().deployments.find(x=>x.id===draft().launchId);
+  assert.equal(candidate.evaluationPending,true);assert.equal(candidate.onboarding.evaluationEvidence.productionQualified,false);assert.equal(candidate.onboarding.evaluationEvidence.simulation,true);assert.equal(candidate.onboarding.evaluationPlan.maximumSafetyViolations,0);assert.equal(candidate.acceptance,0);assert.equal(candidate.cpo,0);
+  assert.equal(candidate.onboarding.evaluationEvidence.configurationKey,draft().evaluation.configurationKey);assert.equal(candidate.onboarding.evaluationPlan.testPackReference,'evals/onboarding/v1');
+});
+
+check('Delphi evaluation exposes separate synthetic cold and warm latency at its operation boundary',()=>{
+  setup();organization();field('erpName','L1 evaluation');field('connector','delphi');field('secretRef','l1/read-only');field('operationRef','l1/read-starter/v1');action('check-connector');action('next');workflow();safeguards();runtime('v2');rehearsal();
+  assert.equal(draft().evaluation.metrics.coldStartSeconds,8.4);assert.equal(draft().evaluation.metrics.warmSeconds,3.2);assert(text('.ob-evaluation-result').includes('8.4s cold / 3.2s warm'));
+  assert.equal(w.__onboardingTest.evaluationPlan().operationContract,'l1/read-starter/v1');evaluation('contract');assert.equal(draft().evaluation.passed,false);
+});
+
+check('Audit projections include selected evaluation metadata and exclude raw fixture contents',()=>{
+  setup({audit:true});review();const result=draft().evaluation;w.__onboardingTest.tamper({evaluation:{...result,rawFixtureData:'PRIVATE-FIXTURE-CONTENT',modelPrompt:'PRIVATE-PROMPT-CONTENT'}});
+  const projected=w.__onboardingTest.evaluationAudit().draft,prefix='onboarding.europe:de.';
+  assert.equal(projected['europe:de'].fields[prefix+'evaluationOwner'],'Workflow evaluation owner');assert.equal(projected['europe:de'].fields[prefix+'evaluationOutcome'],'synthetic-pass');assert.equal(projected['europe:de'].fields[prefix+'evaluationConfiguration'],result.configurationKey);
+  action('launch');const id=draft().launchId,fields=w.__onboardingTest.evaluationAudit().state;assert.equal(fields['deployments.'+id+'.setup.evaluationPlan.testPackReference'],'evals/invoice/v1');assert.equal(fields['deployments.'+id+'.setup.evaluationEvidence.productionQualified'],false);
+  assert(!JSON.stringify([projected,fields]).includes('PRIVATE-'));
+});
+
+check('Evaluation plans and receipts persist while tenant switching keeps them isolated',()=>{
+  setup();review();const before=draft(),saved=snapshot(),onboarding=savedDrafts();setup({saved,onboarding,bundle:true});action('start');assert.equal(draft().evaluationOwner,before.evaluationOwner);assert.deepEqual(draft().evaluation,before.evaluation);
+  stage(0);field('tenant','nl');assert.equal(draft().evaluationOwner,'');assert.equal(draft().evaluation,null);field('tenant','de');assert.deepEqual(draft().evaluation,before.evaluation);
 });
 
 dom?.window.close();

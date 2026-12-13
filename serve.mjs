@@ -6,7 +6,7 @@ import { AuditStore, ApiError } from './server/audit-store.mjs';
 import { createApiHandler, securityHeaders, validateHost, sendJSON } from './server/http-api.mjs';
 
 const projectRoot=fileURLToPath(new URL('./',import.meta.url));
-const documents=new Set(['/preview.html','/ENTERPRISE-ARCHITECTURE.md','/IMPLEMENTATION-CONTRACTS.md','/AGENT-MEMORY-STORAGE.md','/ERP-ONBOARDING.md','/AUDIT-TRAIL.md','/AUDIT-DATABASE.md','/BRAND-SYSTEM.md','/TRUST-LAYER.md','/ALFRED-ONBOARDING.md','/ALFRED-ARCHITECTURE.md','/ALFRED-V3.md','/EU-AI-ACT-CONTROL-MAP.md','/README.md']);
+const documents=new Set(['/preview.html','/ENTERPRISE-ARCHITECTURE.md','/IMPLEMENTATION-CONTRACTS.md','/AGENT-MEMORY-STORAGE.md','/ERP-ONBOARDING.md','/EVALUATIONS.md','/AUDIT-TRAIL.md','/AUDIT-DATABASE.md','/BRAND-SYSTEM.md','/TRUST-LAYER.md','/ALFRED-ONBOARDING.md','/ALFRED-ARCHITECTURE.md','/ALFRED-V3.md','/EU-AI-ACT-CONTROL-MAP.md','/README.md']);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.md':'text/plain; charset=utf-8','.mmd':'text/plain; charset=utf-8','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 function staticTarget(pathname) {
   if(documents.has(pathname))return {base:projectRoot,relative:pathname.slice(1)};

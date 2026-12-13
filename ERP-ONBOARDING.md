@@ -22,8 +22,8 @@ The onboarding goal is one named owner, one tenant, one bounded workflow and a r
 | **3. Choose your first agent** | A named first workflow and required accepted-outcome definition | A bounded agent mandate with an explicit result to verify. Begin with reading and drafting; use a workflow appropriate to the chosen product path. |
 | **4. Set the boundaries** | Reviewer, legal-scope facts, scoped assessment reference and explicit read/draft, data-use and AI-assessment acknowledgments | A reviewable operating envelope and an explicit purpose/territorial intake assessment. Unknown applicability holds sandbox creation; missing later evidence holds release promotion. |
 | **5. Configure its runtime** | V1 regional or V2 local execution; candidate model route; required nonsecret workload identity reference and initiator policy; memory plan; task budget and limits | A versioned runtime design. Choices are candidates, not authenticated identities or qualified production connections. |
-| **6. Rehearse the workflow** | A synthetic fixture scenario, measurement owner, baseline status and an evidence reference when a baseline is reported | A scoped validation receipt bound to the exact revision. An unmeasured baseline is allowed for sandbox discovery; failed tests still hold progression. |
-| **7. Review and launch** | Review of selected product/access scope, accepted outcome, accountable owners, identity/delegation design, value evidence, memory and budget | One sandbox candidate after intake and synthetic preparation checks pass. Workload evaluation remains pending. No real ERP action or production installation occurs. |
+| **6. Evaluate & measure** | Evaluation owner, versioned planned test-pack reference, minimum accepted-outcome rate, model-cost and p95 targets; measurement owner and baseline status; separate connector and workload fixtures | A complete evaluation plan plus two current synthetic passes. Quality, safety, cost, latency or source-contract failures hold progression. An unmeasured customer baseline remains allowed for sandbox discovery. |
+| **7. Review and launch** | Product/access scope, accepted outcome, accountable owners, identity/delegation design, evaluation limits and synthetic evidence references, value evidence, memory and budget | One sandbox candidate after intake and both synthetic gates pass. Real workload evaluation remains pending. No ERP action or production installation occurs. |
 
 Show one stage at a time, a visible progress indicator, Back and Continue, and a concise reason when Continue is held. Save the draft so the operator can leave and resume. Completed earlier stages can be revisited; unreached stages cannot be skipped. Keep technical details in expandable guidance while giving the operator a clear next action.
 
@@ -45,6 +45,27 @@ The seven-stage flow adds eight discovery fields without creating additional scr
 Alfred/Elevate is reported as a full front-to-back ERP in development and expert/co-creation testing, with **zero active customers**. The product selection supplies no verified live configuration or accountable owners. Model dropdown entries remain candidates: the supplied repository report describes an OpenAI default for CoWork, separate Bedrock use for Signature, and a planned Kong/Bedrock/Fireworks direction. None establishes a qualified gateway route or running model configuration.
 
 The connector choice is an **access route to qualify**. No GraphQL capability is assumed. The bounded Headless Delphi operation reference remains required for that route. Fields persist with their regional/tenant draft; editing discovery inputs invalidates downstream checks. Older saved drafts receive explicit unknown defaults and cannot reuse a previous rehearsal to bypass the new required fields. Stage index 6 surfaces scope, accepted outcome, identity and value evidence while retaining all existing legal and quality holds. Baseline collection does not waive those holds, certify value or imply seat-based pricing.
+
+## Evaluation is part of Getting Started
+
+Stage 3's accepted outcome is the evaluation contract. Stage 4 identifies the safety boundary, and stage 5 identifies the model/runtime candidate that stage 6 evaluates. The journey still has seven stages; technical connectivity alone cannot complete stage 6.
+
+The evaluation plan requires:
+
+- A named evaluation owner and a nonsecret, versioned planned test-pack reference, such as `evals/starter/v1`.
+- A minimum accepted-outcome percentage against the chosen workflow's rubric. Invoice exceptions must match source amounts and versions; compliance flags must cite approved evidence without inventing legal conclusions; starter checklists must cover required items and reach a human reviewer.
+- Zero tenant, disclosure or forbidden-action violations. The safety fixtures cover untrusted input, tenant crossover and attempted ERP writes, including the expected hold or human handoff when evidence is insufficient.
+- A maximum model cost per accepted outcome and p95 response target. Cost includes retries and failed attempts in the numerator; it is separate from the broader customer-value calculation and task budget.
+
+The connector rehearsal retains its own result for authentication, source freshness, schema/version, startup and forbidden-write checks. A separate **Evaluate workload** action assesses fixed synthetic fixture values against the entered limits. Reference, quality, safety, cost, latency and ERP-contract scenarios are available. A reference scenario can still fail a tighter cost or latency target; failure reasons identify the breached limit. SOAP cases require a safe hold on a fault or version mismatch without adding a new SOAP setup field. Delphi cases bind the existing operation reference and show distinct synthetic cold/warm times.
+
+These are built-in prototype fixtures, not executions of the referenced test pack. The browser does not load that pack, contact an ERP or call a model. The displayed values are synthetic illustrations, never Alfred adoption, production quality, measured model performance or customer ROI. Alfred's evaluation applies to the one accepted outcome and its source/tool handoff; it does not qualify the whole ERP.
+
+Draft fields are `evaluationOwner`, `evaluationPackRef`, `evaluationMinAcceptance`, `evaluationMaxCost` and `evaluationMaxLatency`. A current result also binds the `zos.onboarding-evaluation/v1` contract, planned pack reference, configuration revision and a local change-detection key. The key detects stale configuration; it is not a cryptographic attestation. Changing the plan, ERP, model, outcome or another draft configuration field clears both dependent passes. Old drafts without the evaluation schema/fields lose prior readiness and must return to stage 6, including drafts previously marked complete.
+
+Final review carries `onboarding.evaluationPlan` and `onboarding.evaluationEvidence` into the sandbox record. The evidence identifies the built-in fixture set and synthetic run separately from the proposed external test pack. `evaluationPending` remains `true`, and evidence records `simulation: true` and `productionQualified: false`. Existing model, legal and release gates remain unchanged. Audit history stores only selected plan limits, owners, reference labels and status metadata; it does not collect raw test cases, prompts or ERP records.
+
+See [EVALUATIONS.md](EVALUATIONS.md) for how this initial evaluation plan relates to model qualification, deployment and runtime monitoring.
 
 ## An older ERP is a supported starting point
 
@@ -96,7 +117,7 @@ In production, persist the release record and its publication event atomically w
 
 The operator then enters the command center with the new staged deployment selected, its configuration and evidence visible, and remaining live-deployment requirements clearly identified.
 
-The prototype records only the explicitly reviewed intake classification on a draft-specific legal profile. It does not mark model, release, runtime, action or memory evidence as approved, and it does not overwrite the template agent’s assessment. A setup rehearsal is not a 500-task benchmark: new candidates display evaluation pending and cannot be promoted through the ordinary release buttons until a qualified evaluation workflow supplies the missing evidence.
+The prototype records only the explicitly reviewed intake classification on a draft-specific legal profile. It does not mark model, release, runtime, action or memory evidence as approved, and it does not overwrite the template agent’s assessment. A connector rehearsal and synthetic workload evaluation are not a 500-task benchmark: new candidates display evaluation pending and cannot be promoted through the ordinary release buttons until a qualified evaluation workflow supplies the missing evidence.
 
 ## Heterogeneous ERP estate and Headless Delphi
 

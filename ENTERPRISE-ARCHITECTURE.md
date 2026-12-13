@@ -196,6 +196,8 @@ Separate the **catalog** of possible models from the **qualified registry** used
 
 The pipeline is: request and supplier/license assessment → endpoint/identity/network verification → capability and schema tests → representative workflow, safety, malicious-context, language/cohort, latency and cost evaluations → human approval of operating evidence → signed qualification → shadow → bounded canary → active → monitored retirement. Failures and human rework contribute to evaluation cost. Open weights do not imply unrestricted licensing or fitness for sensitive employment workflows.
 
+The [shared Evals design](EVALUATIONS.md) specifies layered evaluation packs, revision-bound evidence, ownership and release holds, with V1 regional workers and V2 site-local workers. Alfred V3 reuses this service to evaluate the complete proposal-to-accepted-outcome loop; private ERP test data remains inside its approved boundary.
+
 The gateway first rejects configurations that fail purpose, data scope, destination, qualification, health or budget. It then optimizes quality, latency or cost per accepted outcome. Every fallback must satisfy the same constraints. Retries retain the original task identity and shared ceiling; a model retry cannot replay a business-tool effect.
 
 | Provider path | Production design choice | Dependency to qualify |

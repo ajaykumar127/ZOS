@@ -121,6 +121,8 @@ Approval validity and current eligibility are separate. An approved deployment c
 
 ## Evaluation and promotion gates
 
+The [shared Evals design](EVALUATIONS.md) connects these model gates to onboarding, complete workflows, Trust Layer checks, Agent Memory and regional or site-local evaluation workers. Its implementation boundary is explicit: current results are synthetic, and the production evaluation service remains proposed.
+
 Use independent, workload-specific gates rather than an opaque blended score:
 
 - Task acceptance against an independently defined outcome contract.
