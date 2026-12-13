@@ -3,6 +3,7 @@ import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {request as httpRequest} from 'node:http';
+import {DatabaseSync} from 'node:sqlite';
 import {createZosServer} from '../serve.mjs';
 
 const scratch=await mkdtemp(join(tmpdir(),'zos-audit-test-'));
@@ -35,7 +36,42 @@ await check('Server authenticates ajaykumar, returns Ajay Kumar and stores only 
 await check('Wrong credentials remain anonymous and authentication attempts are bounded',async()=>{
  const app=await boot({loginLimit:3});for(const username of ['Ajay Kumar','Admin','ajaykumar']){const result=await app.request('/api/auth/login',{method:'POST',body:{username,password:'wrong'}});assert.equal(result.status,401)}
  const throttled=await app.login();assert.equal(throttled.status,429);assert(throttled.headers.get('retry-after'));
- const rows=app.store.db.prepare('SELECT * FROM audit_events').all();assert.equal(rows.length,3);assert(rows.every(row=>row.actor_id==='anonymous'));assert(rows.every(row=>!row.event_json.includes('wrong')&&!row.event_json.includes('submittedUsername')));await app.close();
+ const rows=app.store.db.prepare('SELECT * FROM audit_events').all();assert.equal(rows.length,4);assert(rows.every(row=>row.actor_id==='anonymous'));assert(rows.every(row=>!row.event_json.includes('wrong')&&!row.event_json.includes('submittedUsername')));assert.equal(rows.filter(row=>row.subject_account_id==='demo-ajay-kumar').length,2);assert.equal(JSON.parse(rows.at(-1).event_json).title,'Sign-in rate limited');const path=app.path;await app.close();const reopened=await boot({dbPath:path}),login=await reopened.login();const history=(await reopened.request('/api/audit/events?kind=access',{cookie:login.cookie})).data.events;assert.equal(history.filter(row=>row.outcome==='blocked').length,2);assert(history.filter(row=>row.outcome==='blocked').every(row=>row.actor.id==='anonymous'&&row.sessionId===null&&row.subjectAccount.id===login.data.user.id));await reopened.close();
+});
+await check('Failed sign-ins target a known account without identifying the initiating person or retaining submitted values',async()=>{
+ const app=await boot(),unknown='Unknown-attempt-value-9381',secret='Rejected-password-value-9381';
+ for(const [username,password]of [[unknown,secret],['ajaykumar',secret],['ajaykumar',null]])assert.equal((await app.request('/api/auth/login',{method:'POST',body:{username,password}})).status,401);
+ const login=await app.login(),history=(await app.request('/api/audit/events?kind=access&operations=europe',{cookie:login.cookie})).data.events;
+ const failed=history.filter(row=>row.outcome==='blocked');assert.equal(failed.length,2);
+ for(const row of failed){assert.deepEqual(row.actor,{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'});assert.deepEqual(row.subjectAccount,{id:login.data.user.id,name:'Ajay Kumar'});assert.equal(row.sessionId,null);assert.equal(row.action,'access.login');assert.equal(row.provenance,'server-observed');assert.equal(row.simulation,false);assert.equal(row.reason,'The submitted credentials did not match.');assert.match(row.enforcement,/not authenticated/)}
+ assert.equal((await app.request('/api/audit/events?kind=changes',{cookie:login.cookie})).data.events.length,0);assert.equal((await app.request('/api/audit/status',{cookie:login.cookie})).data.count,3);
+ const raw=app.store.db.prepare('SELECT event_json,subject_account_id FROM audit_events').all();assert(!JSON.stringify(raw).includes(unknown));assert(!JSON.stringify(raw).includes(secret));assert.equal(raw.filter(row=>row.subject_account_id===null).length,2);
+ await app.close();const bytes=await readFile(app.path);assert(!bytes.includes(Buffer.from(unknown)));assert(!bytes.includes(Buffer.from(secret)));
+});
+await check('Known-account failures preserve own-history pagination and cannot be forged into another account',async()=>{
+ const app=await boot(),baseline=app.store.db.prepare('SELECT password_salt,password_hash FROM users WHERE id=?').get('demo-ajay-kumar');
+ app.store.db.prepare('INSERT INTO users VALUES(?,?,?,?,?,?)').run('other-account','otheruser','Other user',baseline.password_salt,baseline.password_hash,new Date().toISOString());
+ for(const username of ['ajaykumar','otheruser','Unknown-attempt-value-477'])assert.equal((await app.request('/api/auth/login',{method:'POST',body:{username,password:'Rejected-password-value-477'}})).status,401);
+ const ajay=await app.login(),other=await app.request('/api/auth/login',{method:'POST',body:{username:'otheruser',password:'Admin01!'}});assert.equal(other.status,200);
+ const forged=fixture('forged-account-subject',{outcome:'blocked',subjectAccount:{id:ajay.data.user.id,name:'Ajay Kumar'},subjectAccountId:ajay.data.user.id,provenance:'server-observed',actor:{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'}});
+ assert.equal((await app.request('/api/audit/events',{method:'POST',cookie:other.cookie,body:{events:[forged]}})).status,200);
+ for(const login of [ajay,other]){
+  const seen=[];let cursor='';do{const page=await app.request('/api/audit/events?kind=access&limit=1'+(cursor?'&cursor='+cursor:''),{cookie:login.cookie});assert.equal(page.status,200);seen.push(...page.data.events);cursor=page.data.nextCursor;}while(cursor);
+  assert.equal(new Set(seen.map(row=>row.id)).size,seen.length);assert.equal(seen.length,login===ajay?2:3);assert.equal((await app.request('/api/audit/status',{cookie:login.cookie})).data.count,seen.length);
+  const failure=seen.find(row=>row.actor.id==='anonymous');assert(failure);assert.equal(failure.subjectAccount.id,login.data.user.id);assert(seen.every(row=>row.actor.id===login.data.user.id||(row.actor.id==='anonymous'&&row.subjectAccount?.id===login.data.user.id)));
+  const success=seen.find(row=>row.action==='access.login'&&row.outcome==='applied');assert.equal(success.actor.id,login.data.user.id);assert.equal(success.actor.name,login.data.user.name);
+  const spoof=seen.find(row=>row.clientEventId===forged.id);if(login===other){assert(spoof);assert.equal(spoof.subjectAccount,undefined);assert.equal(spoof.provenance,'browser-reported');assert.equal(spoof.actor.id,other.data.user.id)}else assert.equal(spoof,undefined);
+ }
+ const stored=app.store.db.prepare('SELECT subject_account_id FROM audit_events WHERE client_event_id=?').get(forged.id);assert.equal(stored.subject_account_id,null);await app.close();
+});
+await check('Migration adds account association without reassigning historical anonymous failures',async()=>{
+ const path=join(scratch,'schema-one.sqlite'),legacy=new DatabaseSync(path),timestamp='2026-12-12T12:00:00.000Z';
+ legacy.exec('CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY,applied_at TEXT NOT NULL) STRICT;');legacy.exec(await readFile(new URL('../server/migrations/001-audit.sql',import.meta.url),'utf8'));legacy.prepare('INSERT INTO schema_migrations VALUES(1,?)').run(timestamp);
+ const event={id:'legacy-anonymous-denial',timestamp,receivedAt:timestamp,actor:{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'},sessionId:null,action:'access.login',title:'Sign-in denied',target:'Local access session',scope:{operations:'global',tenant:null,experience:null},outcome:'blocked',reason:'The submitted credentials did not match.',changes:[],provenance:'server-observed',simulation:false};
+ legacy.prepare('INSERT INTO audit_events(id,actor_id,actor_name,actor_type,recorded_at,action,kind,operations,outcome,provenance,event_json) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(event.id,event.actor.id,event.actor.name,event.actor.type,timestamp,event.action,'access','global',event.outcome,event.provenance,JSON.stringify(event));legacy.close();
+ let app=await boot({dbPath:path});assert.equal(app.store.status('demo-ajay-kumar').schemaVersion,2);assert.equal(app.store.db.prepare('SELECT COUNT(*) count FROM schema_migrations').get().count,2);const prior=app.store.db.prepare('SELECT event_json,subject_account_id FROM audit_events WHERE id=?').get(event.id);assert.equal(prior.event_json,JSON.stringify(event));assert.equal(prior.subject_account_id,null);
+ const denied=await app.request('/api/auth/login',{method:'POST',body:{username:'ajaykumar',password:'new-denied-fixture'}});assert.equal(denied.status,401);const login=await app.login();let history=(await app.request('/api/audit/events',{cookie:login.cookie})).data.events;assert.equal(history.length,2);assert(!history.some(row=>row.id===event.id));assert.equal(history.find(row=>row.outcome==='blocked').subjectAccount.id,login.data.user.id);await app.close();
+ app=await boot({dbPath:path});assert.equal(app.store.db.prepare('SELECT COUNT(*) count FROM schema_migrations WHERE version=2').get().count,1);history=(await app.request('/api/audit/events',{cookie:login.cookie})).data.events;assert.equal(history.length,2);assert(!history.some(row=>row.id===event.id));await app.close();
 });
 await check('Origin, Host, content type and authenticated history checks reject invalid requests',async()=>{
  const app=await boot();assert.equal((await app.request('/api/audit/events')).status,401);assert.equal((await app.request('/api/audit/status')).status,401);

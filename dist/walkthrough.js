@@ -1,8 +1,10 @@
 'use strict';
 // Product orientation only: the tour never navigates, qualifies or changes a workflow.
-const WALKTHROUGH_VERSION=1;
+// Version 1 could not distinguish an explicit skip from an ordinary close.
+const WALKTHROUGH_VERSION=2;
 const WALKTHROUGH_STORAGE_PREFIX='zos-walkthrough-v'+WALKTHROUGH_VERSION+':';
 const walkthroughMemory=new Map();
+const walkthroughEntry={key:null,shown:false,pending:false,generation:0};
 const walkthroughView={open:false,index:0,userId:null,sessionId:null};
 const WALKTHROUGH_STEPS=[
  {id:'workspace',label:'Your workspace',title:'Choose where you operate.',summary:'Start in the command center, then choose the operating scope and the model of control that fits your environment.',points:[['Scope','European and non-European workspaces retain their own operating context.'],['V1 / V2','V1 brings controls together. V2 adds independent on-prem runtimes tied back to the control plane.']],places:['Control plane','Operating scope','V1 / V2'],picture:'control',pictureTitle:'A central control plane connects regional workspaces and two operating models.'},
@@ -22,11 +24,12 @@ function walkthroughIdentity(){
 function walkthroughKey(userId){return WALKTHROUGH_STORAGE_PREFIX+encodeURIComponent(userId)}
 function walkthroughStored(userId){
  let value=walkthroughMemory.get(userId);
- if(value&&value.version===WALKTHROUGH_VERSION&&value.userId===userId&&['completed','skipped'].includes(value.status))return value;
+ if(value&&value.version===WALKTHROUGH_VERSION&&value.userId===userId&&value.status==='skipped')return value;
  try{const raw=localStorage.getItem(walkthroughKey(userId));if(raw)value=JSON.parse(raw)}catch{}
- return value&&value.version===WALKTHROUGH_VERSION&&value.userId===userId&&['completed','skipped'].includes(value.status)?value:null;
+ return value&&value.version===WALKTHROUGH_VERSION&&value.userId===userId&&value.status==='skipped'?value:null;
 }
 function walkthroughRemember(userId,status){
+ if(status!=='skipped')return;
  const value={version:WALKTHROUGH_VERSION,userId,status,at:new Date().toISOString()};walkthroughMemory.set(userId,value);
  try{localStorage.setItem(walkthroughKey(userId),JSON.stringify(value))}catch{}
 }
@@ -34,7 +37,7 @@ function walkthroughCurrent(){const identity=walkthroughIdentity();return walkth
 function walkthroughObserve(kind='view'){
  if(!walkthroughCurrent()||typeof auditRecord!=='function'||typeof auditReady==='undefined'||!auditReady)return;
  const step=WALKTHROUGH_STEPS[walkthroughView.index];
- auditRecord({action:'access.walkthrough',title:kind==='view'?'Viewed walkthrough · '+step.label:kind==='completed'?'Completed quick walkthrough':'Skipped quick walkthrough',target:'walkthrough:'+step.id+(kind==='view'?'':':'+kind),scope:{operations:'global',tenant:null,experience:null},outcome:'nochange',changes:[],enforcement:'Help content viewed; no operating configuration or external action changed.',reason:'Product orientation metadata only. The walkthrough does not perform the actions it describes.'});
+ auditRecord({action:'access.walkthrough',title:kind==='view'?'Viewed walkthrough · '+step.label:kind==='completed'?'Completed quick walkthrough':kind==='skipped'?'Skipped quick walkthrough':'Closed quick walkthrough',target:'walkthrough:'+step.id+(kind==='view'?'':':'+kind),scope:{operations:'global',tenant:null,experience:null},outcome:'nochange',changes:[],enforcement:'Help content viewed; no operating configuration or external action changed.',reason:'Product orientation metadata only. The walkthrough does not perform the actions it describes.'});
 }
 function walkthroughIllustration(step){
  const box=(x,y,width,height,label,sub='',accent=false)=>`<g><rect class="${accent?'wt-svg-accent':'wt-svg-box'}" x="${x}" y="${y}" width="${width}" height="${height}" rx="11"/><text class="wt-svg-label" x="${x+width/2}" y="${y+(sub?height/2-3:height/2+4)}" text-anchor="middle">${label}</text>${sub?`<text class="wt-svg-small" x="${x+width/2}" y="${y+height/2+14}" text-anchor="middle">${sub}</text>`:''}</g>`;
@@ -53,7 +56,7 @@ function walkthroughIllustration(step){
 }
 function walkthroughMarkup(){
  const step=WALKTHROUGH_STEPS[walkthroughView.index],last=walkthroughView.index===WALKTHROUGH_STEPS.length-1;
- return `<div id="walkthrough-card" class="walkthrough-card"><div class="wt-top"><span class="wt-kicker"><span aria-hidden="true"></span>QUICK WALKTHROUGH</span><span class="wt-count" aria-live="polite">${String(walkthroughView.index+1).padStart(2,'0')} <span>/ ${String(WALKTHROUGH_STEPS.length).padStart(2,'0')}</span></span><button type="button" class="wt-close" data-action="close" aria-label="Skip walkthrough" title="Close walkthrough">${icon('plus')}</button></div><ol class="wt-progress" aria-label="Walkthrough progress">${WALKTHROUGH_STEPS.map((item,index)=>`<li class="${index<walkthroughView.index?'done':index===walkthroughView.index?'current':''}" ${index===walkthroughView.index?'aria-current="step"':''}><span class="wt-sr-only">${index+1}. ${esc(item.label)}</span></li>`).join('')}</ol><div class="wt-body"><div class="wt-copy"><span class="wt-step-label">${esc(step.label)}</span><h2 id="modal-title" tabindex="-1">${esc(step.title)}</h2><p id="walkthrough-summary" class="wt-summary">${esc(step.summary)}</p><ul class="wt-points">${step.points.map(([title,body])=>`<li><strong>${esc(title)}</strong><span>${esc(body)}</span></li>`).join('')}</ul></div><figure class="wt-figure">${walkthroughIllustration(step)}<figcaption>Find it in your workspace</figcaption><div class="wt-places">${step.places.map(place=>`<span>${esc(place)}</span>`).join('')}</div></figure></div><div class="wt-note">${icon('info')}<span>Business operations are simulated. No live ERP or inference service is connected.</span></div><div class="wt-footer"><button type="button" class="wt-button wt-skip" data-walkthrough-action="skip">Skip tour</button><div class="wt-step-actions"><button type="button" class="wt-button" data-walkthrough-action="back" ${walkthroughView.index===0?'disabled':''}>Back</button><button type="button" class="wt-button wt-primary" data-walkthrough-action="${last?'finish':'next'}">${last?'Start exploring':'Next'} ${icon('arrow')}</button></div></div></div>`;
+ return `<div id="walkthrough-card" class="walkthrough-card"><div class="wt-top"><span class="wt-kicker"><span aria-hidden="true"></span>QUICK WALKTHROUGH</span><span class="wt-count" aria-live="polite">${String(walkthroughView.index+1).padStart(2,'0')} <span>/ ${String(WALKTHROUGH_STEPS.length).padStart(2,'0')}</span></span><button type="button" class="wt-close" data-action="close" aria-label="Close walkthrough" title="Close for this visit">${icon('plus')}</button></div><ol class="wt-progress" aria-label="Walkthrough progress">${WALKTHROUGH_STEPS.map((item,index)=>`<li class="${index<walkthroughView.index?'done':index===walkthroughView.index?'current':''}" ${index===walkthroughView.index?'aria-current="step"':''}><span class="wt-sr-only">${index+1}. ${esc(item.label)}</span></li>`).join('')}</ol><div class="wt-body"><div class="wt-copy"><span class="wt-step-label">${esc(step.label)}</span><h2 id="modal-title" tabindex="-1">${esc(step.title)}</h2><p id="walkthrough-summary" class="wt-summary">${esc(step.summary)}</p><ul class="wt-points">${step.points.map(([title,body])=>`<li><strong>${esc(title)}</strong><span>${esc(body)}</span></li>`).join('')}</ul></div><figure class="wt-figure">${walkthroughIllustration(step)}<figcaption>Find it in your workspace</figcaption><div class="wt-places">${step.places.map(place=>`<span>${esc(place)}</span>`).join('')}</div></figure></div><div class="wt-note">${icon('info')}<span>Business operations are simulated. No live ERP or inference service is connected.</span></div><div class="wt-footer"><button type="button" class="wt-button wt-skip" data-walkthrough-action="skip" aria-label="Skip tour and stop showing it automatically" title="Stop showing automatically; replay anytime from Guide">Skip tour</button><div class="wt-step-actions"><button type="button" class="wt-button" data-walkthrough-action="back" ${walkthroughView.index===0?'disabled':''}>Back</button><button type="button" class="wt-button wt-primary" data-walkthrough-action="${last?'finish':'next'}">${last?'Start exploring':'Next'} ${icon('arrow')}</button></div></div></div>`;
 }
 function walkthroughRender(first=false){
  if(!walkthroughCurrent())return false;
@@ -65,25 +68,42 @@ function walkthroughRender(first=false){
 function walkthroughClear(){walkthroughView.open=false;walkthroughView.index=0;walkthroughView.userId=null;walkthroughView.sessionId=null;document.getElementById('overlay')?.classList.remove('walkthrough-overlay')}
 const walkthroughOriginalCloseModal=closeModal;
 closeModal=function(...args){
- if(walkthroughView.open){if(walkthroughCurrent()&&document.getElementById('walkthrough-card')){walkthroughObserve('skipped');walkthroughRemember(walkthroughView.userId,'skipped')}walkthroughClear()}
- return walkthroughOriginalCloseModal.apply(this,args);
+ if(walkthroughView.open){if(walkthroughCurrent()&&document.getElementById('walkthrough-card'))walkthroughObserve('dismissed');walkthroughClear()}
+ const result=walkthroughOriginalCloseModal.apply(this,args);walkthroughCheckEntry();return result;
 };
 function walkthroughDismiss(status=null){
  if(!walkthroughView.open)return false;
- if(status&&walkthroughCurrent()){walkthroughObserve(status);walkthroughRemember(walkthroughView.userId,status)}
+ if(status&&walkthroughCurrent()){walkthroughObserve(status);if(status==='skipped')walkthroughRemember(walkthroughView.userId,status)}
  const ownsModal=!!document.getElementById('walkthrough-card');walkthroughClear();if(ownsModal)walkthroughOriginalCloseModal();return true;
 }
+function walkthroughVisitKey(){const identity=walkthroughIdentity();return identity&&document.body.dataset.entry==='command'?JSON.stringify([identity.userId,identity.sessionId]):null}
+function walkthroughUtilityRoute(){return location.hash==='#activity-history'||typeof currentPage!=='undefined'&&currentPage==='activity-history'}
 function walkthroughOpen({automatic=false}={}){
  const identity=walkthroughIdentity();if(!identity||document.body.dataset.entry!=='command')return false;
- if(automatic&&walkthroughStored(identity.userId))return false;
+ if(automatic&&walkthroughStored(identity.userId)?.status==='skipped')return false;
+ // A manual replay also consumes a queued automatic opening for this visit.
+ Object.assign(walkthroughEntry,{key:walkthroughVisitKey(),shown:true,pending:false,generation:walkthroughEntry.generation+1});
  if(walkthroughView.open)walkthroughDismiss();
  Object.assign(walkthroughView,{open:true,index:0,...identity});
  if(!walkthroughRender(true)){walkthroughClear();return false}walkthroughObserve();return true;
 }
 function walkthroughGuard(){if(walkthroughView.open&&!walkthroughCurrent())walkthroughDismiss()}
+function walkthroughCheckEntry(){
+ walkthroughGuard();const key=walkthroughVisitKey();
+ if(key!==walkthroughEntry.key)Object.assign(walkthroughEntry,{key,shown:false,pending:false,generation:walkthroughEntry.generation+1});
+ if(!key||walkthroughEntry.shown||walkthroughEntry.pending||walkthroughUtilityRoute())return;
+ const generation=walkthroughEntry.generation;walkthroughEntry.pending=true;
+ queueMicrotask(()=>{
+  if(generation!==walkthroughEntry.generation)return;
+  walkthroughEntry.pending=false;
+  if(walkthroughVisitKey()!==key||walkthroughEntry.shown||walkthroughUtilityRoute())return;
+  const overlay=document.getElementById('overlay');
+  // Wait for another inspector to close rather than replacing its content.
+  if(overlay&&!overlay.classList.contains('hidden')&&!document.getElementById('walkthrough-card'))return;
+  walkthroughEntry.shown=true;walkthroughOpen({automatic:true});
+ });
+}
 document.addEventListener('click',event=>{
- const entry=event.target.closest?.('.ob-entry-actions [data-onboarding-action="command"]');
- if(entry&&!entry.disabled){walkthroughOpen({automatic:true});return}
  const button=event.target.closest?.('[data-walkthrough-action]');if(!button||button.disabled||!walkthroughCurrent())return;
  const action=button.dataset.walkthroughAction;
  if(action==='skip'){walkthroughDismiss('skipped');return}
@@ -95,7 +115,12 @@ document.addEventListener('click',event=>{
 });
 const walkthroughHelpButton=document.getElementById('help-button');
 if(walkthroughHelpButton){walkthroughHelpButton.removeEventListener('click',showGuide);walkthroughHelpButton.addEventListener('click',()=>walkthroughOpen())}
-document.addEventListener('zos:auth-changed',walkthroughGuard);
+document.addEventListener('zos:auth-changed',walkthroughCheckEntry);
 document.addEventListener('zos:session-expired',()=>walkthroughDismiss());
 const walkthroughOriginalLoginRender=loginRender;
-loginRender=function(...args){const result=walkthroughOriginalLoginRender.apply(this,args);walkthroughGuard();return result};
+loginRender=function(...args){const result=walkthroughOriginalLoginRender.apply(this,args);walkthroughCheckEntry();return result};
+const walkthroughOriginalOnboardingShow=onboardingShow;
+onboardingShow=function(...args){const result=walkthroughOriginalOnboardingShow.apply(this,args);walkthroughCheckEntry();return result};
+window.addEventListener('hashchange',walkthroughCheckEntry);
+window.addEventListener('popstate',walkthroughCheckEntry);
+walkthroughCheckEntry();

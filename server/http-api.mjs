@@ -60,8 +60,9 @@ export function createApiHandler(store,{loginLimit=10,loginWindowMs=5*60*1000}={
         for(const [address,bucket]of attempts)if(now-bucket.startedAt>=loginWindowMs)attempts.delete(address);
         if(attempts.size>128)attempts.delete(attempts.keys().next().value);
         const bucket=attempts.get(key)||{startedAt:now,count:0};attempts.set(key,bucket);
-        if(bucket.count>=loginLimit){sendJSON(response,429,{error:{code:'login_throttled',message:'Too many sign-in attempts. Try again shortly.'}},{'Retry-After':String(Math.ceil((loginWindowMs-(now-bucket.startedAt))/1000))});return true;}
-        const body=await bodyJSON(request);bucket.count++;
+        const body=await bodyJSON(request);
+        if(bucket.count>=loginLimit){store.recordLoginFailure(body.username,'rate_limited');sendJSON(response,429,{error:{code:'login_throttled',message:'Too many sign-in attempts. Try again shortly.'}},{'Retry-After':String(Math.ceil((loginWindowMs-(now-bucket.startedAt))/1000))});return true;}
+        bucket.count++;
         const result=store.authenticate(body.username,body.password);
         if(!result){sendJSON(response,401,{error:{code:'invalid_credentials',message:'The username or password is incorrect.'}});return true;}
         attempts.delete(key);const {token,...value}=result;

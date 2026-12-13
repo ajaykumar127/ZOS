@@ -10,6 +10,7 @@ export class ApiError extends Error {
 const digest = value => createHash('sha256').update(value).digest('hex');
 const nowISO = () => new Date().toISOString();
 const isObject = value => value && typeof value==='object' && !Array.isArray(value);
+const ownHistoryWhere = "(actor_id=? OR (subject_account_id=? AND actor_id='anonymous' AND session_id IS NULL AND provenance='server-observed' AND action='access.login' AND outcome='blocked'))";
 const reservedAction = value => /^(?:auth\.|access\.(?:login|logoff|logout)$)/.test(value);
 export function sanitizeText(value, max=600) {
   return String(value??'').replace(/Admin01!/g,'[REDACTED]')
@@ -76,6 +77,9 @@ export class AuditStore {
     if (!this.db.prepare('SELECT 1 FROM schema_migrations WHERE version=1').get()) {
       this.transaction(()=>{this.db.exec(readFileSync(new URL('./migrations/001-audit.sql',import.meta.url),'utf8'));this.db.prepare('INSERT INTO schema_migrations VALUES(1,?)').run(nowISO());});
     }
+    if (!this.db.prepare('SELECT 1 FROM schema_migrations WHERE version=2').get()) {
+      this.transaction(()=>{this.db.exec(readFileSync(new URL('./migrations/002-audit-account-subject.sql',import.meta.url),'utf8'));this.db.prepare('INSERT INTO schema_migrations VALUES(2,?)').run(nowISO());});
+    }
     if (!this.db.prepare('SELECT id FROM users WHERE username=?').get(LOCAL_USER.username)) {
       if (typeof bootstrapPassword!=='string'||bootstrapPassword.length<8||bootstrapPassword.length>256) throw new Error('Bootstrap password must contain 8–256 characters.');
       const salt=randomBytes(16).toString('hex'),hash=scryptSync(bootstrapPassword,salt,64).toString('hex');
@@ -85,20 +89,26 @@ export class AuditStore {
   }
   transaction(fn) { this.db.exec('BEGIN IMMEDIATE');try{const value=fn();this.db.exec('COMMIT');return value;}catch(error){this.db.exec('ROLLBACK');throw error;} }
   close() { this.db.close(); }
+  recordLoginFailure(username,reason='invalid_credentials') {
+    const account=typeof username==='string'&&username.length<=80?this.db.prepare('SELECT id FROM users WHERE username=?').get(username):null;
+    const throttled=reason==='rate_limited';
+    return this.recordServer({action:'access.login',outcome:'blocked',title:throttled?'Sign-in rate limited':'Sign-in denied',target:'Account sign-in',reason:throttled?'Too many sign-in attempts. Try again shortly.':'The submitted credentials did not match.',enforcement:'Sign-in was denied. The initiating person was not authenticated.',actor:{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'},subjectAccountId:account?.id||null});
+  }
   authenticate(username,password) {
-    const validInput=typeof username==='string'&&username.length<=80&&typeof password==='string'&&password.length<=256;
-    const user=this.db.prepare('SELECT * FROM users WHERE username=?').get(validInput?username:'');
+    const validUsername=typeof username==='string'&&username.length<=80;
+    const validInput=validUsername&&typeof password==='string'&&password.length<=256;
+    const user=this.db.prepare('SELECT * FROM users WHERE username=?').get(validUsername?username:'');
     const supplied=scryptSync(validInput?password:'invalid',user?.password_salt||'00000000000000000000000000000000',64);
     const expected=Buffer.from(user?.password_hash||'00'.repeat(64),'hex');
     if (!validInput||!user||!timingSafeEqual(supplied,expected)) {
-      this.recordServer({action:'access.login',outcome:'blocked',title:'Sign-in denied',reason:'The submitted credentials did not match.',actor:{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'}});
+      this.recordLoginFailure(username);
       return null;
     }
     const token=randomBytes(32).toString('base64url'),startedAt=nowISO(),session={id:randomUUID(),startedAt,expiresAt:new Date(Date.now()+this.sessionTtlMs).toISOString()};
     this.transaction(()=>{
       this.db.prepare('DELETE FROM sessions WHERE expires_at<=?').run(startedAt);
       this.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(digest(token),session.id,user.id,startedAt,session.expiresAt);
-      this.recordServer({action:'access.login',outcome:'applied',title:'Signed in',reason:'Local account authenticated by the server.',sessionId:session.id,changes:[{path:'session.active',before:false,after:true}]});
+      this.recordServer({action:'access.login',outcome:'applied',title:'Signed in',reason:'Local account authenticated by the server.',actor:{id:user.id,name:user.display_name,type:'local-user'},sessionId:session.id,changes:[{path:'session.active',before:false,after:true}]});
     });
     return {token,user:{id:user.id,username:user.username,name:user.display_name,type:'local-user'},session};
   }
@@ -111,13 +121,15 @@ export class AuditStore {
     const current=this.session(token);if(!current)return false;
     this.transaction(()=>{this.db.prepare('DELETE FROM sessions WHERE token_hash=?').run(digest(token));this.recordServer({action:'access.logoff',outcome:'applied',title:'Signed out',reason:'Local server session revoked.',actor:current.user,sessionId:current.session.id,changes:[{path:'session.active',before:true,after:false}]});});return true;
   }
-  insertEvent({actor,sessionId=null,event,provenance='server-observed',clientEventId=null,payloadHash=null}) {
+  insertEvent({actor,sessionId=null,event,provenance='server-observed',clientEventId=null,payloadHash=null,subjectAccountId=null}) {
     const timestamp=nowISO(),id='AUD-'+randomUUID();
-    const row={id,timestamp,receivedAt:timestamp,actor:{id:actor.id,name:actor.name,type:actor.type},sessionId,action:event.action,title:event.title,target:event.target||'Local access session',scope:event.scope||{operations:'global',tenant:null,experience:null},outcome:event.outcome,enforcement:event.enforcement||'Observed by the local authentication server.',reason:event.reason||'',changes:event.changes||[],changeSet:event.changeSet||null,policyVersions:event.policyVersions||{},correlationId:event.correlationId||id,simulation:provenance==='browser-reported',provenance,clientEventId,clientOccurredAt:event.clientOccurredAt||null,clientSessionId:event.clientSessionId||null};
-    const inserted=this.db.prepare('INSERT INTO audit_events(id,actor_id,actor_name,actor_type,session_id,client_event_id,payload_hash,recorded_at,client_occurred_at,action,kind,operations,outcome,provenance,event_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,actor.id,actor.name,actor.type,sessionId,clientEventId,payloadHash,timestamp,row.clientOccurredAt,row.action,eventKind(row),row.scope.operations,row.outcome,provenance,JSON.stringify(row));
+    // Client events cannot establish an account association or an authentication outcome.
+    const subjectAccount=provenance==='server-observed'&&actor.id==='anonymous'&&sessionId===null&&event.action==='access.login'&&event.outcome==='blocked'&&typeof subjectAccountId==='string'?this.db.prepare('SELECT id,display_name AS name FROM users WHERE id=?').get(subjectAccountId):null;
+    const row={id,timestamp,receivedAt:timestamp,actor:{id:actor.id,name:actor.name,type:actor.type},...(subjectAccount?{subjectAccount:{id:subjectAccount.id,name:subjectAccount.name}}:{}),sessionId,action:event.action,title:event.title,target:event.target||'Local access session',scope:event.scope||{operations:'global',tenant:null,experience:null},outcome:event.outcome,enforcement:event.enforcement||'Observed by the local authentication server.',reason:event.reason||'',changes:event.changes||[],changeSet:event.changeSet||null,policyVersions:event.policyVersions||{},correlationId:event.correlationId||id,simulation:provenance==='browser-reported',provenance,clientEventId,clientOccurredAt:event.clientOccurredAt||null,clientSessionId:event.clientSessionId||null};
+    const inserted=this.db.prepare('INSERT INTO audit_events(id,actor_id,actor_name,actor_type,session_id,client_event_id,payload_hash,recorded_at,client_occurred_at,action,kind,operations,outcome,provenance,event_json,subject_account_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,actor.id,actor.name,actor.type,sessionId,clientEventId,payloadHash,timestamp,row.clientOccurredAt,row.action,eventKind(row),row.scope.operations,row.outcome,provenance,JSON.stringify(row),subjectAccount?.id||null);
     return {...row,sequence:Number(inserted.lastInsertRowid)};
   }
-  recordServer({actor=LOCAL_USER,sessionId=null,...event}) { return this.insertEvent({actor,sessionId,event,provenance:'server-observed'}); }
+  recordServer({actor=LOCAL_USER,sessionId=null,subjectAccountId=null,...event}) { return this.insertEvent({actor,sessionId,event,provenance:'server-observed',subjectAccountId}); }
   ingest(inputs,auth) {
     if (!Array.isArray(inputs)||inputs.length<1||inputs.length>50) throw new ApiError(400,'invalid_batch','Send 1–50 audit events per batch.');
     const events=inputs.map(normalizeClientEvent);
@@ -130,7 +142,7 @@ export class AuditStore {
   }
   list(userId,{cursor=null,limit=50,kind='all',operations='all'}={}) {
     if (!Number.isSafeInteger(limit)||limit<1||limit>100||!['all','access','changes'].includes(kind)||!['all','europe','latam'].includes(operations)||(cursor!==null&&(!Number.isSafeInteger(cursor)||cursor<1))) throw new ApiError(400,'invalid_query','Invalid audit history filters.');
-    const where=['actor_id=?'],args=[userId];
+    const where=[ownHistoryWhere],args=[userId,userId];
     if(cursor!==null){where.push('sequence<?');args.push(cursor);}
     if(kind!=='all'){where.push('kind=?');args.push(kind);}
     if(operations!=='all'){where.push("operations IN (?, 'global')");args.push(operations);}
@@ -138,5 +150,5 @@ export class AuditStore {
     const more=rows.length>limit,events=rows.slice(0,limit).map(row=>({...JSON.parse(row.event_json),sequence:row.sequence}));
     return {events,nextCursor:more?String(events.at(-1).sequence):null,storage:'sqlite'};
   }
-  status(userId) { return {storage:'sqlite',persistent:true,count:this.db.prepare('SELECT COUNT(*) count FROM audit_events WHERE actor_id=?').get(userId).count,integrity:'append-only-application-api; database-owner-can-alter',schemaVersion:1,automaticRetentionDeletion:false}; }
+  status(userId) { return {storage:'sqlite',persistent:true,count:this.db.prepare('SELECT COUNT(*) count FROM audit_events WHERE '+ownHistoryWhere).get(userId,userId).count,integrity:'append-only-application-api; database-owner-can-alter',schemaVersion:2,automaticRetentionDeletion:false}; }
 }

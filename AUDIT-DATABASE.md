@@ -34,9 +34,11 @@ Choose PostgreSQL when the audit service needs multiple application servers, sub
 | Change details | Allowed field paths, before/after values, outcome, scope, policy references and correlation ID |
 | Receipt metadata | Server sequence and receipt time, authenticated receiving account/session, plus separately labeled browser-reported occurrence time/session |
 
-Failed sign-ins use an anonymous actor and do not retain attempted usernames or passwords. The personal-history endpoint returns only the authenticated account's records. A supplied actor ID cannot select another person's history or impersonate an account during ingestion. Region labels on browser events describe the reported simulation context; they are not proof of production tenant authorization.
+Failed credential and rate-limit sign-ins use an anonymous actor with no authenticated session. When the submitted username exactly resolves to an existing account, the server records a separate `subjectAccount: {id, name}` reference so that account can see attempts against it in Access history. This identifies the targeted account, not the initiating person. The reason is generic; submitted passwords and unknown username values are never stored. Successful sign-ins retain the authenticated actor. The personal-history endpoint returns the authenticated account’s own activity plus server-observed denied sign-ins targeting that account. Client-supplied actor or account-subject fields cannot select another person’s history, create a trusted failed-sign-in association, or impersonate an account during ingestion. Anonymous failures with no resolved account remain outside personal history. Region labels on browser events describe the reported simulation context; they are not proof of production tenant authorization.
 
 Server-observed authentication is distinct from browser-reported business activity. A SQLite receipt proves the local server received a report from the authenticated account. It does not prove that a real ERP mutation occurred, and a browser can still fabricate its own simulated event contents.
+
+Schema migration 002 adds an indexed, nullable account-subject reference without changing historical audit rows. Old anonymous failures remain unassigned because no trustworthy target username was retained; the migration cannot reconstruct them. New associations survive service restart and use the same scope, kind and cursor filters as other personal records.
 
 ## Delivery and integrity
 
@@ -67,6 +69,7 @@ The backup command uses SQLite's backup API, restricts the resulting file to the
 ## Implementation map
 
 - `server/migrations/001-audit.sql`: account, session and audit tables, indexes and append-only triggers.
+- `server/migrations/002-audit-account-subject.sql`: optional known-account associations for denied sign-ins, without rewriting old evidence.
 - `server/audit-store.mjs`: authentication, schema initialization, validated ingestion and history queries.
 - `server/http-api.mjs`, `serve.mjs`: local authenticated API and protected static serving.
 - `dist/audit-client.js`: acknowledged delivery, retry outbox and server requests.
@@ -74,4 +77,4 @@ The backup command uses SQLite's backup API, restricts the resulting file to the
 - `dist/account-history.js`: personal history UI.
 - `scripts/audit-backup.mjs`: consistent backup command.
 
-Automated checks cover authentication, origin and host rejection, identity binding, persistent reopen, duplicate/conflicting ingestion, invalid-batch rollback, redaction, own-history filtering, pagination, static-file boundaries, transport retries, access observations, personal history, expiry/logoff behavior and backups. They do not establish production security or legal compliance.
+Automated checks cover authentication, origin and host rejection, identity binding, persistent reopen, duplicate/conflicting ingestion, invalid-batch rollback, redaction, own-history filtering, failed-sign-in association, anonymous initiators, association-spoofing rejection, legacy migration, pagination, static-file boundaries, transport retries, access observations, personal history, expiry/logoff behavior and backups. They do not establish production security or legal compliance.

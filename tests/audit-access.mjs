@@ -11,7 +11,8 @@ const hooks=`window.__accessTest={snapshot:()=>structuredClone(state),rows:()=>s
 let dom,w,d,passed=0;const failures=[];
 function setup({authenticated=true,bundle=false,url='https://prototype.invalid/preview.html?entry=command#overview'}={}){dom?.window.close();dom=new JSDOM(bundle?readFileSync(new URL('preview.html',root),'utf8'):html,{url,runScripts:'outside-only'});w=dom.window;d=w.document;w.structuredClone=structuredClone;w.scrollTo=()=>{};w.requestAnimationFrame=fn=>{fn(0);return 1};w.cancelAnimationFrame=()=>{};w.URL.createObjectURL=()=> 'blob:access';w.URL.revokeObjectURL=()=>{};if(authenticated)w.sessionStorage.setItem('zos-demo-session-v2','1');w.addEventListener('error',event=>failures.push(event.error?.stack||event.message));const js=bundle?[...d.querySelectorAll('script')].map(script=>script.textContent).join('\n'):base+'\n'+stub+'\n'+access;w.eval(js+'\n'+hooks)}
 const api=()=>w.__accessTest,rows=()=>api().rows();
-const observed=()=>rows().filter(row=>row.action.startsWith('access.')&&row.action!=='access.login'&&row.action!=='access.logoff');
+// This suite counts access-module observations; the walkthrough has its own audited lifecycle.
+const observed=()=>rows().filter(row=>['access.view','access.inspect','access.profile'].includes(row.action));
 const el=selector=>{const value=d.querySelector(selector);assert(value,'Missing '+selector);return value};
 async function settle(){await Promise.resolve();api().capture();await Promise.resolve()}
 async function nav(page){w.location.hash=page;w.dispatchEvent(new w.HashChangeEvent('hashchange'));await settle()}
