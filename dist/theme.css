@@ -1120,7 +1120,7 @@ html body .operations-compact{font-size:11px!important;letter-spacing:.4px;gap:7
 html body #operations-scope-compact{font-size:13px!important;width:205px;min-height:34px;padding:6px 9px;margin-top:0}
 html body .breadcrumb{font-size:12px!important}
 .sidebar{overflow:hidden}
-.sidebar nav{min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1;gap:3px}
+.sidebar nav{min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1;gap:3px;align-content:start}
 .sidebar-bottom{flex-shrink:0;margin-top:10px;padding-top:0}
 .sidebar .sandbox-card{display:none}
 .experience-switch p{display:none}
