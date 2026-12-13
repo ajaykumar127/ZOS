@@ -1395,6 +1395,27 @@ html body .login-story-visual .login-story-principles>span{display:flex;align-it
 
 .v3-commitment.obligation-held{border-color:var(--warning);background:var(--warning-bg)}.v3-commitment.obligation-held>small{color:var(--warning)}.v3-run-state.held{background:var(--warning-bg);color:var(--warning)}
 
+/* Personal activity drawer shares the application palette and readable type scale. */
+.login-identity-button{cursor:pointer;font:500 13px var(--font-family);min-height:34px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 10px;border-radius:6px;white-space:nowrap}
+.login-identity-button:hover,.login-identity-button:focus-visible{background:var(--accent-soft);border-color:var(--accent-ink)}
+.ob-welcome-header>.login-identity-button,.ob-wizard-top>.login-identity-button{order:3;margin-left:auto}.ob-welcome-header>.login-logout,.ob-wizard-top>.login-logout{order:4;margin-left:0!important}
+.login-retry-logout{margin-top:10px;width:100%;justify-content:center}
+.account-history-modal{max-width:1050px!important;width:min(1050px,calc(100vw - 36px))!important}
+.account-history-panel{font:14px/1.5 var(--font-family);color:var(--text)}
+.account-history-storage{padding:13px 15px;border:1px solid var(--line);background:var(--surface-soft);border-radius:7px;margin-bottom:15px}
+.account-history-storage>span{display:flex;gap:8px;align-items:center}.account-history-storage svg{width:17px;height:17px;color:var(--accent-ink)}
+.account-history-storage strong{font-size:13px;font-weight:600}.account-history-storage p{font-size:12px!important;line-height:1.5;color:var(--muted);margin:6px 0 0}.account-history-storage small{display:block;font-size:12px;color:var(--warning);margin-top:7px}.account-history-storage.attention{border-color:var(--warning);background:var(--warning-bg)}
+.account-history-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:16px 0}.account-kind-filter{display:flex;gap:3px;border:1px solid var(--line);padding:3px;border-radius:6px;background:var(--surface-soft);margin-right:auto}
+.account-kind-filter button{border:0;border-radius:4px;padding:8px 10px;min-height:34px;font:500 13px var(--font-family);color:var(--muted);background:transparent;cursor:pointer}.account-kind-filter button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px #0001}
+.account-history-toolbar label>span{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.account-history-toolbar select{min-height:36px;font-size:13px;max-width:210px}
+.account-history-results{min-height:150px}.account-event{border-bottom:1px solid var(--line);background:var(--surface)}.account-event:first-child{border-top:1px solid var(--line)}
+.account-event>summary{display:grid;grid-template-columns:25px minmax(0,1fr) auto 95px;align-items:center;gap:12px;padding:14px 7px;cursor:pointer;list-style:none}.account-event>summary::-webkit-details-marker{display:none}.account-event>summary:focus-visible{outline:2px solid var(--accent-ink);outline-offset:-2px}.account-event[open]>summary{background:var(--surface-soft)}
+.account-event-kind{color:var(--accent-ink)}.account-event-kind svg{width:18px;height:18px}.account-event-main>strong{display:block;font-size:14px;font-weight:600}.account-event-main>span{display:block;font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}.account-event-main>small{display:block;font-size:11px;color:var(--muted);margin-top:5px}.account-event-outcome{font-size:11px;padding:4px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent-ink);white-space:nowrap}.account-event-outcome.attention{color:var(--warning);background:var(--warning-bg)}.account-event-count{font-size:11px;color:var(--muted);text-align:right}
+.account-event-detail{padding:0 14px 17px 44px}.account-event-detail>p{font-size:13px!important;line-height:1.5;margin:8px 0 12px;color:var(--muted)}.account-event-detail dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding:12px 0;margin:0 0 12px}.account-event-detail dt{font-size:11px;color:var(--muted);margin-bottom:4px}.account-event-detail dd{font-size:12px;line-height:1.5;margin:0;overflow-wrap:anywhere}.account-event-detail code{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.account-change-scroll{overflow:auto}.account-change-table{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}.account-change-table th,.account-change-table td{text-align:left;padding:9px;border:1px solid var(--line);vertical-align:top}.account-change-table th{font-weight:500;background:var(--surface-soft);overflow-wrap:anywhere}.account-change-table td{width:34%}.account-history-empty{padding:34px 15px;color:var(--muted);text-align:center;font-size:14px!important}.account-history-error{padding:22px 15px;background:var(--warning-bg);border-radius:6px;color:var(--text)}.account-history-error p{font-size:13px!important;color:var(--muted);line-height:1.6;margin:8px 0 14px}
+.account-history-pagination{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:var(--muted);margin-top:15px}.account-history-pagination>div{display:flex;gap:7px}.account-history-panel button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+@media(max-width:700px){.account-history-modal{width:calc(100vw - 20px)!important}.account-history-toolbar{align-items:stretch}.account-kind-filter{width:100%;justify-content:space-between;margin-right:0}.account-history-toolbar label{flex:1}.account-history-toolbar select{max-width:none;width:100%}.account-event>summary{grid-template-columns:20px minmax(0,1fr) auto;gap:8px}.account-event-count{display:none}.account-event-detail{padding-left:28px}.account-event-detail dl{grid-template-columns:1fr}.account-event-outcome{max-width:105px;white-space:normal;text-align:center}.account-history-pagination{flex-wrap:wrap}.ob-welcome-header>.login-identity-button,.ob-wizard-top>.login-identity-button{font-size:12px;min-height:34px}}
+
 </style>
 </head>
 <body data-entry="landing" data-auth="signed-out">
@@ -2212,33 +2233,78 @@ if(new URLSearchParams(location.search).get('entry')==='command')onboardingMode=
 onboardingRender();
 
 'use strict';
-// Demonstration access only. This browser-side check is not production authentication.
+// The served app uses authenticated HTTP receipts. File previews remain browser-local.
+window.zosAuditClient=(()=>{
+ const enabled=window.ZOS_SERVER?.enabled===true,prefix='zos-audit-outbox-v1:';
+ const memory=new Map(),delivered=new Set();let active=null,inFlight=null,retryTimer=null,lastError='',volatileError='',connected=false;
+ const reserved=action=>/^auth\./.test(action)||['access.login','access.logoff','access.logout'].includes(action);
+ const emit=()=>document.dispatchEvent(new CustomEvent('zos:audit-delivery',{detail:{pending:pendingRows().length,error:lastError||volatileError,connected}}));
+ function pendingRows(){const rows=new Map(memory);try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key?.startsWith(prefix))continue;try{const row=JSON.parse(localStorage.getItem(key));if(row&&typeof row.userId==='string'&&row.event&&typeof row.event.id==='string')rows.set(row.event.id,row)}catch{}}}catch{volatileError='Pending audit receipts are held in this tab because browser storage is unavailable.'}return [...rows.values()].filter(row=>active&&row.userId===active.user.id&&!delivered.has(row.event.id)&&!reserved(row.event.action));}
+ function persist(row){memory.set(row.event.id,row);try{localStorage.setItem(prefix+row.event.id,JSON.stringify(row));volatileError=''}catch{volatileError='Audit delivery is pending in memory; keep this tab open until the database acknowledges it.'}}
+ function forget(id){delivered.add(id);memory.delete(id);try{localStorage.removeItem(prefix+id)}catch{volatileError='A delivered outbox item could not be removed; a later retry will be deduplicated.'}}
+ async function request(path,{method='GET',body,allowUnauthenticated=false}={}){
+  if(!enabled)throw new Error('Database storage is available only when the local server is running.');
+  if(typeof fetch!=='function')throw new Error('The browser HTTP client is unavailable.');
+  const controller=typeof AbortController==='function'?new AbortController():null;
+  const timeout=controller?setTimeout(()=>controller.abort(),8000):null;
+  try{const response=await fetch(path,{method,credentials:'same-origin',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:controller?.signal});let result;try{result=await response.json()}catch{throw new Error('The audit server returned an unreadable response.')}
+   if(!response.ok){if(response.status===401&&!allowUnauthenticated){active=null;document.dispatchEvent(new CustomEvent('zos:session-expired'))}const error=new Error(result.error?.message||'The audit server could not complete the request.');error.status=response.status;throw error}connected=true;return result;
+  }catch(error){connected=false;throw error}finally{if(timeout!==null)clearTimeout(timeout)}
+ }
+ function schedule(delay=100){if(!enabled||!active||retryTimer||!pendingRows().length)return;retryTimer=setTimeout(()=>{retryTimer=null;void flush()},delay)}
+ function capture(event){if(!enabled||!active||!event||event.actor?.id!==active.user.id||reserved(event.action))return false;const row={userId:active.user.id,event:JSON.parse(JSON.stringify(event))};persist(row);emit();schedule();return true}
+ async function flush(){if(!enabled||!active)return {pending:pendingRows().length,connected};if(inFlight)return inFlight;if(!pendingRows().length)return {pending:0,connected};
+  inFlight=Promise.resolve().then(async()=>{try{while(active){const available=pendingRows(),batch=[];if(!available.length)break;for(const row of available.slice(0,50)){const candidate=[...batch,row];const json=JSON.stringify({events:candidate.map(item=>item.event)}),bytes=typeof TextEncoder==='function'?new TextEncoder().encode(json).length:new Blob([json]).size;if(bytes>120*1024){if(!batch.length)throw new Error('An audit event exceeds the delivery limit; it remains queued for review.');break}batch.push(row);}const result=await request('/api/audit/events',{method:'POST',body:{events:batch.map(row=>row.event)}});const accepted=new Set((result.accepted||[]).map(row=>row.clientEventId));if(batch.some(row=>!accepted.has(row.event.id)))throw new Error('The server did not acknowledge every audit item; pending items were retained.');batch.forEach(row=>forget(row.event.id));lastError=''}return {pending:pendingRows().length,connected};}catch(error){lastError=error.message;return {pending:pendingRows().length,connected:false,error:lastError};}finally{inFlight=null;emit();if(active&&pendingRows().length)schedule(5000)}});return inFlight;
+ }
+ async function session(){if(!enabled)return {authenticated:false};try{const result=await request('/api/auth/session',{allowUnauthenticated:true});active=result.authenticated?result:null;lastError='';if(active)schedule();return result}catch(error){active=null;lastError=error.message;throw error}}
+ async function login(username,password){const result=await request('/api/auth/login',{method:'POST',body:{username,password},allowUnauthenticated:true});if(!result.authenticated||!result.user||!result.session)throw new Error('The server did not establish a session.');active=result;lastError='';schedule();return result}
+ async function logout(){await flush();try{const result=await request('/api/auth/logout',{method:'POST',body:{}});active=null;lastError='';return result}finally{active=null;if(retryTimer){clearTimeout(retryTimer);retryTimer=null}emit()}}
+ async function history({cursor,limit=25,kind='all',operations='all'}={}){const query=new URLSearchParams({limit:String(limit),kind,operations});if(cursor!==null&&cursor!==undefined&&cursor!=='')query.set('cursor',String(cursor));return request('/api/audit/events?'+query)}
+ async function status(){if(!enabled){const local=typeof auditStatus==='function'?auditStatus():{};return {...local,storage:'browser',connected:false,pending:0}}try{const result=await request('/api/audit/status');return {...result,storage:'sqlite',persistent:true,connected:true,pending:pendingRows().length,error:lastError||volatileError}}catch(error){return {storage:'sqlite',persistent:false,connected:false,pending:pendingRows().length,error:error.message,integrity:'Server connection unavailable'}}}
+ document.addEventListener('zos:audit-recorded',event=>capture(event.detail));
+ document.addEventListener('zos:auth-changed',event=>{if(!event.detail?.authenticated){if(!event.detail?.logoutPending)active=null;return}if(event.detail.user&&event.detail.session){active={authenticated:true,user:event.detail.user,session:event.detail.session};schedule()}});
+ window.addEventListener('online',()=>schedule());
+ window.addEventListener('storage',event=>{if(event.key?.startsWith(prefix))schedule()});
+ return Object.freeze({mode:()=>enabled?'sqlite':'browser',login,logout,session,history,status,flush,capture});
+})();
+document.dispatchEvent(new CustomEvent('zos:client-ready'));
+
+'use strict';
+// File preview uses demo access. Served mode validates an HttpOnly server session.
 const LOGIN_SESSION_KEY='zos-demo-session-v2';
 const LOGIN_SESSION_META_KEY='zos-demo-session-meta-v2';
+const LOGIN_SERVER_LOGOUT_PENDING_KEY='zos-server-logout-pending';
 const LOGIN_DEMO_IDENTITY=Object.freeze({id:'demo-ajay-kumar',name:'Ajay Kumar',type:'demo-user'});
 let loginError='',loginUsername='',loginRevoked=false,loginSessionMetadata=null;
+let loginServerChecked=false,loginServerIdentity=null,loginServerMetadata=null,loginServerBusy=false,loginServerSerial=0,loginServerTimer=null,loginServerLogoutPending=false;
 let loginRequestedCommand=new URLSearchParams(location.search).get('entry')==='command';
-function loginAuthenticated(){if(loginRevoked)return false;try{return sessionStorage.getItem(LOGIN_SESSION_KEY)==='1'}catch{return false}}
+function loginServerMode(){return window.ZOS_SERVER?.enabled===true}
+function loginServerReady(){return loginServerChecked}
+function loginServerSession(){return loginServerMetadata?{...loginServerMetadata}:null}
+function loginAuthenticated(){if(loginRevoked)return false;if(loginServerMode())return !!(loginServerChecked&&loginServerIdentity&&loginServerMetadata&&!loginServerLogoutPending&&Date.parse(loginServerMetadata.expiresAt)>Date.now());try{return sessionStorage.getItem(LOGIN_SESSION_KEY)==='1'}catch{return false}}
 function loginNewSession(){return {id:typeof crypto.randomUUID==='function'?crypto.randomUUID():'demo-session-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),userId:LOGIN_DEMO_IDENTITY.id,name:LOGIN_DEMO_IDENTITY.name,startedAt:new Date().toISOString()}}
 function loginEnsureSession(){
  if(!loginAuthenticated())return null;
+ if(loginServerMode())return {...loginServerMetadata};
  if(loginSessionMetadata)return loginSessionMetadata;
  try{let meta;try{meta=JSON.parse(sessionStorage.getItem(LOGIN_SESSION_META_KEY))}catch{}
   if(!meta||typeof meta.id!=='string'||!meta.id||meta.userId!==LOGIN_DEMO_IDENTITY.id||meta.name!==LOGIN_DEMO_IDENTITY.name||!Number.isFinite(Date.parse(meta.startedAt))){meta=loginNewSession();sessionStorage.setItem(LOGIN_SESSION_META_KEY,JSON.stringify(meta));if(JSON.parse(sessionStorage.getItem(LOGIN_SESSION_META_KEY))?.id!==meta.id)return null}
   loginSessionMetadata={id:meta.id,userId:LOGIN_DEMO_IDENTITY.id,name:LOGIN_DEMO_IDENTITY.name,startedAt:meta.startedAt};return loginSessionMetadata;
  }catch{return null}
 }
-function loginActor(){return loginAuthenticated()?{...LOGIN_DEMO_IDENTITY}:{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'}}
+function loginActor(){return loginAuthenticated()?{...(loginServerMode()?loginServerIdentity:LOGIN_DEMO_IDENTITY)}:{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'}}
 function loginAuditSessionId(){return loginEnsureSession()?.id||null}
 function loginAudit(action,outcome,enforcement,reason,actor,sessionId,changes=[]){if(typeof auditReady!=='undefined'&&auditReady&&typeof auditRecord==='function')auditRecord({action,target:'Demo access session',actor,sessionId,scope:{operations:'global',tenant:null,experience:null},outcome,enforcement,reason,changes})}
 function loginSubmit(username,password){
+ if(loginServerMode())return loginServerSubmit(username,password);
  loginUsername=typeof username==='string'?username:'';
- if(username!=='Ajay Kumar'||password!=='Admin01!'){loginError='The username or password is incorrect. Please try again.';loginAudit('access.login','blocked','Access denied','The submitted demo credentials did not match.',{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'},null);loginRender();document.getElementById('login-password')?.focus();return false}
+ if(username!=='ajaykumar'||password!=='Admin01!'){loginError='The username or password is incorrect. Please try again.';loginAudit('access.login','blocked','Access denied','The submitted demo credentials did not match.',{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'},null);loginRender();document.getElementById('login-password')?.focus();return false}
  const meta=loginNewSession();
  try{sessionStorage.setItem(LOGIN_SESSION_META_KEY,JSON.stringify(meta));sessionStorage.setItem(LOGIN_SESSION_KEY,'1');if(sessionStorage.getItem(LOGIN_SESSION_KEY)!=='1'||JSON.parse(sessionStorage.getItem(LOGIN_SESSION_META_KEY))?.id!==meta.id)throw new Error('Session unavailable')}catch{try{sessionStorage.removeItem(LOGIN_SESSION_KEY);sessionStorage.removeItem(LOGIN_SESSION_META_KEY)}catch{}loginError='Local session storage is unavailable. Enable session storage for this prototype, then try again.';loginRevoked=true;loginSessionMetadata=null;loginAudit('access.login','blocked','Access denied','A demo session could not be persisted.',{id:'anonymous',name:'Unauthenticated visitor',type:'anonymous'},null);loginRender();return false}
  loginSessionMetadata=meta;loginRevoked=false;loginError='';loginUsername='';for(const input of document.querySelectorAll('#login-form input'))input.value='';loginAudit('access.login','applied','Demo session established','The configured demo identity signed in.',loginActor(),meta.id,[{path:'session.active',before:false,after:true}]);const target=loginRequestedCommand?'command':'landing';loginRequestedCommand=false;onboardingShow(target);loginRender();return true;
 }
 function loginLogout(){
+ if(loginServerMode())return loginServerLogout();
  const wasAuthenticated=loginAuthenticated(),actor=loginActor(),sessionId=loginAuditSessionId();
  loginRevoked=true;loginRequestedCommand=false;loginError='';loginUsername='';loginSessionMetadata=null;let cleared=true;
  try{sessionStorage.removeItem(LOGIN_SESSION_KEY);if(sessionStorage.getItem(LOGIN_SESSION_KEY)==='1')throw new Error('Session remains')}catch{try{sessionStorage.setItem(LOGIN_SESSION_KEY,'0');if(sessionStorage.getItem(LOGIN_SESSION_KEY)==='1')throw new Error('Session remains')}catch{cleared=false;loginError='This tab is logged off, but its local session could not be cleared. Close the tab to end demo access.'}}
@@ -2246,12 +2312,59 @@ function loginLogout(){
  if(wasAuthenticated)loginAudit('access.logoff',cleared?'applied':'pending',cleared?'Demo session ended':'Tab access revoked; stored session cleanup pending',cleared?'The signed-in user logged off.':'The tab is closed to workspace access; browser storage cleanup could not be confirmed.',actor,sessionId,[{path:'session.active',before:true,after:false}]);
  closeModal();loginUnderlyingOnboardingShow('landing');loginRender();document.getElementById('login-username')?.focus();
 }
-function loginMarkup(){return `<main class="login-layout" aria-labelledby="login-title"><section class="login-story"><div class="login-brand">zvoove<sup>®</sup></div><div class="login-story-copy"><span class="eyebrow">AGENTIC OPERATING SYSTEM</span><h2>Intelligent work.<br>Human direction.</h2><p>One place to connect your systems,<br>govern your agents and shape what comes next.</p><figure class="login-story-visual"><div class="login-orbit" aria-hidden="true"><div class="login-orbit-ring ring-one"></div><div class="login-orbit-ring ring-two"></div><span class="login-orbit-core">z</span><span class="login-orbit-node node-a">${icon('branch')}</span><span class="login-orbit-node node-b">${icon('shield')}</span><span class="login-orbit-node node-c">${icon('agents')}</span></div><figcaption class="login-story-principles"><span>Connected systems</span><span>Governed agents</span><span>Shared intelligence</span></figcaption></figure></div><span class="login-story-footer">Built around people. Governed by design.</span></section><section class="login-form-side"><div class="login-form-wrap"><span class="login-demo-label"><span class="status-dot blue"></span> DEMO WORKSPACE</span><h1 id="login-title">Welcome to your<br>Agentic Operating System.</h1><p class="login-intro">Sign in to get started or manage your deployed agents.</p><form id="login-form" novalidate><label for="login-username">Username</label><input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your username" value="${esc(loginUsername)}" required><label for="login-password">Password</label><div class="login-password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" data-login-action="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></div><div id="login-error" role="alert">${loginError?`<p>${esc(loginError)}</p>`:''}</div><button id="login-submit" class="button primary" type="submit">Sign in ${icon('arrow')}</button></form><p class="login-credential-hint">Use your demo workspace credentials.</p><div class="login-boundary">${icon('info')}<p><strong>Demo access · local prototype</strong><span>This sign-in demonstrates the experience. Production identity and access controls are not connected.</span></p></div></div><div class="login-form-footer">ERP intelligence. Deliberately governed.</div></section></main>`}
+function loginAuthChanged(){document.dispatchEvent(new CustomEvent('zos:auth-changed',{detail:{authenticated:loginAuthenticated(),logoutPending:loginServerLogoutPending,user:loginAuthenticated()?loginActor():null,session:loginAuthenticated()?loginServerMode()?loginServerSession():loginEnsureSession():null}}))}
+function loginServerAccept(response){
+ const user=response?.user,session=response?.session;
+ if(!user||typeof user.id!=='string'||!user.id||typeof user.name!=='string'||!user.name||!session||typeof session.id!=='string'||!session.id||!Number.isFinite(Date.parse(session.startedAt))||!Number.isFinite(Date.parse(session.expiresAt))||Date.parse(session.expiresAt)<=Date.now())throw new Error('The local service returned an invalid session.');
+ loginServerIdentity={id:user.id,name:user.name,type:typeof user.type==='string'?user.type:'local-user'};
+ loginServerMetadata={id:session.id,userId:user.id,name:user.name,startedAt:session.startedAt,expiresAt:session.expiresAt};loginServerChecked=true;loginRevoked=false;
+ clearTimeout(loginServerTimer);loginServerTimer=setTimeout(()=>loginServerExpire(),Math.min(2147483647,Math.max(1,Date.parse(session.expiresAt)-Date.now()+10)));
+}
+function loginServerClear(){clearTimeout(loginServerTimer);loginServerIdentity=null;loginServerMetadata=null;loginSessionMetadata=null;loginServerChecked=true;loginRevoked=true}
+function loginServerExpire(){if(!loginServerMode())return;loginServerSerial++;loginServerBusy=false;loginServerLogoutPending=false;try{sessionStorage.removeItem(LOGIN_SERVER_LOGOUT_PENDING_KEY)}catch{}loginServerClear();loginError='Your local server session has ended. Sign in again to continue.';closeModal();loginRender();loginAuthChanged()}
+async function loginCheckServer(){
+ if(!loginServerMode())return false;
+ const request=++loginServerSerial;loginServerBusy=true;loginRender();
+ try{
+  if(!window.zosAuditClient?.session)throw new Error('The local audit service is unavailable. Start the server and refresh.');
+  try{loginServerLogoutPending=sessionStorage.getItem(LOGIN_SERVER_LOGOUT_PENDING_KEY)==='1'}catch{}
+  if(loginServerLogoutPending){await window.zosAuditClient.logout();loginServerLogoutPending=false;try{sessionStorage.removeItem(LOGIN_SERVER_LOGOUT_PENDING_KEY)}catch{}}
+  const result=await window.zosAuditClient.session();if(request!==loginServerSerial)return false;
+  loginServerChecked=true;loginError='';if(result?.authenticated)loginServerAccept(result);else loginServerClear();
+ }catch{if(request!==loginServerSerial)return false;loginServerClear();loginError=loginServerLogoutPending?'Server logoff is still unconfirmed. Retry logoff before signing in again.':'Cannot verify your local server session. Check the running server, then try again.'}
+ finally{if(request===loginServerSerial){loginServerBusy=false;loginRender();loginAuthChanged()}}
+ return loginAuthenticated();
+}
+async function loginServerSubmit(username,password){
+ if(loginServerBusy||loginServerLogoutPending)return false;
+ const request=++loginServerSerial;loginServerBusy=true;loginUsername=typeof username==='string'?username:'';loginError='';
+ for(const input of document.querySelectorAll('#login-password'))input.value='';loginRender();
+ try{
+  if(!window.zosAuditClient?.login)throw new Error('The local audit service is unavailable.');
+  const result=await window.zosAuditClient.login(username,password);if(request!==loginServerSerial)return false;
+  loginServerAccept(result);loginUsername='';loginError='';for(const input of document.querySelectorAll('#login-form input'))input.value='';
+  const target=loginRequestedCommand?'command':'landing';loginRequestedCommand=false;onboardingShow(target);loginAuthChanged();return true;
+ }catch(error){if(request!==loginServerSerial)return false;loginServerClear();loginError=error?.status===401?'The username or password is incorrect. Please try again.':'Sign-in could not be completed. Check your credentials and the local server, then try again.';return false}
+ finally{password='';if(request===loginServerSerial){loginServerBusy=false;loginRender();if(!loginAuthenticated())document.getElementById('login-password')?.focus()}}
+}
+async function loginServerLogout(){
+ if(!loginServerMode())return false;
+ const request=++loginServerSerial;loginServerBusy=true;loginServerLogoutPending=true;
+ try{sessionStorage.setItem(LOGIN_SERVER_LOGOUT_PENDING_KEY,'1')}catch{}
+ loginServerClear();loginRequestedCommand=false;loginError='';loginUsername='';closeModal();loginUnderlyingOnboardingShow('landing');loginRender();loginAuthChanged();
+ try{if(!window.zosAuditClient?.logout)throw new Error('Service unavailable');await window.zosAuditClient.logout();if(request!==loginServerSerial)return false;loginServerLogoutPending=false;try{sessionStorage.removeItem(LOGIN_SERVER_LOGOUT_PENDING_KEY)}catch{}return true}
+ catch{if(request===loginServerSerial)loginError='This tab is locked, but server logoff could not be confirmed. Retry logoff when the local server is available.';return false}
+ finally{if(request===loginServerSerial){loginServerBusy=false;loginRender();document.getElementById('login-username')?.focus()}}
+}
+function loginMarkup(){return `<main class="login-layout" aria-labelledby="login-title"><section class="login-story"><div class="login-brand">zvoove<sup>®</sup></div><div class="login-story-copy"><span class="eyebrow">AGENTIC OPERATING SYSTEM</span><h2>Intelligent work.<br>Human direction.</h2><p>One place to connect your systems,<br>govern your agents and shape what comes next.</p><figure class="login-story-visual"><div class="login-orbit" aria-hidden="true"><div class="login-orbit-ring ring-one"></div><div class="login-orbit-ring ring-two"></div><span class="login-orbit-core">z</span><span class="login-orbit-node node-a">${icon('branch')}</span><span class="login-orbit-node node-b">${icon('shield')}</span><span class="login-orbit-node node-c">${icon('agents')}</span></div><figcaption class="login-story-principles"><span>Connected systems</span><span>Governed agents</span><span>Shared intelligence</span></figcaption></figure></div><span class="login-story-footer">Built around people. Governed by design.</span></section><section class="login-form-side"><div class="login-form-wrap"><span class="login-demo-label"><span class="status-dot blue"></span>${loginServerMode()?' LOCAL AUDIT WORKSPACE':' DEMO WORKSPACE'}</span><h1 id="login-title">Welcome to your<br>Agentic Operating System.</h1><p class="login-intro">Sign in to get started or manage your deployed agents.</p><form id="login-form" novalidate><label for="login-username">Username</label><input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your username" value="${esc(loginUsername)}" required><label for="login-password">Password</label><div class="login-password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" data-login-action="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></div><div id="login-error" role="alert">${loginError?`<p>${esc(loginError)}</p>`:''}</div><button id="login-submit" class="button primary" type="submit" ${loginServerMode()&&(loginServerBusy||loginServerLogoutPending)?'disabled':''}>${loginServerMode()&&loginServerBusy?'Checking session…':'Sign in'} ${icon('arrow')}</button>${loginServerMode()&&loginServerLogoutPending?'<button type="button" class="button login-retry-logout" data-login-action="retry-server-logout">Retry server logoff</button>':''}</form><p class="login-credential-hint">${loginServerMode()?'Local account · server session':'Use your demo workspace credentials.'}</p><div class="login-boundary">${icon('info')}<p><strong>${loginServerMode()?'SQLite audit · local server':'Demo access · local prototype'}</strong><span>${loginServerMode()?'Sign-in is verified by the local service. The ERP and agent operations remain simulations.':'This sign-in demonstrates the experience. Production identity and access controls are not connected.'}</span></p></div></div><div class="login-form-footer">ERP intelligence. Deliberately governed.</div></section></main>`}
 function loginRender(){
  let root=document.getElementById('login-root');if(!root){root=document.createElement('div');root.id='login-root';document.body.append(root)}
  let signedIn=loginAuthenticated();if(signedIn&&!loginEnsureSession()){loginRevoked=true;loginError='Local session metadata is unavailable. Sign in again after enabling session storage.';signedIn=false}document.body.dataset.auth=signedIn?'signed-in':'signed-out';root.hidden=signedIn;root.inert=signedIn;
  if(!signedIn){root.innerHTML=loginMarkup();for(const el of document.querySelectorAll('.sidebar,.app-shell,#onboarding-root')){el.hidden=true;el.inert=true}return}
- const topbar=document.querySelector('.topbar-right');if(topbar&&!document.getElementById('login-identity')){const identity=document.createElement('span');identity.id='login-identity';identity.className='pill neutral';identity.textContent=LOGIN_DEMO_IDENTITY.name;identity.setAttribute('aria-label','Signed in as '+LOGIN_DEMO_IDENTITY.name);topbar.prepend(identity)}
+ const actor=loginActor();
+ for(const [selector,id] of [['.topbar-right','login-identity'],['.ob-welcome-header','login-identity-welcome'],['.ob-wizard-top','login-identity-wizard']]){const holder=document.querySelector(selector);if(!holder)continue;let identity=document.getElementById(id);if(identity&&identity.tagName!=='BUTTON'){identity.remove();identity=null}if(!identity){identity=document.createElement('button');identity.id=id;identity.type='button';identity.className='login-identity-button';identity.dataset.accountHistory='open';if(selector==='.topbar-right')holder.prepend(identity);else holder.append(identity)}identity.textContent=actor.name;identity.setAttribute('aria-label','View '+actor.name+' activity history')}
+ const profile=document.getElementById('about-button');if(profile){profile.querySelector('strong').textContent=actor.name;profile.querySelector('small').textContent='View my activity';profile.setAttribute('aria-label','View '+actor.name+' activity history')}
+
  // Restore accessibility after the signed-out gate; the entry controller owns the mode.
  const command=document.body.dataset.entry==='command';for(const el of document.querySelectorAll('.sidebar,.app-shell')){el.hidden=!command;el.inert=!command}const onboarding=document.getElementById('onboarding-root');if(onboarding){onboarding.hidden=command;onboarding.inert=command}
  for(const [selector,id] of [['.ob-welcome-header','welcome'],['.ob-wizard-top','wizard'],['.topbar-right','command']]){const holder=document.querySelector(selector);if(holder&&!holder.querySelector('[data-login-action="logout"]')){const button=document.createElement('button');button.id='login-logout-'+id;button.type='button';button.className='button small login-logout';button.dataset.loginAction='logout';button.textContent='Log off';holder.append(button)}}
@@ -2261,8 +2374,11 @@ onboardingRender=function(...args){const result=loginUnderlyingOnboardingRender(
 const loginUnderlyingOnboardingShow=onboardingShow;
 onboardingShow=function(mode){if(!loginAuthenticated()){loginRender();return false}return loginUnderlyingOnboardingShow(mode)};
 document.addEventListener('submit',event=>{if(event.target.id!=='login-form')return;event.preventDefault();const username=document.getElementById('login-username').value,password=document.getElementById('login-password').value;loginSubmit(username,password)});
-document.addEventListener('click',event=>{const action=event.target.closest('[data-login-action]')?.dataset.loginAction;if(action==='logout'){loginLogout();return}if(action==='toggle-password'){const input=document.getElementById('login-password');if(!input)return;const shown=input.type==='password';input.type=shown?'text':'password';const button=event.target.closest('button');button.textContent=shown?'Hide':'Show';button.setAttribute('aria-label',shown?'Hide password':'Show password');button.setAttribute('aria-pressed',String(shown));input.focus()}});
+document.addEventListener('click',event=>{const action=event.target.closest('[data-login-action]')?.dataset.loginAction;if(action==='logout'||action==='retry-server-logout'){loginLogout();return}if(action==='toggle-password'){const input=document.getElementById('login-password');if(!input)return;const shown=input.type==='password';input.type=shown?'text':'password';const button=event.target.closest('button');button.textContent=shown?'Hide':'Show';button.setAttribute('aria-label',shown?'Hide password':'Show password');button.setAttribute('aria-pressed',String(shown));input.focus()}});
+document.addEventListener('zos:client-ready',()=>{if(loginServerMode()&&!loginServerChecked)loginCheckServer()});
+document.addEventListener('zos:session-expired',()=>loginServerExpire());
 loginRender();
+if(loginServerMode())loginCheckServer();
 
 'use strict';
 // Separate local history. This is not a server audit log or tamper-evident storage.
@@ -2282,13 +2398,16 @@ function auditValidEntry(row){return row&&['id','timestamp','action','target','e
 try{const stored=localStorage.getItem(AUDIT_STORAGE_KEY);if(stored){const parsed=JSON.parse(stored);if(parsed.version!==1||!Array.isArray(parsed.entries)||!parsed.entries.every(auditValidEntry))throw new Error('Unsupported audit history');auditLedger=parsed;auditSequence=parsed.entries.reduce((max,row)=>Math.max(max,row.sequence),0)}}catch{auditStorageBlocked=true;auditStorageError='Existing audit history could not be read. It has not been overwritten; new records remain in memory.'}
 function auditPersist(){if(auditStorageBlocked)return false;try{const stored=localStorage.getItem(AUDIT_STORAGE_KEY);if(stored){const other=JSON.parse(stored);if(other.version!==1||!Array.isArray(other.entries)||!other.entries.every(auditValidEntry))throw new Error('Unreadable history');const known=new Set(auditLedger.entries.map(row=>row.id));for(const row of other.entries)if(!known.has(row.id)){auditLedger.entries.push(row);known.add(row.id)}}auditLedger.entries.sort((a,b)=>a.sequence-b.sequence||a.timestamp.localeCompare(b.timestamp)||a.id.localeCompare(b.id));localStorage.setItem(AUDIT_STORAGE_KEY,JSON.stringify(auditLedger));auditStorageError='';return true}catch{auditStorageError='Audit persistence failed. New records remain in memory; export them before closing this tab.';return false}}
 function auditStatus(){return {persistent:!auditStorageError&&!auditStorageBlocked,error:auditStorageError,count:auditLedger.entries.length,integrity:'browser-local-not-tamper-evident',storage:'localStorage',automaticRetentionDeletion:false}}
+function auditChangeParts(changes){const parts=[];let part=[],bytes=2;for(const change of changes){const size=encodeURIComponent(JSON.stringify(change)).replace(/%[0-9A-F]{2}/gi,'x').length+1;if(part.length&&(part.length>=200||bytes+size>48*1024)){parts.push(part);part=[];bytes=2}part.push(change);bytes+=size}if(part.length||!parts.length)parts.push(part);return parts}
 function auditRecord(input={}){
  const actor=input.actor||auditActor(),scope=auditScope(input.scope),outcome=['applied','blocked','pending','nochange'].includes(input.outcome)?input.outcome:'nochange';
  // Only declared fields enter the ledger. Credentials, prompts and arbitrary payloads do not.
  const changes=(Array.isArray(input.changes)?input.changes:[]).filter(c=>c&&typeof c.path==='string'&&!/(password|credential|secret|prompt|payload|embedding|tokenValue)/i.test(c.path)).map(c=>({path:auditText(c.path,200),before:auditSanitizeValue(c.before),after:auditSanitizeValue(c.after)}));
  const timestamp=new Date().toISOString();auditSequence=auditLedger.entries.reduce((max,row)=>Math.max(max,row.sequence),auditSequence)+1;
  const row={id:'AUD-'+(typeof crypto?.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)),sequence:auditSequence,timestamp,actor:{id:auditText(actor.id||'unattributed',80),name:auditText(actor.name||'Actor not recorded',100),type:auditText(actor.type||'unknown',40)},sessionId:input.sessionId===null?null:auditText(input.sessionId||auditSession()||'',100)||null,action:auditText(input.action||'state.update',100),title:auditText(input.title||input.action||'Control state changed',160),target:auditText(input.target||'workspace',160),scope,outcome,enforcement:auditText(input.enforcement||'Local simulation only; no production acknowledgment is implied.',420),reason:auditText(input.reason||'',600),changes,policyVersions:Object.fromEntries(Object.entries(input.policyVersions||auditPolicies()).filter(([key])=>['workspace','ruleset','runtime','assessmentRevision'].includes(key)).map(([key,value])=>[key,auditSanitizeValue(value)])),correlationId:auditText(input.correlationId||auditFrame?.id||'op-'+Date.now().toString(36)+'-'+(++auditContextSerial),100),simulation:true};
- auditLedger.entries.push(row);auditPersist();return auditClone(row);
+ // Large workspace changes retain every field in bounded, correlated receipts.
+ const parts=auditChangeParts(changes),rows=parts.map((part,index)=>({...row,id:index?row.id+'-part-'+(index+1):row.id,sequence:row.sequence+index,changes:part,...(parts.length>1?{changeSet:{id:row.id,index:index+1,count:parts.length,totalChanges:changes.length}}:{}),title:parts.length>1?auditText(row.title,120)+' (part '+(index+1)+' of '+parts.length+')':row.title}));auditSequence=rows.at(-1).sequence;
+ auditLedger.entries.push(...rows);auditPersist();for(const item of rows)document.dispatchEvent(new CustomEvent('zos:audit-recorded',{detail:auditClone(item)}));return auditClone(rows[0]);
 }
 function auditEntries(scope=operationsScopeId()){auditFlush();return auditClone(auditLedger.entries.filter(row=>scope==='all'||row.scope.operations===scope||row.scope.operations==='global').sort((a,b)=>b.sequence-a.sequence||b.timestamp.localeCompare(a.timestamp)))}
 function auditExportData(scope=operationsScopeId()){return {schema:'zos.audit.export/v1',exportedAt:new Date().toISOString(),scope,environment:'Local simulation; actor and clock are browser supplied',status:auditStatus(),entries:auditEntries(scope)}}
@@ -2360,6 +2479,7 @@ function auditFilteredEntries(){const scope=auditUiScope(),query=auditView.query
 function auditBadge(outcome){return `<span class="pill ${outcome==='applied'?'blue':outcome==='blocked'||outcome==='pending'?'orange':'neutral'}">${esc(AUDIT_OUTCOMES[outcome]||outcome)}</span>`}
 function auditDisplayValue(value){return value===undefined?'<span class="muted">Not present</span>':value===null?'<span class="muted">None</span>':`<code>${esc(typeof value==='object'?JSON.stringify(value,null,2):String(value))}</code>`}
 function auditTrailPage(){const scope=auditUiScope(),entries=auditFilteredEntries(),all=auditEntries(scope),status=auditStatus(),actors=[...new Map(all.map(e=>[e.actor.id,e.actor.name])).entries()],pageSize=25,pagesCount=Math.max(1,Math.ceil(entries.length/pageSize));auditView.page=Math.min(auditView.page,pagesCount);const visible=entries.slice((auditView.page-1)*pageSize,auditView.page*pageSize);return `${heading('Every change. Accounted for.','Who acted, what changed, and what the system actually enforced.',`<button class="button primary" data-audit-action="export">${icon('download')} Export this view</button>`,'DETAILED AUDIT TRAIL')}
+ ${window.zosAuditClient?.mode()==='sqlite'?`<div class="audit-storage-notice"><span>${icon('people')}<strong>Your database history</strong></span><p>Open your account history for SQLite receipts, including server-observed sign-ins and reported access and changes. The workspace ledger below is the browser-local copy.</p><button class="button small" data-account-history="open">View my SQLite history ${icon('arrow')}</button></div>`:''}
  <div class="audit-storage-notice ${status.persistent?'':'warning'}" role="status"><span>${icon(status.persistent?'file':'alert')}<strong>${status.persistent?'Local audit history retained':'Audit persistence needs attention'}</strong></span><p>${status.persistent?'Recorded separately from workspace state; resetting a workspace preserves its audit history.':esc(status.error||'Records may exist only in this tab. Export the history before closing it.')}</p><small>Browser-local simulation · not a tamper-evident production record</small></div>
  <div class="audit-summary"><div><span>Records in this view</span><strong>${entries.length}</strong></div><div><span>Applied</span><strong>${entries.filter(e=>e.outcome==='applied').length}</strong></div><div><span>Blocked</span><strong>${entries.filter(e=>e.outcome==='blocked').length}</strong></div><div><span>Pending acknowledgment</span><strong>${entries.filter(e=>e.outcome==='pending').length}</strong></div></div>
  <section class="panel audit-ledger">${panelHeader('Activity & enforcement',operationsLabel()+' + shared access events · times shown in Europe/London',`<span class="pill neutral">Actor attribution from this demo session</span>`)}<div class="audit-filters"><label class="audit-search"><span>Search actions, targets or changed fields</span><input id="audit-search" type="search" value="${esc(auditView.query)}" placeholder="Try budget, runtime, policy…"></label><label><span>Outcome</span><select id="audit-outcome"><option value="all">All outcomes</option>${Object.entries(AUDIT_OUTCOMES).map(([v,l])=>`<option value="${v}" ${auditView.outcome===v?'selected':''}>${l}</option>`).join('')}</select></label><label><span>Actor</span><select id="audit-actor"><option value="all">All recorded actors</option>${actors.map(([id,name])=>`<option value="${esc(id)}" ${auditView.actor===id?'selected':''}>${esc(name)}</option>`).join('')}</select></label><label><span>From date</span><input id="audit-from" type="date" value="${esc(auditView.from)}"></label><label><span>To date</span><input id="audit-to" type="date" value="${esc(auditView.to)}"></label><button class="button small" data-audit-action="clear">Clear filters</button></div>
@@ -2849,6 +2969,129 @@ pages['alfred-v3']=alfredV3Page;
 document.addEventListener('click',event=>{const button=event.target.closest('[data-v3-tab],[data-v3-area],[data-v3-case],[data-v3-option],[data-v3-node],[data-v3-arch],[data-v3-action]');if(!button)return;let focus='';if(['desk','architecture'].includes(button.dataset.v3Tab)){alfredV3View.tab=button.dataset.v3Tab;focus=`[data-v3-tab="${alfredV3View.tab}"]`}else if(['plan','rehearse','prove'].includes(button.dataset.v3Area)){alfredV3View.area=button.dataset.v3Area;focus=`[data-v3-area="${alfredV3View.area}"]`}else if(ALFRED_V3_CASES[button.dataset.v3Case]){alfredV3Reset(button.dataset.v3Case);focus=`[data-v3-case="${alfredV3View.caseId}"]`}else if(!['dispatched','uncertain','acknowledged'].includes(alfredV3View.phase)&&alfredV3Case().options.some(option=>option.id===button.dataset.v3Option)){alfredV3View.option=button.dataset.v3Option;alfredV3View.phase='draft';alfredV3Record('Selected strategy','Previous proposal and approval invalidated');focus=`[data-v3-option="${alfredV3View.option}"]`}else if(alfredV3Case().nodes.some(node=>node[0]===button.dataset.v3Node)){alfredV3View.node=button.dataset.v3Node;focus=`[data-v3-node="${alfredV3View.node}"]`}else if(ALFRED_V3_ARCHITECTURE.some(node=>node.id===button.dataset.v3Arch)){alfredV3View.arch=button.dataset.v3Arch;focus=`[data-v3-arch="${alfredV3View.arch}"]`}else if(button.dataset.v3Action){if(!alfredV3Act(button.dataset.v3Action))return;focus='.v3-action-console .primary'}else return;render();document.querySelector(focus)?.focus()});
 document.addEventListener('keydown',event=>{const tab=event.target.closest('[data-v3-tab]');if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?'desk':event.key==='End'?'architecture':tab.dataset.v3Tab==='desk'?'architecture':'desk';document.querySelector(`[data-v3-tab="${next}"]`)?.click()});
 navigate();
+
+'use strict';
+// Personal history uses authenticated server receipts when served, or explicitly local records in file previews.
+const accountHistoryView={kind:'all',operations:'all',cursor:null,previous:[],nextCursor:null,entries:[],status:null,loading:false,error:'',request:0,page:1};
+function accountHistoryServer(){return loginServerMode()}
+function accountHistoryDate(value){return typeof auditDate==='function'?auditDate(value):new Date(value).toLocaleString('en-GB',{timeZone:'Europe/London'})}
+function accountHistoryOwnRows(rows){const actor=loginActor();return (Array.isArray(rows)?rows:[]).filter(row=>row&&row.actor?.id===actor.id&&typeof row.id==='string'&&typeof row.timestamp==='string').map(row=>({...row,changes:Array.isArray(row.changes)?row.changes.filter(change=>change&&typeof change.path==='string'&&!/(password|credential|secret|prompt|payload|embedding|tokenValue)/i.test(change.path)):[]}))}
+function accountHistoryLocalPage(){let rows=accountHistoryOwnRows(auditEntries('all'));rows=rows.filter(row=>(accountHistoryView.kind==='all'||(accountHistoryView.kind==='access'?row.action?.startsWith('access.'):!row.action?.startsWith('access.')))&&(accountHistoryView.operations==='all'||row.scope?.operations===accountHistoryView.operations||row.scope?.operations==='global'));const offset=Number(accountHistoryView.cursor)||0;return {events:rows.slice(offset,offset+20),nextCursor:offset+20<rows.length?String(offset+20):null,storage:'browser'}}
+function accountHistoryValue(value){return `<code>${esc(value===null||value===undefined?'None':typeof value==='object'?JSON.stringify(value,null,2):typeof auditText==='function'?auditText(value,2000):String(value))}</code>`}
+function accountHistoryRow(row){const access=String(row.action||'').startsWith('access.'),outcome={applied:'Applied',blocked:'Blocked',pending:'Pending',nochange:'Viewed / no change'}[row.outcome]||String(row.outcome||'Recorded');const received=row.receivedAt||row.timestamp;const provenance=accountHistoryServer()?(row.provenance==='server-observed'||row.provenance==='server-auth'||row.source==='server-auth'||row.provenance==='server'?'Server-observed access':'Browser-reported activity'):'Browser-local record';return `<details class="account-event" data-account-event="${esc(row.id)}"><summary><span class="account-event-kind">${access?icon('file'):icon('sliders')}</span><span class="account-event-main"><strong>${esc(row.title||row.action||'Activity recorded')}</strong><span>${esc(row.target||'Workspace')}</span><small>${esc(accountHistoryDate(received))} · ${esc(row.scope?.operations||'global')}${row.scope?.tenant?' / '+esc(row.scope.tenant):''}</small></span><span class="account-event-outcome ${['blocked','pending'].includes(row.outcome)?'attention':''}">${esc(outcome)}</span><span class="account-event-count">${row.changes.length?row.changes.length+' field'+(row.changes.length===1?'':'s'):'No state change'}</span></summary><div class="account-event-detail"><p>${esc(row.enforcement||'Activity observed without a recorded business change.')}</p>${row.reason?`<p class="account-event-reason">${esc(row.reason)}</p>`:''}<dl><div><dt>Actor</dt><dd>${esc(row.actor.name)} · ${esc(row.actor.id)}</dd></div><div><dt>Evidence source</dt><dd>${esc(provenance)}</dd></div><div><dt>Action</dt><dd><code>${esc(row.action||'')}</code></dd></div><div><dt>${accountHistoryServer()?'Server session':'Session'}</dt><dd><code>${esc(row.sessionId||'Not recorded')}</code></dd></div>${row.clientSessionId?`<div><dt>Browser session reference</dt><dd><code>${esc(row.clientSessionId)}</code> · browser-supplied</dd></div>`:''}${row.clientOccurredAt?`<div><dt>Browser occurrence</dt><dd>${esc(accountHistoryDate(row.clientOccurredAt))} · browser-supplied time</dd></div>`:''}<div><dt>Correlation</dt><dd><code>${esc(row.correlationId||'Not recorded')}</code></dd></div>${row.changeSet?`<div><dt>Change set</dt><dd>Part ${esc(row.changeSet.index)} of ${esc(row.changeSet.count)} · ${esc(row.changeSet.totalChanges)} fields in total<br><code>${esc(row.changeSet.id)}</code></dd></div>`:''}<div><dt>Record</dt><dd><code>${esc(row.id)}</code></dd></div></dl>${row.changes.length?`<div class="account-change-scroll"><table class="account-change-table"><thead><tr><th>Changed field</th><th>Before</th><th>After</th></tr></thead><tbody>${row.changes.map(change=>`<tr><th scope="row">${esc(change.path)}</th><td>${accountHistoryValue(change.before)}</td><td>${accountHistoryValue(change.after)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="account-event-nochange">This event records access or a decision. It does not assert that application state changed.</p>'}</div></details>`}
+function accountHistoryContent(){const view=accountHistoryView,status=view.status,server=accountHistoryServer(),pending=Number(status?.pending)||0;const storageLabel=server?status?.persistent&&status?.connected!==false?'SQLite · received by local server':'SQLite connection not confirmed':'Browser-local history';return `${modalHeader(esc(loginActor().name)+' · activity history','Your access, decisions and recorded changes · Europe/London')}<div id="account-history-panel" class="account-history-panel"><div class="account-history-storage ${view.error||status?.error?'attention':''}" role="status"><span>${icon('file')}<strong>${storageLabel}</strong></span><p>${server?'Authenticated account history. Business changes remain browser-reported simulations; database receipt does not prove an ERP action.':'This file preview retains records in this browser. Run the local server to save new activity in SQLite.'}</p>${pending?`<small>${pending} event${pending===1?'':'s'} awaiting server receipt.</small>`:''}${status?.error?`<small>${esc(status.error)}</small>`:''}</div><div class="account-history-toolbar"><div class="account-kind-filter" role="group" aria-label="Personal activity type">${[['all','All activity'],['access','Access'],['changes','Changes & decisions']].map(([kind,label])=>`<button type="button" data-account-kind="${kind}" aria-pressed="${view.kind===kind}">${label}</button>`).join('')}</div><label><span>Operating scope</span><select id="account-history-operations"><option value="all" ${view.operations==='all'?'selected':''}>All my scopes</option><option value="europe" ${view.operations==='europe'?'selected':''}>European operations</option><option value="latam" ${view.operations==='latam'?'selected':''}>Latin American operations</option></select></label><button type="button" class="button small" data-account-action="refresh" ${view.loading?'disabled':''}>${icon('refresh')} Refresh</button></div><div class="account-history-results" aria-live="polite" aria-busy="${view.loading}">${view.loading?'<p class="account-history-empty">Loading your activity…</p>':view.error?`<div class="account-history-error" role="alert"><strong>History could not be loaded.</strong><p>${esc(view.error)}</p><button type="button" class="button small" data-account-action="refresh">Try again</button></div>`:view.entries.length?view.entries.map(accountHistoryRow).join(''):'<p class="account-history-empty">No personal activity matches this view yet. New access and changes will appear here.</p>'}</div><div class="account-history-pagination"><span>${view.loading?'Loading…':view.entries.length+' record'+(view.entries.length===1?'':'s')+' on this page'} · Page ${view.page}</span><div><button type="button" class="button small" data-account-action="previous" ${!view.previous.length||view.loading?'disabled':''}>← Newer</button><button type="button" class="button small" data-account-action="next" ${!view.nextCursor||view.loading?'disabled':''}>Older →</button></div></div></div><div class="modal-actions"><button class="button" type="button" data-action="close">Close history</button></div>`}
+function accountHistoryRender(){const panel=document.getElementById('account-history-panel');if(!panel)return;const modal=panel.closest('.modal');if(!modal)return;const focused=document.activeElement,id=focused?.id,kind=focused?.dataset.accountKind,action=focused?.dataset.accountAction;modal.innerHTML=accountHistoryContent();modal.classList.add('account-history-modal');if(id)document.getElementById(id)?.focus();else if(kind)modal.querySelector(`[data-account-kind="${kind}"]`)?.focus();else if(action)modal.querySelector(`[data-account-action="${action}"]`)?.focus()}
+async function accountHistoryLoad(){const view=accountHistoryView,request=++view.request,actor=loginActor().id;view.loading=true;view.error='';accountHistoryRender();try{let page,status;if(accountHistoryServer()){if(!window.zosAuditClient?.history)throw new Error('Local audit service unavailable.');try{await window.zosAuditClient.flush()}catch{}[page,status]=await Promise.all([window.zosAuditClient.history({cursor:view.cursor,limit:20,kind:view.kind,operations:view.operations}),window.zosAuditClient.status()])}else{page=accountHistoryLocalPage();status={...auditStatus(),storage:'browser',connected:false,pending:0}}if(request!==view.request||!loginAuthenticated()||loginActor().id!==actor)return;view.entries=accountHistoryOwnRows(page.events);view.nextCursor=page.nextCursor??null;view.status=status;view.error=''}catch(error){if(request!==view.request)return;view.entries=[];view.nextCursor=null;view.status=null;view.error=accountHistoryServer()?'Check that the local server is running and your session is still active. Unsaved browser events are not presented as database records.':'The browser history could not be read.'}finally{if(request===view.request){view.loading=false;accountHistoryRender()}}}
+function accountHistoryOpen(){if(!loginAuthenticated())return false;Object.assign(accountHistoryView,{kind:'all',operations:'all',cursor:null,previous:[],nextCursor:null,entries:[],status:null,error:'',loading:true,page:1});openModal(accountHistoryContent());document.getElementById('account-history-panel')?.closest('.modal')?.classList.add('account-history-modal');accountHistoryLoad();return true}
+document.addEventListener('click',event=>{if(event.target.closest('[data-account-history="open"]')){accountHistoryOpen();return}const button=event.target.closest('[data-account-kind],[data-account-action]');if(!button||button.disabled)return;const view=accountHistoryView;if(['all','access','changes'].includes(button.dataset.accountKind)){view.kind=button.dataset.accountKind;view.cursor=null;view.previous=[];view.page=1}else if(button.dataset.accountAction==='next'&&view.nextCursor){view.previous.push(view.cursor);view.cursor=view.nextCursor;view.page++}else if(button.dataset.accountAction==='previous'&&view.previous.length){view.cursor=view.previous.pop();view.page--}else if(button.dataset.accountAction!=='refresh')return;accountHistoryLoad()});
+document.addEventListener('change',event=>{if(event.target.id!=='account-history-operations'||!['all','europe','latam'].includes(event.target.value))return;Object.assign(accountHistoryView,{operations:event.target.value,cursor:null,previous:[],page:1});accountHistoryLoad()});
+document.addEventListener('zos:auth-changed',event=>{if(event.detail?.authenticated)return;accountHistoryView.request++;Object.assign(accountHistoryView,{entries:[],status:null,error:'',loading:false,cursor:null,previous:[],nextCursor:null,page:1});if(document.getElementById('account-history-panel'))closeModal()});
+const accountProfileButton=document.getElementById('about-button');if(accountProfileButton){accountProfileButton.removeEventListener('click',showGuide);accountProfileButton.addEventListener('click',()=>accountHistoryOpen())}
+
+'use strict';
+// Explicit UI access observations. These do not assert an ERP action or a state mutation.
+let auditAccessLastView='';
+function auditAccessIdentity(){
+ if(typeof auditReady==='undefined'||!auditReady||typeof loginAuthenticated!=='function'||!loginAuthenticated()||document.body.dataset.auth!=='signed-in')return null;
+ const actor=loginActor(),sessionId=loginAuditSessionId();
+ if(!actor||['anonymous','unattributed'].includes(actor.id)||!sessionId)return null;
+ return {actor,sessionId};
+}
+function auditAccessId(value){return typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,100}$/.test(value)?value:null}
+function auditAccessRecord(action,target,title,scope,reason){
+ const identity=auditAccessIdentity();if(!identity)return false;
+ auditRecord({...identity,action,target,title,scope,outcome:'nochange',changes:[],enforcement:'UI observation only; no operational change or ERP execution is asserted.',reason:reason||'The signed-in operator opened this application surface. Only its declared identifier is recorded.'});
+ return true;
+}
+function auditAccessView(){
+ const entry=document.body.dataset.entry;
+ if(entry==='landing')return {key:'welcome',target:'welcome',title:'Viewed welcome screen',scope:{operations:'global',tenant:null,experience:null}};
+ if(entry==='onboarding'){
+  const draft=typeof onboardingStore==='object'?onboardingStore.drafts?.[onboardingStore.active]:null;
+  if(!draft||!Number.isInteger(draft.step)||draft.step<0||draft.step>6)return null;
+  const label=typeof ONBOARDING_STEPS!=='undefined'?ONBOARDING_STEPS[draft.step]?.[0]:'Setup stage';
+  return {key:'setup:'+draft.scope+':'+draft.tenant+':'+draft.step+':'+(draft.launchId?'created':'draft'),target:'onboarding:stage-'+(draft.step+1),title:'Viewed onboarding · '+label,scope:{operations:draft.scope,tenant:draft.tenant,experience:draft.mode}};
+ }
+ if(entry!=='command'||typeof currentPage!=='string'||typeof pages!=='object'||!Object.hasOwn(pages,currentPage))return null;
+ const page=auditAccessId(currentPage);if(!page)return null;
+ const parts=[page],labels=[];
+ const add=(value,allowed)=>{if(allowed.includes(value)){parts.push(value);labels.push(value.replaceAll('-',' '))}};
+ if(page==='models'&&typeof modelTab==='string')add(modelTab,['registry','routing','capacity']);
+ if(page==='memory')add(state.v2?.memory?.tab,['graph','queue','storage']);
+ if(page==='trust'&&typeof trustView==='object')add(trustView.tab,['architecture','coverage','rehearsal']);
+ if(page==='alfred'&&typeof alfredBlueprintView==='object'){
+  add(alfredBlueprintView.tab,['scope','architecture','gateway','value']);
+  if(alfredBlueprintView.tab==='architecture')add(alfredBlueprintView.architecture,['current','target']);
+ }
+ if(page==='alfred-v3'&&typeof alfredV3View==='object'){
+  add(alfredV3View.tab,['desk','architecture']);
+  if(alfredV3View.tab==='desk'){add(alfredV3View.caseId,['coverage','time','starter']);add(alfredV3View.area,['plan','rehearse','prove'])}
+ }
+ const scope={operations:operationsScopeId(),tenant:page==='memory'?(state.v2?.memory?.tenant||null):null,experience:state.experience};
+ const label=(typeof NAV!=='undefined'?NAV.find(item=>item[0]===page)?.[1]:null)||page;
+ return {key:JSON.stringify([scope,...parts]),target:parts.join(':'),title:'Viewed '+label+(labels.length?' · '+labels.join(' / '):''),scope};
+}
+function auditAccessCapture(){
+ const identity=auditAccessIdentity();if(!identity){auditAccessLastView='';return false}
+ const view=auditAccessView();if(!view)return false;
+ const key=identity.actor.id+':'+identity.sessionId+':'+view.key;
+ if(key===auditAccessLastView)return false;
+ auditAccessLastView=key;
+ return auditAccessRecord('access.view',view.target,view.title,view.scope);
+}
+function auditAccessInspect(kind,id,tenant=null){const safe=auditAccessId(id);if(!safe)return false;return auditAccessRecord('access.inspect',kind+':'+safe,'Opened '+kind+' inspector',{operations:operationsScopeId(),tenant,experience:state.experience})}
+const auditAccessOriginalRender=render;
+render=function(...args){const result=auditAccessOriginalRender(...args);auditAccessCapture();return result};
+const auditAccessOriginalLoginRender=loginRender;
+loginRender=function(...args){const result=auditAccessOriginalLoginRender(...args);auditAccessCapture();return result};
+const auditAccessOriginalOnboardingRender=onboardingRender;
+onboardingRender=function(...args){const result=auditAccessOriginalOnboardingRender(...args);auditAccessCapture();return result};
+if(typeof accountHistoryOpen==='function'){
+ const original=accountHistoryOpen;
+ accountHistoryOpen=function(...args){if(auditAccessIdentity())auditAccessRecord('access.profile','profile:self','Opened personal audit history',{operations:'global',tenant:null,experience:null},'The operator opened their own access and change history.');return original(...args)};
+}
+if(typeof agentPassport==='function'){
+ const original=agentPassport;
+ agentPassport=function(id,...args){const valid=state.agents.some(item=>item.id===id),result=original(id,...args);if(valid)auditAccessInspect('agent',id);return result};
+}
+if(typeof deployedAgentInspect==='function'){
+ const original=deployedAgentInspect;
+ deployedAgentInspect=function(id,...args){const result=original(id,...args);if(result===true)auditAccessInspect('product',id);return result};
+}
+if(typeof runtimeInspector==='function'){
+ const original=runtimeInspector;
+ runtimeInspector=function(id,...args){const site=state.v2?.sites?.find(item=>item.id===id),result=original(id,...args);if(site)auditAccessInspect('runtime',id,site.tenant);return result};
+}
+if(typeof modelPassport==='function'){
+ const original=modelPassport;
+ modelPassport=function(id,...args){const valid=typeof findModel==='function'&&!!findModel(id),result=original(id,...args);if(valid)auditAccessInspect('model',id);return result};
+}
+if(typeof memoryNodeInspector==='function'){
+ const original=memoryNodeInspector;
+ memoryNodeInspector=function(id,...args){const valid=typeof memoryNodes==='function'&&memoryNodes().some(item=>item.id===id),result=original(id,...args);if(valid)auditAccessInspect('memory-node',id,state.v2?.memory?.tenant||null);return result};
+}
+if(typeof memoryPatternInspector==='function'){
+ const original=memoryPatternInspector;
+ memoryPatternInspector=function(id,...args){const valid=typeof memoryPattern==='function'&&!!memoryPattern(id),result=original(id,...args);if(valid)auditAccessInspect('memory-pattern',id,state.v2?.memory?.tenant||null);return result};
+}
+if(typeof architectureSelect==='function'){
+ const original=architectureSelect;
+ architectureSelect=function(id,...args){const result=original(id,...args);if(architectureView.selected===id)auditAccessInspect('architecture',id);return result};
+}
+if(typeof alfredV3Act==='function'){
+ const original=alfredV3Act;
+ alfredV3Act=function(action,...args){const before=alfredV3View.phase,result=original(action,...args);if(result===true&&['reset','stale','rehearse','approve','execute','ack','lost-ack','reconcile','outcome'].includes(action))auditAccessRecord('activity.rehearsal','alfred-v3:'+alfredV3View.caseId+':'+action,'Alfred V3 rehearsal · '+action,{operations:operationsScopeId(),tenant:null,experience:state.experience},'Synthetic session transition '+before+' → '+alfredV3View.phase+'. This records an interface interaction, not an ERP command, business approval or production receipt.');return result};
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest?.('[data-v3-node],[data-v3-arch],[data-alfred-node],[data-trust-stage]');if(!button||button.disabled)return;
+ if(button.dataset.v3Node&&typeof alfredV3View==='object'&&alfredV3View.node===button.dataset.v3Node)auditAccessInspect('v3-commitment',button.dataset.v3Node);
+ else if(button.dataset.v3Arch&&typeof alfredV3View==='object'&&alfredV3View.arch===button.dataset.v3Arch)auditAccessInspect('v3-architecture',button.dataset.v3Arch);
+ else if(button.dataset.alfredNode&&typeof alfredBlueprintView==='object'&&alfredBlueprintView.node===button.dataset.alfredNode)auditAccessInspect('alfred-component',button.dataset.alfredNode);
+ else if(button.dataset.trustStage&&typeof trustView==='object'&&trustView.selected===button.dataset.trustStage)auditAccessInspect('trust-stage',button.dataset.trustStage);
+});
+document.addEventListener('zos:auth-changed',auditAccessCapture);
+document.addEventListener('zos:session-expired',()=>{auditAccessLastView=''});
+auditAccessCapture();
 
 </script>
 </body>

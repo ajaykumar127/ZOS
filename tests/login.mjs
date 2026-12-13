@@ -50,7 +50,7 @@ const click=selector=>select(selector).click();
 const text=selector=>select(selector).textContent;
 const snapshot=()=>w.__loginTest.snapshot();
 function field(name,value){const input=select(name);input.value=value;input.dispatchEvent(new w.Event('input',{bubbles:true}))}
-function submit(username='Ajay Kumar',password='Admin01!') {
+function submit(username='ajaykumar',password='Admin01!') {
   field('#login-username',username);field('#login-password',password);
   select('#login-form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
 }
@@ -72,7 +72,7 @@ check('Fresh visits show login before onboarding and hide every protected surfac
 });
 
 check('Invalid or differently cased credentials remain signed out with feedback',()=>{
-  for(const [username,password] of [['',''],['Admin','Admin'],['ajay kumar','Admin01!'],['Ajay Kumar','admin01!'],['Ajay Kumar','Wrong-password-value'],[' Ajay Kumar','Admin01!'],['Ajay Kumar','Admin01! ']]) {
+  for(const [username,password] of [['',''],['Admin','Admin'],['Ajay Kumar','Admin01!'],['AjayKumar','Admin01!'],['ajaykumar','admin01!'],['ajaykumar','Wrong-password-value'],[' ajaykumar','Admin01!'],['ajaykumar','Admin01! ']]) {
     setup();submit(username,password);signedOut();
     assert(text('#login-error').trim().length>0);assert.equal(sessionRef.getItem(key),null);
     assert.equal(select('#login-username').value,username);assert.equal(select('#login-password').value,'');
@@ -92,10 +92,10 @@ check('Exact demo credentials open the welcome screen without persisting credent
 });
 
 check('Password visibility changes only the input display and preserves typed values',()=>{
-  setup();field('#login-username','Ajay Kumar');field('#login-password','Test-secret-123');
+  setup();field('#login-username','ajaykumar');field('#login-password','Test-secret-123');
   click('[data-login-action="toggle-password"]');assert.equal(select('#login-password').type,'text');
   assert.equal(select('[data-login-action="toggle-password"]').getAttribute('aria-pressed'),'true');
-  assert.equal(select('#login-password').value,'Test-secret-123');assert.equal(select('#login-username').value,'Ajay Kumar');
+  assert.equal(select('#login-password').value,'Test-secret-123');assert.equal(select('#login-username').value,'ajaykumar');
   click('[data-login-action="toggle-password"]');assert.equal(select('#login-password').type,'password');
   assert.equal(select('[data-login-action="toggle-password"]').getAttribute('aria-pressed'),'false');
   assert(!storedValues().includes('Test-secret-123'));signedOut();
@@ -174,7 +174,7 @@ check('Standalone preview includes a working login gate and both authenticated p
 
 check('The command panel identifies the signed-in actor and exposes Log off',()=>{
   setup();submit();action('command');
-  assert.equal(select('#login-identity').textContent,'Ajay Kumar');
+  assert.equal(select('#login-identity').textContent,'Ajay Kumar');assert.equal(select('#login-identity').tagName,'BUTTON');assert.equal(select('#login-identity').dataset.accountHistory,'open');
   assert.equal(select('#login-logout-command').textContent,'Log off');
   assert.equal(w.__loginTest.actor().name,'Ajay Kumar');assert.equal(w.__loginTest.actor().type,'demo-user');
   const sessionId=w.__loginTest.sessionId();assert(sessionId);w.__loginTest.renderOS();assert.equal(w.__loginTest.sessionId(),sessionId);

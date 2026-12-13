@@ -1,16 +1,16 @@
 # Audit trail
 
-The prototype records new access attempts and control changes with the initiating operator, session, scope, selected before-and-after values, and the outcome the simulation actually reached. Open **Audit trail** in either V1 or V2 to inspect records, filter by actor, outcome, date or text, and export the current filtered view.
+The application records declared page/inspector access, access attempts and control changes with the initiating operator, session, scope, selected before-and-after values, and the outcome the simulation actually reached. Open **Audit trail** in either V1 or V2 to inspect records, filter by actor, outcome, date or text, and export the current filtered view.
 
-This is a browser-local implementation for reviewing the product and its event contract. It is not a production security audit service. `Ajay Kumar` identifies the operator associated with the demo session; it does not identify a real ERP process, a verified enterprise identity, or an executing agent workload.
+The original browser-local ledger remains available in file previews. Running the local server adds authenticated SQLite receipts and a personal history view reached by clicking **Ajay Kumar**. See [AUDIT-DATABASE.md](AUDIT-DATABASE.md) for database setup, delivery, backups and the distinction between server-observed sign-in and browser-reported changes. The sections below describe the browser event contract and local ledger. It is not a production security audit service. `Ajay Kumar` identifies the operator associated with the demo session; it does not identify a real ERP process, a verified enterprise identity, or an executing agent workload.
 
 ## What is recorded
 
-The engine observes actual state transitions and semantic events from the application. It starts its baseline after existing state has loaded. Opening a page, switching operations regions, viewing an inspector, changing a tab, or rendering an architecture view does not invent a change. Existing sample activity is kept separate and is never retrospectively attributed to the current operator.
+The engine observes actual state transitions and semantic events from the application. It starts its baseline after existing state has loaded. Opening a page, switching operations regions, viewing an inspector or changing a declared subview records an access observation with no operational delta. Repeated redraws of the same visible surface are deduplicated. Explicit V3 rehearsals are recorded as interface activity, never as real ERP execution. Existing sample activity is kept separate and is never retrospectively attributed to the current operator.
 
 | Area | Recorded changes and decisions |
 | --- | --- |
-| Access | Successful sign-in, unsuccessful sign-in, and logoff. Failed sign-ins use an anonymous actor; typed usernames and passwords are not retained. Logoff retains the actor and session captured before the session is cleared. |
+| Access | Known page/subview and onboarding-stage visits, inspectors, personal-history views, successful sign-in, unsuccessful sign-in, and logoff. Failed sign-ins use an anonymous actor; typed usernames and passwords are not retained. Logoff retains the actor and session captured before the session is cleared. |
 | Governance | Redaction and loop-control switches, lifecycle legal-control decisions, assessment fields and revisions, evidence assertions, reviewer references, and withdrawals. |
 | Tokenomics and efficiency | Applied workspace budget, routing and reservations; baseline, review-time, rework-time and capacity assumptions. A slider that has not yet been saved is not presented as an applied budget. |
 | Agent and release lifecycle | Agent status, approval removal after a decision, deployment configuration, stage transitions, evaluation state and rollback. |

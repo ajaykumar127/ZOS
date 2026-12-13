@@ -164,7 +164,7 @@ await check('Login failures remain anonymous and never retain typed usernames or
  setup({authenticated:false,reviewed:false});w.__auditTest.login('Untrusted-login-name-DO-NOT-LOG','Wrong-secret-DO-NOT-LOG');await settle();
  const failure=entries().find(e=>e.action==='access.login');assert(failure);assert(!/Ajay Kumar/.test(serialize(failure.actor)));assert(/failed|blocked|denied/i.test(failure.outcome));
  assert(!serialize(entries()).includes('Untrusted-login-name-DO-NOT-LOG'));assert(!serialize(entries()).includes('Wrong-secret-DO-NOT-LOG'));
- w.__auditTest.login('Ajay Kumar','Admin01!');await settle();const login=entries().find(e=>e.action==='access.login'&&!/failed|blocked|denied/i.test(e.outcome));assert(login);actorIsAjay(login);
+ w.__auditTest.login('ajaykumar','Admin01!');await settle();const login=entries().find(e=>e.action==='access.login'&&!/failed|blocked|denied/i.test(e.outcome));assert(login);actorIsAjay(login);
  assert(!serialize(entries()).includes('Admin01!'));
  w.__auditTest.logout();await settle();const logout=entries().find(e=>e.action==='access.logoff');assert(logout);actorIsAjay(logout);assert.equal(logout.sessionId,login.sessionId);assert.equal(d.body.dataset.auth,'signed-out');
 });

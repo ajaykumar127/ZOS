@@ -6,3 +6,10 @@ node_modules/
 coverage/
 playwright-report/
 test-results/
+
+# Local audit records, authentication data and backups never belong in Git.
+data/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

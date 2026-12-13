@@ -11,7 +11,7 @@ const hooks=`window.__themeTest={
  snapshot:()=>structuredClone(state),draft:()=>structuredClone(onboardingDraft()),
  audit:()=>structuredClone(auditEntries('all')),flush:()=>auditFlush(),
  render:()=>render(),renderOnboarding:()=>onboardingRender(),renderLogin:()=>loginRender(),
- login:()=>loginSubmit('Ajay Kumar','Admin01!'),logout:()=>loginLogout(),
+ login:()=>loginSubmit('ajaykumar','Admin01!'),logout:()=>loginLogout(),
  current:()=>themeCurrent(),apply:value=>themeApply(value)
 };`;
 let dom,w,d,system,passed=0;

@@ -2,7 +2,7 @@
 
 Design specification · 13 December 2026 · V1 and V2
 
-The prototype begins with a demo login: username **Ajay Kumar**, password **Admin01!**. A tab-scoped session marker supports reloads; the password is not stored. Logoff returns to login while retaining saved drafts. The static page does not implement real authentication or protect browser-stored data.
+The prototype begins with a demo login: username **ajaykumar**, password **Admin01!**. The account displays **Ajay Kumar**. The local server authenticates sign-in and persists activity in SQLite; the standalone file preview uses a tab-scoped demo marker. Logoff retains saved drafts. See [AUDIT-DATABASE.md](AUDIT-DATABASE.md) for the two modes.
 
 After login, ZOS presents a choice before exposing the operating-system menus:
 

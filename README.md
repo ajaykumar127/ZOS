@@ -2,11 +2,11 @@
 
 A Zvoove-inspired interactive prototype for governing agents, models, economics and distributed ERP workflows. The project includes editable source, a standalone preview, architecture documents, an EU AI Act control map and automated interaction checks.
 
-**Open `preview.html` directly** to explore without installing dependencies. Operating metrics are synthetic. Alfred’s separate product profile records supplied CTO/CPO evidence; no provider, ERP or production runtime is connected.
+**Run `npm start` for SQLite-backed login and personal activity history.** Open `preview.html` directly for the browser-local design preview. Operating metrics are synthetic. Alfred’s separate product profile records supplied CTO/CPO evidence; no provider, ERP or production runtime is connected.
 
 ## Architecture and system map
 
-Sign in with the prototype credentials **Ajay Kumar / Admin01!**, then start at the welcome screen: **Getting Started, Click Here** opens a seven-stage ERP-to-agent onboarding journey; **Agents Already Deployed Click here** opens the existing V1/V2 command center. Setup supports REST, SOAP, bounded Headless Delphi operations, read-only database views, SFTP/file snapshots and manual fixtures without requiring MCP. Discovery records the product path, installation constraints, one accepted outcome, workload/initiator identity design and a measurement owner/baseline plan. Choosing Alfred starts a bounded onboarding workflow with development status; it grants no product-wide release authority. See [ERP-ONBOARDING.md](ERP-ONBOARDING.md). Use `?entry=command` only for intentional direct links into the command center; login still applies. Demo access uses a tab session marker and stores no password. It is a navigation gate in a static prototype, not production authentication.
+Sign in with the prototype credentials **ajaykumar / Admin01!**, then start at the welcome screen: **Getting Started, Click Here** opens a seven-stage ERP-to-agent onboarding journey; **Agents Already Deployed Click here** opens the existing V1/V2 command center. Setup supports REST, SOAP, bounded Headless Delphi operations, read-only database views, SFTP/file snapshots and manual fixtures without requiring MCP. Discovery records the product path, installation constraints, one accepted outcome, workload/initiator identity design and a measurement owner/baseline plan. Choosing Alfred starts a bounded onboarding workflow with development status; it grants no product-wide release authority. See [ERP-ONBOARDING.md](ERP-ONBOARDING.md). Use `?entry=command` only for intentional direct links into the command center; login still applies. The displayed account name is **Ajay Kumar**; click it to view personal access and change history. The local server authenticates the account and stores audit receipts in SQLite. File previews retain the separate browser-local demo gate. See [AUDIT-DATABASE.md](AUDIT-DATABASE.md) for setup, provenance, backups and Git exclusions.
 
 Open **System architecture** in the sidebar in either V1 or V2. The map derives its nodes from the selected regional workspace: agents, legal holds, budgets, model configurations, releases, runtime leases/observed state, tenant memory and evidence. Drag to pan, use the zoom and fit controls, or select a component from the list. Inspectors link directly to agent passports, runtime installations and the correct memory tenant. This is current sandbox state, not live infrastructure telemetry.
 
@@ -41,7 +41,7 @@ Read [ALFRED-ARCHITECTURE.md](ALFRED-ARCHITECTURE.md) and [ALFRED-ONBOARDING.md]
 
 Open **Trust Layer** in either V1 or V2 for the enforcement architecture, control coverage and staged rehearsals. The design adapts Salesforce Agentforce/Einstein Trust Layer principles to ZOS’s ERP boundaries, provider choices and portable Agent Memory. Central policy authority is separate from the regional V1 or on-prem V2 enforcement gateway. The live-state architecture map links to both components.
 
-Rehearsals distinguish the current workspace’s incomplete evidence from explicitly synthetic reference fixtures. They inspect the admission path without executing an agent, calling a provider, changing business state or activating memory. Missing evidence holds a transition. Detailed audit receipts record the operator and rehearsal decision; receipt persistence remains browser-local. No provider zero-retention agreement, prompt-injection detector, data-loss prevention service or production identity system is connected.
+Rehearsals distinguish the current workspace’s incomplete evidence from explicitly synthetic reference fixtures. They inspect the admission path without executing an agent, calling a provider, changing business state or activating memory. Missing evidence holds a transition. Audit records describe the operator and rehearsal decision; authenticated server sessions deliver new records to SQLite, while file previews retain browser-local history. No provider zero-retention agreement, prompt-injection detector, data-loss prevention service or production identity system is connected.
 
 Read [TRUST-LAYER.md](TRUST-LAYER.md) for the source-to-design mapping, request and response controls, action broker, provider contracts, memory lifecycle, failure paths and enterprise implementation order. Editable [V1](docs/architecture/trust-v1.mmd) and [V2](docs/architecture/trust-v2.mmd) trust diagrams are included.
 
@@ -86,7 +86,10 @@ npm start
 | `dist/agent-memory.js`, `dist/agent-memory.css` | Tenant context graph and reviewed learning |
 | `dist/memory-storage.js`, `dist/memory-storage.css` | Storage adapter plans, scoped manifests and qualification requirements |
 | `dist/onboarding.js`, `dist/onboarding.css` | Welcome screen, ERP setup, intake review, rehearsal and sandbox handoff |
-| `dist/login.js`, `dist/login.css` | Named demo login, Log off and audit session identity |
+| `dist/login.js`, `dist/login.css` | Username/display-name separation, local-server and file-preview sessions, Log off |
+| `dist/account-history.js`, `dist/account-history.css` | Personal access and change history from the account name |
+| `dist/audit-client.js`, `dist/audit-access.js` | Acknowledged delivery and declared UI access observations |
+| `server/`, `scripts/audit-backup.mjs` | SQLite migrations, authenticated audit API and consistent backups |
 | `dist/deployed-agents.js`, `dist/deployed-agents.css` | Reported product inventory, Alfred passport and integration boundary |
 | `dist/alfred-blueprint.js`, `dist/alfred-blueprint.css` | Alfred evidence, inspectable architecture, gateway plan and value proof |
 | `dist/alfred-v3.js`, `dist/alfred-v3.css` | Proposed outcome workbench, synthetic cases, consequence rehearsals and V3 architecture |
@@ -124,7 +127,7 @@ The audit ledger is stored separately from workspace state, so a sample-workspac
 
 ## Validation
 
-The project passes **199 named interaction checks plus the regional isolation suite**, alongside **15 storage-contract conformance checks**, covering existing V1/V2 behavior, model qualification, legal holds, evidence invalidation, memory eligibility, offline policy leases, incident suspension, persistent region switching, the navigable architecture map, storage-plan isolation, portable memory contracts, staged ERP onboarding, named demo login/logoff, attributed audit records light/dark preference behavior, Trust Layer rehearsal isolation and Alfred’s reported inventory boundary. Tests include the self-contained bundle and run without calling model providers or ERP systems.
+The automated suite covers V1/V2 behavior, model qualification, legal holds, memory eligibility and storage contracts, offline leases, regional isolation, architecture navigation, ERP onboarding, Alfred V3, light/dark appearance and Trust Layer rehearsals. Login, account-history, access-capture, HTTP/SQLite and backup checks verify identity binding, receipt delivery, persistence and session revocation. Tests include the self-contained bundle and use temporary databases without calling model providers or ERP systems.
 
 Rendered layout has not been visually verified in this environment because local browser inspection was unavailable. Sites hosting is not enabled for this workspace; the local prototype is not deployed to a public site.
 
