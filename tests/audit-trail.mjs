@@ -200,26 +200,26 @@ await check('Audit page filters records and exposes before-after evidence in its
  assert(entries().some(e=>e.action==='audit.export'));
 });
 
-await check('Recorded demo rows show 4 and 5 December while preserving original evidence',async()=>{
+await check('Recorded demo rows span 5–10 December while preserving original evidence',async()=>{
  setup();await nav('governance');await click('[data-policy="redaction"]');
  const template=entries().find(row=>changed(row,/redaction/,true,false));
- const dates=['2026-12-13T02:12:42Z','2026-12-13T02:20:00Z'];
+ const dates=['2026-12-13T02:12:42Z',...Array.from({length:5},(_,index)=>'2026-12-13T02:2'+index+':00Z')];
  const records=dates.map((timestamp,index)=>({...template,id:'date-demo-'+index,timestamp,sequence:index+1}));
  setup({bundle:true,stored:{'zos-audit-v1':JSON.stringify({version:1,entries:records})}});
  await nav('audit');
  const recordedTime=id=>select('[data-audit-inspect="'+id+'"]').closest('tr').querySelector('time');
- assert.match(recordedTime(records[0].id).textContent,/04 Dec.*02:12:42/);
- assert.match(recordedTime(records[1].id).textContent,/05 Dec.*02:20:00/);
+ assert.match(recordedTime(records[0].id).textContent,/05 Dec.*02:12:42/);
+ assert.deepEqual(records.map(row=>recordedTime(row.id).dateTime.slice(0,10)),['2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10']);
  await click('[data-audit-inspect="'+records[0].id+'"]');
- assert.match(text('#overlay'),/04 Dec.*02:12:42/);
+ assert.match(text('#overlay'),/05 Dec.*02:12:42/);
  assert(text('#overlay').includes(dates[0]));
  await click('[data-action="close"]');
- await change('#audit-to','2026-12-04');
+ await change('#audit-to','2026-12-05');
  assert.equal(d.querySelectorAll('.audit-table time').length,1);
  await click('[data-audit-action="export"]');
  const exported=JSON.parse(exportedBlob.parts.join('')).entries[0];
  assert.equal(exported.timestamp,dates[0]);
- assert.equal(exported.displayTimestamp,'2026-12-04T02:12:42Z');
+ assert.equal(exported.displayTimestamp,'2026-12-05T02:12:42Z');
  const ledger=JSON.parse(w.localStorage.getItem('zos-audit-v1'));
  assert.equal(ledger.entries.find(row=>row.id===records[0].id).timestamp,dates[0]);
 });
@@ -229,14 +229,14 @@ await check('Sample audit dates filter and export without changing recorded time
  const original=new Map(entries().map(row=>[row.id,row.timestamp]));
  await click('[data-audit-action="sample"]');
  const days=[...d.querySelectorAll('.audit-table time')].map(el=>el.dateTime.slice(0,10));
- assert.deepEqual([...new Set(days)],['2026-12-05','2026-12-04']);
- await change('#audit-to','2026-12-04');
- assert([...d.querySelectorAll('.audit-table time')].every(el=>el.dateTime.startsWith('2026-12-04')));
+ assert.deepEqual([...new Set(days)],['2026-12-10','2026-12-08','2026-12-07','2026-12-05']);
+ await change('#audit-to','2026-12-05');
+ assert([...d.querySelectorAll('.audit-table time')].every(el=>el.dateTime.startsWith('2026-12-05')));
  await click('[data-audit-action="export"]');
  const data=JSON.parse(exportedBlob.parts.join(''));
  assert.equal(data.storage.storage,'sample');
- assert.equal(data.entries.length,2);
- assert(data.entries.every(row=>row.provenance==='sample'&&row.timestamp.startsWith('2026-12-04')));
+ assert.equal(data.entries.length,1);
+ assert(data.entries.every(row=>row.provenance==='sample'&&row.timestamp.startsWith('2026-12-05')));
  await click('[data-audit-action="recorded"]');
  assert(!d.querySelector('[data-audit-inspect^="SAMPLE-"]'));
  for(const row of entries())if(original.has(row.id))assert.equal(row.timestamp,original.get(row.id));
