@@ -30,6 +30,22 @@ function auditRecord(input={}){
  auditLedger.entries.push(...rows);auditPersist();for(const item of rows)document.dispatchEvent(new CustomEvent('zos:audit-recorded',{detail:auditClone(item)}));return auditClone(rows[0]);
 }
 function auditEntries(scope=operationsScopeId()){auditFlush();return auditClone(auditLedger.entries.filter(row=>scope==='all'||row.scope.operations===scope||row.scope.operations==='global').sort((a,b)=>b.sequence-a.sequence||b.timestamp.localeCompare(a.timestamp)))}
+function auditDemoDay(index,count){
+ const day=count>1?5+Math.round(4*index/(count-1)):5;
+ return String(day).padStart(2,'0');
+}
+function auditDemoDisplayEntries(entries){
+ if(loginServerMode())return entries;
+ const cutoff=Date.parse('2026-12-10T00:00:00Z');
+ const times=[...new Set(entries.map(event=>Date.parse(event.timestamp)).filter(time=>time>=cutoff))].sort((a,b)=>a-b);
+ const days=new Map(times.map((time,index)=>[time,auditDemoDay(index,times.length)]));
+ return entries.map(event=>{
+  const time=Date.parse(event.timestamp);
+  const day=days.get(time);
+  if(!day)return event;
+  return {...event,displayTimestamp:'2026-12-'+day+new Date(time).toISOString().slice(10)};
+ });
+}
 function auditExportData(scope=operationsScopeId()){return {schema:'zos.audit.export/v1',exportedAt:new Date().toISOString(),scope,environment:'Local simulation; actor and clock are browser supplied',status:auditStatus(),entries:auditEntries(scope)}}
 
 // Explicit safe field selection keeps source contents and credential references out of history.

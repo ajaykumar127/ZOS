@@ -7,7 +7,7 @@ const source=files.map(file=>readFileSync(new URL('dist/'+file,root),'utf8')).jo
 const html=shell.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
 const hooks=`window.__accountTest={snapshot:()=>structuredClone(state),audit:()=>auditEntries('all'),record:input=>auditRecord(input),flush:()=>auditFlush(),authenticated:()=>loginAuthenticated(),actor:()=>loginActor(),session:()=>loginAuditSessionId(),ready:()=>loginServerReady(),login:(u,p)=>loginSubmit(u,p),logout:()=>loginLogout(),open:()=>accountHistoryOpen(),view:()=>structuredClone(accountHistoryView),show:mode=>onboardingShow(mode),page:()=>currentPage,draft:()=>structuredClone(onboardingDraft()),setField:(key,value)=>onboardingSetField(key,value)};`;
 let dom,w,d,passed=0;const failures=[];
-function setup({server=false,client=null,marker=null,bundle=false,url='https://prototype.invalid/preview.html?entry=command#overview'}={}){dom?.window.close();dom=new JSDOM(bundle?readFileSync(new URL('preview.html',root),'utf8'):html,{url,runScripts:'outside-only'});w=dom.window;d=w.document;w.structuredClone=structuredClone;w.scrollTo=()=>{};w.requestAnimationFrame=fn=>{fn(0);return 1};w.cancelAnimationFrame=()=>{};w.URL.createObjectURL=()=> 'blob:account-test';w.URL.revokeObjectURL=()=>{};if(server)w.ZOS_SERVER={enabled:true};if(client)w.zosAuditClient=client;if(marker)w.sessionStorage.setItem('zos-demo-session-v2',marker);w.addEventListener('error',event=>failures.push(event.error?.stack||event.message));w.eval((bundle?[...d.querySelectorAll('script')].map(script=>script.textContent).join('\n'):source)+hooks)}
+function setup({server=false,client=null,marker=null,bundle=false,storedEvents=null,url='https://prototype.invalid/preview.html?entry=command#overview'}={}){dom?.window.close();dom=new JSDOM(bundle?readFileSync(new URL('preview.html',root),'utf8'):html,{url,runScripts:'outside-only'});w=dom.window;d=w.document;w.structuredClone=structuredClone;w.scrollTo=()=>{};w.requestAnimationFrame=fn=>{fn(0);return 1};w.cancelAnimationFrame=()=>{};w.URL.createObjectURL=()=> 'blob:account-test';w.URL.revokeObjectURL=()=>{};if(server)w.ZOS_SERVER={enabled:true};if(client)w.zosAuditClient=client;if(storedEvents)w.localStorage.setItem('zos-audit-v1',JSON.stringify({version:1,entries:storedEvents}));if(marker)w.sessionStorage.setItem('zos-demo-session-v2',marker);w.addEventListener('error',event=>failures.push(event.error?.stack||event.message));w.eval((bundle?[...d.querySelectorAll('script')].map(script=>script.textContent).join('\n'):source)+hooks)}
 const api=()=>w.__accountTest;
 const el=selector=>{const result=d.querySelector(selector);assert(result,'Missing '+selector);return result};
 async function settle(){await new Promise(resolve=>setTimeout(resolve,0));api().flush();await Promise.resolve()}
@@ -72,6 +72,22 @@ await check('Navigating away invalidates a pending history response without repl
 });
 
 await check('Unconfirmed server logoff locks the tab and offers an explicit retry',async()=>{let attempts=0;const client={session:async()=>activeSession(),logout:async()=>{if(++attempts===1)throw new Error('offline');return {ok:true}}};setup({server:true,client});await settle();await api().logout();assert.equal(api().authenticated(),false);assert.equal(d.body.dataset.auth,'signed-out');assert.equal(w.sessionStorage.getItem('zos-server-logout-pending'),'1');assert(el('#login-error').textContent.includes('could not be confirmed'));assert(el('#login-submit').disabled);await click('[data-login-action="retry-server-logout"]');assert.equal(attempts,2);assert.equal(w.sessionStorage.getItem('zos-server-logout-pending'),null);assert(!el('#login-submit').disabled)});
+
+await check('Personal demo history shows every entry before 10 December and retains original times',async()=>{
+ const originals=['2026-12-09T09:00:00Z','2026-12-10T00:00:00Z','2026-12-13T02:12:42Z','2026-12-18T18:00:00Z'];
+ setup({storedEvents:originals.map((timestamp,index)=>({...entry({id:'DATE-'+index}),timestamp,sequence:index+1}))});
+ assert.equal(api().login('ajaykumar','Admin01!'),true);
+ await settle();
+ api().open();
+ await settle();
+ const shown=[...d.querySelectorAll('.account-event summary time')];
+ assert(shown.length>=originals.length);
+ assert(shown.every(time=>time.dateTime.slice(0,10)<'2026-12-10'));
+ assert.equal(el('[data-account-event="DATE-0"] summary time').dateTime,originals[0]);
+ for(let index=1;index<originals.length;index++){
+  assert.equal(el('[data-account-event="DATE-'+index+'"] .account-event-detail time').dateTime,originals[index]);
+ }
+});
 
 if(!process.env.ACCOUNT_SOURCE_ONLY)await check('Standalone preview preserves the username and personal browser-history entry points',async()=>{setup({bundle:true});assert.equal(api().login('ajaykumar','Admin01!'),true);await settle();await click('#about-button');assertPage();assert.equal(el('#account-history-title').textContent,'Activity history');assert.equal(el('.account-history-owner').textContent,'Ajay Kumar');assert(el('.account-history-storage').textContent.includes('Browser-local history'));assert([...d.querySelectorAll('style')].some(style=>style.textContent.includes('.account-history-page')))});
 
