@@ -1,0 +1,39 @@
+flowchart TB
+  OP[Operator / application / agent caller] --> ID[Authenticated ingress<br/>Human and workload identity, tenant and purpose]
+  subgraph CP[ZOS regional control plane - management authority]
+    REG[Agent, model, tool and context registries] --> REL[Reviewed trust bundle<br/>Legal assessment, evaluations, destination evidence]
+    REL --> SIGN[Signed release and policy distribution]
+    TRE[Disjoint budget allocation] --> SIGN
+    SIEM[Permitted evidence, incidents and feedback]
+  end
+  subgraph CELL[V1 - approved Zvoove cloud execution cell]
+    ID --> ADM[Admission and durable workflow<br/>Purpose, capability, legal status and budget]
+    ADM --> CTX[Context API and Agent Memory<br/>ACL, provenance, freshness and scoped retrieval]
+    CTX --> MIN[Data minimization and optional tokenization<br/>Keep token map inside this boundary]
+    MIN --> DEF[Prompt boundary<br/>Trusted instructions, untrusted data, injection checks]
+    DEF --> GW[Qualified model gateway<br/>Endpoint, region, contract, model revision and quotas]
+    GW --> GPU[Optional qualified private inference]
+    GPU --> OUT[Response checks<br/>Schema, disclosure, content, citations and URL policy]
+    OUT --> ACTION[Action admission<br/>Typed tool intent and exact approval binding]
+    ACTION --> BROKER[ERP / tool broker<br/>Fresh authorization, conditional writes and idempotency]
+    OUT --> PRESENT[Authorized response rendering<br/>Scoped token restoration when permitted]
+    BROKER --> J[Durable command journal and receipt outbox]
+    ADM <--> LED[Transactional reservation ledger]
+    GW <--> LED
+    BROKER <--> LED
+    CTX <--> MEM[Tenant memory authority and replaceable projections]
+    J --> LEARN[Quarantined feedback<br/>Evaluation and owner review]
+    LEARN --> MEM
+  end
+  SIGN -. verified and acknowledged bundle .-> ADM
+  SIGN -. permitted routing configuration .-> GW
+  GW -->|Only an approved egress route| MODEL[Bedrock Claude / Fireworks / approved remote model]
+  MODEL -->|Untrusted result| OUT
+  BROKER -->|Narrow credential and command| ERP[ERP / approved external tool boundary]
+  ERP -->|Confirmed result or uncertain outcome| J
+  J -. permitted metadata, usage and acknowledgment .-> SIEM
+  PRESENT --> OP
+  classDef brand fill:#7cffb0,stroke:#1a1246,color:#1a1246;
+  classDef authority fill:#1a1246,stroke:#7cffb0,color:#ffffff;
+  class ADM,CTX,GW,OUT,ACTION,BROKER brand;
+  class SIGN,LED,J authority;

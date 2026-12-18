@@ -1,0 +1,37 @@
+# Agent Memory storage contract scaffold
+
+`index.mjs` is an executable design contract and a non-durable in-memory reference implementation. It does not connect a database, authenticate callers, implement a production permission engine, replace the browser prototype's local state, or claim compliance. Run `node tests/memory-contracts.mjs` from the project root. It needs only Node's standard library.
+
+## Roles, not one lowest-common-denominator database API
+
+| Role | Required adapter behavior |
+| --- | --- |
+| Authority | Conditional revision writes; idempotency; atomic record + receipt + outbox; scoped reads; writer-generation fencing; production durability |
+| Graph projection | Tenant/purpose/source-ACL query prefilters; watermarks; bounded traversal with authorized endpoints |
+| Lexical projection | Scoped query authorization, watermarks and lexical search |
+| Vector projection | Same prefilters/watermarks; exact embedding-space isolation |
+| Blob store | Versioned object references, verified content checksums and deletion |
+| Lake projection | Snapshot reads, schema evolution and deletion propagation |
+
+`qualifyAdapter(adapter, role)` rejects a missing capability. It checks declarations, not the truth of vendor promises: each real adapter must pass integration, concurrency, fault and isolation tests. A lake cannot serve as the transactional authority merely because it can hold JSON. A composite implementation can combine stores only if its adapter actually delivers the role's semantics. No distributed transaction is implied across stores.
+
+The in-memory adapter advertises `durable:false`; production qualification therefore rejects it. `qualifyAdapter(adapter, 'authority', {production:false})` enables local conformance exercises only.
+
+## API and portability
+
+- `validateRecord(record)` validates the portable envelope. Records include tenant/region/site, namespace/kind, source version, ACL watermark/reference, purpose, business-valid time, observed time, expiry, retention class and versioned lineage. Tombstones exclude payloads and vectors; no update may revive their identity. Active guidance requires an approved release marker; a production release registry must verify that marker.
+- `InMemoryAuthority.commit({idempotencyKey, expectedRevision, writerGeneration, record})` performs a conditional revision change and records its receipt and outbox event. The generation must match the current authority **before** an idempotency receipt can be returned. An exact replay by the current writer returns the original receipt; changing the operation under the same key fails. Production implementations must check the fence and persist the record, receipt and outbox atomically and recover them durably.
+- `advanceFence({expectedGeneration, nextGeneration})` advances the partition's writer generation monotonically using a compare-and-swap. A stale generation cannot write or replay. This reference works inside one process: production migration must enforce the fence at every affected authority/write endpoint and verify that the old store cannot accept writes. Merely raising a generation in the control plane cannot fence a disconnected old writer. The administrative caller needs separate authority; knowing the integer is not authentication.
+- `read(partition, id)` and `outbox(partition, afterSequence)` reject another partition. Outbox events are metadata-only: materializers read the latest authorized record, skip superseded events, and advance their watermark only after every preceding event is accounted for. They must not confuse latest-state projections with historical event replay.
+- `exportSnapshot()` and `importSnapshot(snapshot)` preserve record envelopes, embeddings, tombstones, journal cursor, writer generation and idempotency receipts. Import is restricted to an empty authority; it is not an online merge or rollback. Real migration also needs signed manifests, checksums, consistent snapshots, CDC catch-up, deletion-first replay, shadow comparison and a fenced cutover. Restoring a snapshot does not prove its generation is the latest delegated authority; reconcile/fence before accepting writes. Snapshot authenticity, encryption, object copying and external ACL/release registries are outside this scaffold.
+- `embeddingSpaceKey(space)` includes provider, model, model revision, dimensions, distance metric, normalization and the chunker's name, revision and canonical configuration digest. The digest must cover all transform settings, including overlap, normalization and extraction choices; a supplied label alone does not prove this. Changing any field requires a separately built index and explicit cutover; matching dimensions alone is insufficient. Embedding vectors are personal/sensitive data when their source is sensitive.
+- `planRetrieval(...)` checks adapter capability and generates query constraints. The real adapter must include tenant and source authorization in the storage query and enforce it **before candidate emission or external reranking**. Graph traversal must not reveal unauthorized endpoints or relationships. The plan is not an authorization token.
+- `admitCandidates(...)` performs a mandatory fresh-authority recheck: partition, projection cursor, ACL watermark, exact current record revision, state, purpose, validity/expiry, lineage revisions, trusted authorization and embedding space. The authorization callback must enforce current source ACLs and guidance-release state. Candidates never supply authoritative payloads. Rejection details are trusted internal diagnostics, not an end-user enumeration API. The result reports `candidate-set-only` completeness; a caller must hold workflows that require missing evidence.
+
+The retrieval context must come from an authenticated, authorized service and trusted clock; never pass browser-supplied permissions straight through. A watermark proves only which authority events a projection says it applied, not that an upstream ERP is current. A disconnected site can know only received revocations and must operate within its delegated freshness window. Production adapters need stale-source, missing-evidence and bounded-traversal signals as well as explicit incomplete results.
+
+`scopedPrefilter` means authorization constraints are part of the storage query and enforced before candidate emission or external reranking. It does not promise that an ANN engine physically filters before every internal distance calculation; pgvector filters can apply after ANN traversal within the query. Strict physical isolation requires scoped indexes/partitions. A global unrestricted retrieval followed by hiding unauthorized snippets does not satisfy the contract.
+
+Request fingerprints are SHA-256 digests rather than copies of past payloads. **This is not a complete deletion implementation.** Digest receipts still need controlled retention and protection; low-entropy inputs can be guessable. Deletion must block reads and propagate to dependent records, projections, snapshots, blobs, caches and backups under the approved retention policy. Tombstones and export metadata also need their own minimization/retention rules. The reference journal has no background purge, backup or crash recovery.
+
+Do not use this in-memory adapter for real personnel data or a production runtime. The tests demonstrate contract intent; they do not establish a real backend's performance, security or durability.

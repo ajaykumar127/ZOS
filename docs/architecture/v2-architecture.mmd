@@ -1,0 +1,60 @@
+flowchart TB
+  subgraph CP[Shared logical control plane]
+    UI[Command center, SSO and fleet inventory]
+    GOV[Governance and legal evidence]
+    QUAL[Agent, model and memory qualification]
+    TREAS[Treasury and disjoint site grants]
+    REL[Signed releases and desired-state commands]
+    GOV --> REL
+    QUAL --> REL
+  end
+
+  LINK[Outbound mTLS synchronization - initiated by site]
+  REL -. Signed policies and releases .-> LINK
+  TREAS -. Expiring site allowance .-> LINK
+  LINK -. Receipts, permitted metadata and acknowledgments .-> UI
+
+  subgraph SITE[Customer or site security boundary - replicate complete runtime]
+    subgraph RUNTIME[Independent signed agent runtime]
+      WF[Durable workflows and bounded agent workers]
+      ADMIT[Local admission, policy and approvals]
+      ID[Local workload identity and secrets]
+      LEDGER[Local escrow and reservation ledger]
+      MEM[Agent Memory shard with tenant and source ACLs]
+      MG[Local governed model gateway]
+      TOOL[Scoped ERP tool broker]
+      STATE[Encrypted workflow, approval, memory and receipt state]
+      OUT[Durable outbox and replay-safe reconciliation]
+      WF --> ADMIT
+      ADMIT --> ID
+      ADMIT --> LEDGER
+      ADMIT --> MEM
+      ADMIT --> MG
+      ADMIT --> TOOL
+      WF --> STATE
+      LEDGER --> STATE
+      MEM --> STATE
+      TOOL --> STATE
+      STATE --> OUT
+    end
+    ERP[Local ERP systems of record]
+    LOCAL[Qualified local model serving and versioned weights]
+    TOOL -->|Conditional and reconciled commands| ERP
+    MG -->|Default private inference| LOCAL
+  end
+
+  REMOTE[Optional qualified Bedrock or Fireworks deployment]
+  LINK -. Acknowledged signed operating envelope .-> ADMIT
+  OUT -. Idempotent batches over outbound link .-> LINK
+  MG -->|Explicitly approved egress - connected mode only| REMOTE
+
+  NOTE[Offline: valid local authority and remaining allowance only.
+  Air-gap: signed import/export, no remote inference or live central control.]
+  NOTE -. Applies to .-> ADMIT
+
+  classDef control fill:#eeebfa,stroke:#aeb6d2,color:#19143e
+  classDef execution fill:#f7f8fc,stroke:#9aaedc,color:#19143e
+  classDef external fill:#ffffff,stroke:#aeb6d2,color:#303650
+  class UI,GOV,QUAL,TREAS,REL,LINK control
+  class WF,ADMIT,ID,LEDGER,MEM,MG,TOOL,STATE,OUT execution
+  class ERP,LOCAL,REMOTE,NOTE external

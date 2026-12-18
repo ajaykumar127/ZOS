@@ -1,0 +1,50 @@
+/* A quiet illustrated guide; all colors follow the current ZOS appearance. */
+#overlay.walkthrough-overlay{padding:24px;background:color-mix(in srgb,var(--brand-ink) 66%,transparent);backdrop-filter:blur(5px)}
+html body .modal.walkthrough-modal{width:800px;max-width:100%;max-height:calc(100dvh - 48px);padding:0;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 24px 90px #00000026}
+.walkthrough-card{color:var(--text);font-family:var(--font-family)}
+.wt-top{display:flex;align-items:center;gap:18px;padding:23px 28px 14px}
+.wt-kicker{display:inline-flex;align-items:center;gap:9px;font-size:10px;font-weight:650;letter-spacing:1.35px;color:var(--muted)}
+.wt-kicker>span{width:8px;height:8px;border-radius:50%;background:var(--accent-ink)}
+.wt-count{margin-left:auto;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.wt-count>span{color:var(--muted);font-weight:400}
+.wt-close{display:grid;place-items:center;width:30px;height:30px;padding:5px;border:0;border-radius:6px;background:transparent;color:var(--muted)}
+.wt-close>svg{width:18px;height:18px;transform:rotate(45deg)}.wt-close:hover{background:var(--surface-soft);color:var(--text)}
+.wt-progress{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;list-style:none;margin:0;padding:0 28px}
+.wt-progress>li{height:3px;background:var(--line);border-radius:3px}.wt-progress>li.done{background:var(--accent-line)}.wt-progress>li.current{background:var(--accent-ink)}
+.wt-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding:28px}
+.wt-step-label{display:block;font-size:11px;font-weight:600;letter-spacing:.2px;color:var(--accent-ink);margin-bottom:10px}
+html body .walkthrough-modal h2{font-family:var(--font-brand,'Overpass',sans-serif);font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.6px;margin:0;outline:none}
+html body .walkthrough-modal .wt-summary{font-size:13px!important;line-height:1.65;color:var(--muted);margin:14px 0 20px}
+.wt-points{list-style:none;padding:0;margin:0;display:grid;gap:15px}
+.wt-points>li{padding-left:13px;border-left:2px solid var(--accent-line)}
+.wt-points strong{display:block;font-size:12px;line-height:1.4;font-weight:600;margin-bottom:4px}
+.wt-points span{display:block;font-size:12px;line-height:1.6;color:var(--muted)}
+.wt-figure{min-width:0;margin:0}.walkthrough-illustration{display:block;width:100%;height:auto}
+.wt-figure figcaption{font-size:10px;line-height:1.5;color:var(--muted);margin:14px 0 8px}
+.wt-places{display:flex;flex-wrap:wrap;gap:5px}.wt-places>span{font-size:10px;line-height:1.45;padding:4px 7px;background:var(--surface-soft);border:1px solid var(--line);border-radius:5px;color:var(--muted)}
+.wt-svg-canvas{fill:var(--surface-soft)}.wt-svg-box{fill:var(--surface);stroke:var(--line-strong);stroke-width:1}.wt-svg-accent{fill:var(--accent-soft);stroke:var(--accent-ink);stroke-width:1.3}
+.wt-svg-line{fill:none;stroke:var(--accent-line);stroke-width:1.5}.wt-svg-dashed{stroke-dasharray:4 4}.wt-svg-label{fill:var(--text);font-family:var(--font-family);font-size:11px;font-weight:550}.wt-svg-small{fill:var(--muted);font-family:var(--font-family);font-size:10px}.wt-svg-track{fill:var(--line)}.wt-svg-bar{fill:var(--accent-ink)}
+.wt-note{display:flex;align-items:flex-start;gap:8px;margin:0 28px 20px;color:var(--muted);font-size:10px;line-height:1.55}.wt-note>svg{width:13px;height:13px;flex-shrink:0;margin-top:1px}
+.wt-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 28px;border-top:1px solid var(--line);background:var(--surface-soft)}
+.wt-step-actions{display:flex;gap:8px}
+html body .walkthrough-modal .wt-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:82px;height:40px;min-height:40px;max-height:40px;padding:0 14px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);color:var(--text);font-family:var(--font-family);font-size:12px!important;line-height:18px!important;font-weight:500;white-space:nowrap;box-sizing:border-box}
+html body .walkthrough-modal .wt-button:hover:not(:disabled){border-color:var(--accent-ink);background:var(--accent-soft)}
+html body .walkthrough-modal .wt-primary{min-width:144px;background:var(--brand-green);border-color:var(--brand-green);color:var(--brand-ink);font-weight:600}
+html body .walkthrough-modal .wt-primary:hover{background:var(--brand-green);border-color:var(--accent-ink);color:var(--brand-ink)}
+html body .walkthrough-modal .wt-skip{padding:0 4px;min-width:65px;border-color:transparent;background:transparent;color:var(--muted)}
+.wt-button>svg{width:14px;height:14px}.wt-button:disabled{opacity:.4}
+.walkthrough-modal button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.wt-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){
+ #overlay.walkthrough-overlay{padding:12px}
+ html body .modal.walkthrough-modal{max-height:calc(100dvh - 24px);border-radius:12px}
+ .wt-top{padding:18px 20px 12px;gap:12px}.wt-progress{padding:0 20px}
+ .wt-body{grid-template-columns:1fr;gap:20px;padding:22px 20px 18px;align-items:start}
+ html body .walkthrough-modal h2{font-size:24px}.wt-summary{margin-bottom:16px}
+ .wt-figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.6fr);column-gap:15px;align-items:start}
+ .walkthrough-illustration{grid-row:1/3;max-height:170px}.wt-figure figcaption{margin:5px 0 7px}
+ .wt-places{align-self:start;gap:5px}.wt-places>span{font-size:9px}
+ .wt-note{margin:0 20px 17px}.wt-footer{padding:16px 20px;gap:8px}
+ html body .walkthrough-modal .wt-button{min-width:66px;padding:0 10px}
+ html body .walkthrough-modal .wt-primary{min-width:132px}
+}
+@media(max-width:380px){.wt-top{gap:8px}.wt-kicker{font-size:9px;letter-spacing:.9px}.wt-footer{padding:14px}.wt-step-actions{gap:6px}html body .walkthrough-modal .wt-skip{min-width:58px;padding:0}html body .walkthrough-modal .wt-primary{min-width:124px}.wt-figure{grid-template-columns:minmax(0,1.25fr) minmax(80px,.75fr);gap:10px}}

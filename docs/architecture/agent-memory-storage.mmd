@@ -1,0 +1,28 @@
+flowchart TB
+    AG[Agents and workflow activities] --> API[Agent Memory API\nTyped requests and evidence responses]
+    SRC[ERP events and approved sources] --> ING[Ingestion and review\nProvenance, schema and version checks]
+    ING --> API
+    CP[Control plane\nSigned storage profiles and qualifications] -.-> GOV
+    API --> GOV[Memory service\nIdentity, purpose, ACL, legal policy and freshness]
+    GOV --> PORTS[Storage ports\nCapability checks and scoped adapter registry]
+    subgraph CELL[One authorized region or customer site]
+        PORTS --> REC[RecordStore\nCanonical memory records, revisions and tombstones]
+        PORTS --> OBJ[ObjectStore\nDocuments and payload versions]
+        PORTS --> QUERY[Graph, vector and lexical query adapters\nAuthorized candidates with projection watermarks]
+        REC --> OUT[Transactional outbox\nReplayable changes and revocations]
+        OUT --> PROJ[Projection workers\nIdempotent updates and deletion propagation]
+        PROJ --> QUERY
+        PROJ --> LAKE[LakeSink\nHistorical analytics and evaluation datasets]
+        OBJ --> PROJ
+        QUERY --> VERIFY[Current eligibility check\nProvenance, release, ACL and completeness]
+        REC --> VERIFY
+    end
+    VERIFY --> RESPONSE[Scoped evidence response\nReferences, freshness and conflicts]
+    RESPONSE --> AG
+    LAKE --> LEARN[Learning candidates\nEvaluation and owner review]
+    LEARN --> ING
+    REC -. permitted metadata and acknowledgments .-> CP
+    PG[Initial implementation\nPostgreSQL and pgvector] -. implements .-> REC
+    PG -. implements .-> QUERY
+    S3[Regional or site object storage] -. implements .-> OBJ
+    ICE[Optional Iceberg and Parquet] -. implements .-> LAKE

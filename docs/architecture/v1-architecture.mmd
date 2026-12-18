@@ -1,0 +1,59 @@
+flowchart TB
+  subgraph CP[Logical central control plane]
+    UI[Command center and enterprise SSO]
+    REG[Tenant, agent and workflow registry]
+    GOV[Governance, legal assessment and signed policy]
+    QUAL[Model onboarding and qualification]
+    TREAS[Treasury and disjoint cell allocations]
+    REL[Release controller and fleet acknowledgments]
+    UI --> REG
+    UI --> GOV
+    REG --> QUAL
+    GOV --> REL
+    QUAL --> REL
+  end
+
+  subgraph CELL[Managed regional execution cell - repeat by approved boundary]
+    IN[Authenticated ingress and source events]
+    WF[Durable workflows and bounded agent activities]
+    ADMIT[Action admission and exact-payload approvals]
+    LEDGER[Transactional reservation and settlement ledger]
+    MEM[Agent Memory - tenant ACLs, provenance and freshness]
+    MG[Governed model gateway]
+    PRIVATE[Optional qualified cell-local open-weight serving]
+    TOOL[Scoped tool broker and ERP connectors]
+    STORE[Regional workflow, evidence, graph and vector stores]
+    OBS[Durable receipts, telemetry and verified outcomes]
+    IN --> WF
+    WF --> ADMIT
+    ADMIT --> LEDGER
+    ADMIT --> MEM
+    ADMIT --> MG
+    MG --> PRIVATE
+    ADMIT --> TOOL
+    MEM --> STORE
+    LEDGER --> STORE
+    WF --> STORE
+    MG --> OBS
+    TOOL --> OBS
+  end
+
+  subgraph EXT[External service trust boundaries]
+    PROVIDERS[Qualified Bedrock Claude and Fireworks managed APIs]
+    ERP[ERP systems of record]
+  end
+
+  REL -. Signed release and policy contracts .-> ADMIT
+  QUAL -. Qualified deployment catalog .-> MG
+  TREAS -. Disjoint cell allowance .-> LEDGER
+  OBS -. Permitted metadata and reconciled aggregates .-> UI
+  MG -->|Approved inference destinations only| PROVIDERS
+  TOOL -->|Conditional, idempotent or reconciled commands| ERP
+  ERP -. Supported outbox, CDC or checkpointed events .-> IN
+
+  classDef control fill:#eeebfa,stroke:#aeb6d2,color:#19143e
+  classDef execution fill:#f7f8fc,stroke:#9aaedc,color:#19143e
+  classDef external fill:#ffffff,stroke:#aeb6d2,color:#303650
+  class UI,REG,GOV,QUAL,TREAS,REL control
+  class IN,WF,ADMIT,LEDGER,MEM,MG,PRIVATE,TOOL,STORE,OBS execution
+  class PROVIDERS,ERP external

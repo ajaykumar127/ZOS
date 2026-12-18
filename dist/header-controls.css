@@ -1,0 +1,63 @@
+/* Compact header chrome; primary onboarding actions keep their own scale. */
+.ob-welcome-header,.ob-wizard-top{align-items:center;gap:20px}
+.header-controls{display:flex;align-items:center;justify-content:flex-end;gap:16px;min-width:0;max-width:100%;margin-left:auto;flex-wrap:wrap}
+.header-context-actions,.header-session-actions{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;margin:0}
+.header-context-actions{flex-wrap:wrap}.header-context-actions:empty{display:none}
+.header-session-actions{flex-wrap:nowrap}
+html body .header-controls button,
+html body #onboarding-root .header-controls button{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
+ height:40px;min-height:40px!important;max-height:40px;box-sizing:border-box;
+ padding:0 12px!important;margin:0!important;order:0!important;
+ border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);
+ font-family:var(--font-family)!important;font-size:13px!important;font-weight:500;line-height:18px!important;
+ letter-spacing:0;white-space:nowrap;cursor:pointer;
+}
+html body .header-controls .theme-toggle-label,
+html body #onboarding-root .header-controls .theme-toggle-label{font-size:13px!important;line-height:18px!important}
+html body .header-controls button:hover{background:var(--surface-soft);border-color:var(--accent-ink)}
+html body .header-controls button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+.header-controls .theme-toggle-icon,.header-controls .theme-toggle-icon svg{width:16px;height:16px}
+html body .header-controls :is(.pill,.demo-pill){display:inline-flex;align-items:center;justify-content:center;align-self:center;gap:6px;min-height:26px;margin:0!important;padding:4px 8px;font-size:11px!important;line-height:16px;letter-spacing:.025em;white-space:nowrap;order:0}
+.topbar-right.header-controls{width:auto;gap:16px;flex-wrap:wrap}
+.topbar-right>.avatar{display:none!important}
+/* The sidebar is the sole account entry in the command workspace, including short windows. */
+.sidebar #about-button{display:flex!important;min-height:44px;flex-shrink:0}
+.sidebar #about-button:focus-visible{outline:2px solid var(--brand-green);outline-offset:3px;border-radius:6px}
+@media(max-width:900px){
+ .sidebar #about-button{justify-content:center;padding:8px 0 0}
+ .sidebar #about-button>span:not(.avatar){display:none}
+ .topbar-right.header-controls .demo-pill{display:none}
+}
+@media(max-width:700px){
+ .ob-welcome-header,.ob-wizard-top{gap:14px}
+ .ob-welcome-header>.header-controls,.ob-wizard-top>.header-controls,.topbar-right.header-controls{flex-basis:100%;width:100%;justify-content:flex-start;margin-left:0;gap:10px}
+ .header-context-actions,.header-session-actions{gap:8px}
+ .ob-welcome-header .header-context-actions{display:none}
+}
+@media(max-width:480px){
+ .header-controls{align-items:flex-start}
+ html body .header-controls button,html body #onboarding-root .header-controls button{padding:0 9px!important}
+ .ob-welcome-header .header-session-actions .theme-toggle-label,.ob-wizard-top .header-session-actions .theme-toggle-label{display:none}
+ html body .ob-welcome-header .header-session-actions .theme-toggle,html body .ob-wizard-top .header-session-actions .theme-toggle{width:40px;padding:0!important}
+ .header-context-actions{flex-wrap:wrap}
+}
+
+/* Command actions form one balanced toolbar. Status is presented with the page context. */
+html body .topbar-right.header-controls{gap:8px;width:max-content;max-width:100%;flex:0 1 auto;justify-content:flex-end;margin-left:auto}
+.topbar-right.header-controls .header-context-actions,.topbar-right.header-controls .header-session-actions{flex:0 0 auto;gap:8px;flex-wrap:nowrap}
+html body .topbar-right.header-controls button{
+ width:110px!important;min-width:110px!important;max-width:110px!important;flex:0 0 110px;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ padding:0 10px!important;gap:6px;font-size:13px!important;line-height:18px!important;
+ border-radius:8px;box-shadow:none;letter-spacing:0;
+}
+html body .topbar-right.header-controls .theme-toggle-label{display:inline;font-size:13px!important;line-height:18px!important}
+.topbar-right.header-controls button>svg,.topbar-right.header-controls .theme-toggle-icon,.topbar-right.header-controls .theme-toggle-icon svg{width:16px;height:16px;flex-shrink:0}
+.topbar .breadcrumb{min-width:0;flex-wrap:wrap;row-gap:6px}
+html body .topbar .command-environment{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:0;border:0;background:none;color:var(--muted);font-size:11px!important;line-height:18px;letter-spacing:.04em;font-weight:500;white-space:nowrap}
+.command-environment>span{width:5px;height:5px;border-radius:50%;background:var(--accent-ink)}
+@media(max-width:700px){
+ html body .topbar-right.header-controls{flex-basis:100%}
+ .topbar .command-environment{margin-left:0}
+}

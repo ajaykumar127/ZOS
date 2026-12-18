@@ -1,0 +1,42 @@
+flowchart TB
+  subgraph CP[ZOS regional control plane - management authority]
+    REG[Versioned registries and qualification evidence] --> SIGN[Signed trust bundle and site grant]
+    SUP[Fleet supervision and incident commands]
+    META[Permitted receipt and context metadata]
+  end
+  subgraph SITE[V2 - customer-controlled on-premises boundary]
+    IN[Local authenticated ingress] --> WF[Local durable workflow and agent workers]
+    SYNC[Outbound authenticated sync<br/>Replay protection and acknowledgments] --> CACHE[Acknowledged policy / release / grant cache]
+    CACHE --> ADM[Local admission<br/>Verify signature, audience, epoch, expiry and capability]
+    WF --> ADM
+    ID[Local IdP / workload identity / secret store] --> ADM
+    ADM --> CTX[Local Context API and Agent Memory<br/>Tenant ACL, provenance, freshness and tombstones]
+    CTX --> PRE[Minimize and optionally tokenize<br/>Local token vault and prompt defense]
+    PRE --> GW[Local model gateway<br/>Destination and data-class policy]
+    GW --> GPU[Optional private inference<br/>Qualified model and local capacity]
+    GPU --> OUT[Local response validation<br/>Schema, disclosure, content and source evidence]
+    OUT --> ACT[Local action admission and human review]
+    ACT --> TB[Local ERP / tool broker<br/>Conditional command and uncertainty reconciliation]
+    ID --> TB
+    TB --> ERP[Legacy ERP - business system of record]
+    ERP --> J[Durable command journal and receipt outbox]
+    ADM <--> LED[Local escrow and execution ledger]
+    GW <--> LED
+    TB <--> LED
+    J --> SYNC
+    OUT --> RESP[Authorized local response]
+    J --> LEARN[Quarantined local feedback<br/>Reviewed guidance release]
+    LEARN --> CTX
+    EGRESS[Controlled network egress] --> OUT
+    GW --> EGRESS
+  end
+  SIGN -. signed envelopes .-> SYNC
+  SUP -. desired state - acknowledgment required .-> SYNC
+  SYNC -. approved metadata only .-> META
+  EGRESS -->|Only if explicitly qualified and connected| CLOUD[Bedrock Claude / Fireworks / approved remote model]
+  CLOUD -->|Untrusted result| EGRESS
+  ADM -. no valid lease or evidence means hold .-> HOLD[Hold new work / escalate locally]
+  classDef brand fill:#7cffb0,stroke:#1a1246,color:#1a1246;
+  classDef authority fill:#1a1246,stroke:#7cffb0,color:#ffffff;
+  class ADM,CTX,PRE,GW,OUT,ACT,TB brand;
+  class SIGN,CACHE,LED,J authority;
