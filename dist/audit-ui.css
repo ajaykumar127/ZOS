@@ -4,3 +4,5 @@
 @media(max-width:480px){.audit-filters{grid-template-columns:1fr}.audit-filters input,.audit-filters select{font-size:16px}.audit-summary span{font-size:10px}.audit-summary strong{font-size:26px}.audit-pagination>div{flex-wrap:wrap}.audit-legacy{padding:18px}.audit-table td,.audit-table th{padding-left:16px;padding-right:16px}}
 
 .audit-maintenance{display:flex!important;flex-direction:row;align-items:center;gap:15px}.audit-maintenance small{font-size:10px;color:#9b83aa}
+
+.audit-history-source{margin-bottom:16px}.audit-history-source button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-ink)}

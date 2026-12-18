@@ -200,6 +200,24 @@ await check('Audit page filters records and exposes before-after evidence in its
  assert(entries().some(e=>e.action==='audit.export'));
 });
 
+await check('Sample audit dates filter and export without changing recorded timestamps',async()=>{
+ setup();await nav('audit');
+ const original=new Map(entries().map(row=>[row.id,row.timestamp]));
+ await click('[data-audit-action="sample"]');
+ const days=[...d.querySelectorAll('.audit-table time')].map(el=>el.dateTime.slice(0,10));
+ assert.deepEqual([...new Set(days)],['2026-12-05','2026-12-04']);
+ await change('#audit-to','2026-12-04');
+ assert([...d.querySelectorAll('.audit-table time')].every(el=>el.dateTime.startsWith('2026-12-04')));
+ await click('[data-audit-action="export"]');
+ const data=JSON.parse(exportedBlob.parts.join(''));
+ assert.equal(data.storage.storage,'sample');
+ assert.equal(data.entries.length,2);
+ assert(data.entries.every(row=>row.provenance==='sample'&&row.timestamp.startsWith('2026-12-04')));
+ await click('[data-audit-action="recorded"]');
+ assert(!d.querySelector('[data-audit-inspect^="SAMPLE-"]'));
+ for(const row of entries())if(original.has(row.id))assert.equal(row.timestamp,original.get(row.id));
+});
+
 await check('Unavailable audit storage is reported instead of claiming the event is safely persisted',async()=>{
  setup({auditWriteFailure:true});await nav('governance');await click('[data-policy="redaction"]');
  assert(entries().some(e=>changed(e,/redaction/,true,false)),'Volatile observation should remain inspectable');
