@@ -200,6 +200,30 @@ await check('Audit page filters records and exposes before-after evidence in its
  assert(entries().some(e=>e.action==='audit.export'));
 });
 
+await check('Recorded demo rows show 4 and 5 December while preserving original evidence',async()=>{
+ setup();await nav('governance');await click('[data-policy="redaction"]');
+ const template=entries().find(row=>changed(row,/redaction/,true,false));
+ const dates=['2026-12-13T02:12:42Z','2026-12-13T02:20:00Z'];
+ const records=dates.map((timestamp,index)=>({...template,id:'date-demo-'+index,timestamp,sequence:index+1}));
+ setup({bundle:true,stored:{'zos-audit-v1':JSON.stringify({version:1,entries:records})}});
+ await nav('audit');
+ const recordedTime=id=>select('[data-audit-inspect="'+id+'"]').closest('tr').querySelector('time');
+ assert.match(recordedTime(records[0].id).textContent,/04 Dec.*02:12:42/);
+ assert.match(recordedTime(records[1].id).textContent,/05 Dec.*02:20:00/);
+ await click('[data-audit-inspect="'+records[0].id+'"]');
+ assert.match(text('#overlay'),/04 Dec.*02:12:42/);
+ assert(text('#overlay').includes(dates[0]));
+ await click('[data-action="close"]');
+ await change('#audit-to','2026-12-04');
+ assert.equal(d.querySelectorAll('.audit-table time').length,1);
+ await click('[data-audit-action="export"]');
+ const exported=JSON.parse(exportedBlob.parts.join('')).entries[0];
+ assert.equal(exported.timestamp,dates[0]);
+ assert.equal(exported.displayTimestamp,'2026-12-04T02:12:42Z');
+ const ledger=JSON.parse(w.localStorage.getItem('zos-audit-v1'));
+ assert.equal(ledger.entries.find(row=>row.id===records[0].id).timestamp,dates[0]);
+});
+
 await check('Sample audit dates filter and export without changing recorded timestamps',async()=>{
  setup();await nav('audit');
  const original=new Map(entries().map(row=>[row.id,row.timestamp]));
